@@ -163,7 +163,7 @@ class InputDocument: DocumentEntry {
 
     TextControl(new(ref Options.Search), 3", null, edge) {
       BorderRadius: 3;
-      Action: new Action(Actions.RunSearch);
+//      Action: new Action(Actions.RunSearch);
       "Search";
       Space;
     };
@@ -198,14 +198,14 @@ class InputDocument: DocumentEntry {
       };
       Space;
 
-    ButtonControl(null, null, new Edge(2, 3, Colors.Green)) {
-      BC(Colors.LightGreen);
-      BorderRadius: 5;
-      TextColor: Colors.Green;
-      "Message";
-      Action: new MessageActionClass(Options);
+      ButtonControl(null, null, new Edge(2, 3, Colors.Green)) {
+        BC(Colors.LightGreen);
+        BorderRadius: 5;
+        TextColor: Colors.Green;
+        "Message";
+        Action: new MessageActionClass(Options);
+      };
     };
-  };
 
     CheckControl(new(ref Options.DisableMessage)) {
       Placement: Placements.Right;

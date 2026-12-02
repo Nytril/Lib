@@ -1,4 +1,4 @@
-using Format, Math, IO;
+using Format;
 //================================================================
 
 readonly namespace PhyloStyle {
@@ -31,8 +31,8 @@ readonly namespace PhyloStyle {
       if (start < segment.Start and start > segment.Stop) {
         var x1 = XOffset(segment, start);
         var x2 = XOffset(segment, stop);
-        var x  = Max(0, x1);
-        var w  = Min(x2, 1) - x;
+        var x  = Math.Max(0, x1);
+        var w  = Math.Min(x2, 1) - x;
 
         Canvas(width) {
           Background: segment.BackColor;
@@ -77,11 +77,11 @@ class GeoTimelineClass {
   GeoBox(start, stop, TimeFrame segment) {
     var sy = YOffset(start, stop, segment.Stop);
     var bh = ((segment.Start - segment.Stop) / (start - stop)) * Height;
-    var by = Max(0, sy);
-    var fh = Min(BoxWidth * 0.2, bh * 0.85);
-    var th = Min(fh, (8 - segment.Name.Length * 0.2) Units.pts);
+    var by = Math.Max(0, sy);
+    var fh = Math.Min(BoxWidth * 0.2, bh * 0.85);
+    var th = Math.Min(fh, (8 - segment.Name.Length * 0.2) Units.pts);
 
-    return Canvas(BoxWidth, Min(Height - by, bh), 0.1pt) {
+    return Canvas(BoxWidth, Math.Min(Height - by, bh), 0.1pt) {
       Y: by;
       HAlign: Center;
       VAlign: Center;

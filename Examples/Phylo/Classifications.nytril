@@ -127,17 +127,17 @@ class Taxon: Fact {
     Parent?.UpperPhylogeny;
     if (Start is valid and Start > 0) {
       InfoParagraph {
-        Bold "Age";
+        Bold `Age`;
         ColonSpace;
         Tab;
         Start;
         if (Stop > 0) {
           " - "
           Stop;
-          " million years";
+          ` million years`;
         }
         else
-          " million years to present";
+          ` million years to present`;
       };
       PhyloStyle.ShowAgeRange(Start, Stop);
     }

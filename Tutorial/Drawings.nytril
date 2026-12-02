@@ -3,7 +3,7 @@ using Format;
 
 namespace Chapters.Formatting.Sections.Drawings;
 
-readonly TutorialLesson Lesson = new(#7d95b214-b935-43d5-861d-b20bef12c39d#, "Drawings", "Drawings", "drw", "https://youtu.be/iy-4S5-Jlk8") {
+readonly TutorialLesson Lesson = new(#7d95b214-b935-43d5-861d-b20bef12c39d#, "Drawings", "Drawings", "drw", "iy-4S5-Jlk8") {
   Description: Span {
     "Create drawings using canvases and shapes. ";
     "You can combine lines and curves with fill patterns using a variety of colors and styles. ";

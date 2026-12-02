@@ -3,7 +3,7 @@ using Format;
 
 namespace Chapters.Formatting.Sections.ImageFormatting;
 
-readonly TutorialLesson Lesson = new(#9c7a42e1-3824-4a13-873f-0aa1ab491b65#, "Image Formatting", "ImageFormatting", "img", "https://youtu.be/pO2NJcN5Ae0?si=de92dwNemAeKf1BD") {
+readonly TutorialLesson Lesson = new(#9c7a42e1-3824-4a13-873f-0aa1ab491b65#, "Image Formatting", "ImageFormatting", "img", "pO2NJcN5Ae0?si=de92dwNemAeKf1BD") {
   Description: Span {
     "Images loaded from external files are an important part of most documents. ";
     "To use an image find the path relative to your source code. Then, load the image into a variable. ";
@@ -222,7 +222,7 @@ YouTube(height, URL url) = Canvas(height * 1.4, height) {
   HAlign: Center; VAlign: Center;
   BorderRadius: height * 20%;  Background: #FF0033#;
   TextColor: Colors.White;
-  TextHeight: height*0.85; 
+  TextHeight: height*0.85;
   Baseline: 83%;
   Icons.play_arrow.Filled;
 };

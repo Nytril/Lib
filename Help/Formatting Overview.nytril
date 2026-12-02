@@ -21,13 +21,13 @@ readonly namespace Examples {
 
 ExamplePar = Paragraph {
   TextHeight: 8pt;
-  "First element. ";
-  "Second element. ";
+  `First element. `;
+  `Second element. `;
 };
 
 RevisedPar = ExamplePar {
   TextColor: Colors.Red;
-  "Third element. ";
+  `Third element. `;
 };
 
 BluePar = RevisedPar {
@@ -35,21 +35,21 @@ BluePar = RevisedPar {
 };
 
 ExampleSpan = Span {
-  "Here is a span of text with ";
+  `Here is a span of text with `;
   Span {
     TextColor: Colors.Red;
-    "a red";
+    `a red`;
   };
-  "span inside. ";
+  `span inside. `;
 };
 
 ComplexPar = Paragraph {
   ParAlignment: Justify;
   LeftIndent: 8pt;
   RevisedPar;
-  "Plain text";
+  `Plain text`;
   Span {
-    "Inline span with custom formatting";
+    `Inline span with custom formatting`;
     TextHeight: 120%;
     Underline;
   };
@@ -59,35 +59,35 @@ ExampleBlock = Block {
   TextHeight: 12pt;  // All the text, in all the elements, will be 12pt
   ComplexPar;
   Paragraph {
-    "Inline paragraph";
+    `Inline paragraph`;
     TextHeight: 10pt;   // Override the TextHeight setting above
   };
-  Span {"Converts to a separate paragraph"};
-  "This string becomes a paragraph";
+  Span {`Converts to a separate paragraph`};
+  `This string becomes a paragraph`;
   5 + 3;  // Computes the value 8 and becomes a paragraph;
 };
 
 ExampleDoc = Document(new(0.5", 1", 0.5", 0.75")) {
   Header: MarginBlock {
-    "Title";
+    `Title`;
   };
   Footer: MarginBlock {
     Paragraph {
       ParAlignment: Center;
-      "Page "; DocFields.PageNumber;
+      `Page `; DocFields.PageNumber;
     };
   };
-  "Here is the content";
+  `Here is the content`;
   ExampleBlock;
 };
 
 
 namespace TestOutput {
   TestNumber(number) = Span {
-    "The number is ";
+    `The number is `;
     number;
     if (number > 9)
-      ", which is quite large. ";
+      `, which is quite large. `;
     else
       ". ";
   };
@@ -104,7 +104,7 @@ namespace TestOutput {
 
 class MyDocument: DocumentEntry {
   Constructor {
-    super.Constructor(#50caebbc-2e60-41dd-a67c-2da8953df8f3#, "Formatting and Styling Basics");
+    super.Constructor(#50caebbc-2e60-41dd-a67c-2da8953df8f3#, `Formatting and Styling Basics`);
   }
 
   override GetDocument = Document(0.6") {
@@ -116,93 +116,126 @@ class MyDocument: DocumentEntry {
     };
 
     BodyPar {
-      "Nytril lets you put text and data into a document quickly and easily. ";
-      "Once you have done that, you'll want to add some formatting and style. ";
-      "Please take a few minutes to read the sections below to learn the basics of revisions and formatting to prevent common misunderstandings. ";
+      `Nytril lets you put text and data into a document quickly and easily. `;
+      `Once you have done that, you'll want to add some formatting and style. `;
+      `Please take a few minutes to read the sections below to learn the basics of revisions and formatting to prevent common misunderstandings. `;
      };
 
     BodyPar {
-      "Formatters are the way to turn data into visible content. ";
-      "Use them to place your data into a paragraph, table, document or even a popup tip. ";
-      "Formatters retain a link to the data so you and your users can easily find the source for any part of a document with a simple control-click. ";
+      `Formatters are the way to turn data into visible content. `;
+      `Use them to place your data into a paragraph, table, document or even a popup tip. `;
+      `Formatters retain a link to the data so you and your users can easily find the source for any part of a document with a simple control-click. `;
     };
 
-    Heading {"Revisions"};
+    Heading {`Strings`};
     BodyPar {
-      "A revision is a set of expressions (each one ending with a semicolon) that are enclosed in curly braces {...}. ";
-      "Each expression in the revision can either be an "; Emph "element"; " or a "; Emph "property"; DotSpace;
+      `There are two types of strings in Nytril. `;
+      `The type you use depends on how the string will be used in your code. `
+    };
+    ListBlock {
+      var table = Table(0.25, PadLR(3), [Column.Fit(3")]);
+      ListItem {
+        Bold `Lang Strings`;
+        `Strings that contain user-facing language are coded inside "backtick" characters (``lang string``). `;
+        `All characters are treated as literal including tabs and line breaks except for: `;
+        Italic `Special sequences in a lang string:`;
+        table {
+          Row {`Argument`; "{n}"};
+          Row {`Backtick`; "``"};
+        };
+      };
+      ListItem {
+        Bold `Code Strings`;
+        `Strings that contain file paths, field names, urls or other values that are not intended for translation, are coded inside double-quotes ("code string"). `;
+        Italic `Special sequences in a code string:`;
+        table {
+          Row {`Argument`; "{n}"};
+          Row {`Backslash`; "\\\\"};
+          Row {`Quote`; "\\\""};
+          Row {`Tab`; "\\t"};
+          Row {`Linefeed`; "\\n"};
+          Row {`Return`; "\\r"};
+          Row {`Unicode`; "\\uXXXX"};
+        }
+      };
+    };
+
+    Heading {`Revisions`};
+    BodyPar {
+      `A revision is a set of expressions (each one ending with a semicolon) that are enclosed in curly braces {...}. `;
+      `Each expression in the revision can either be an `; Emph `element`; ` or a `; Emph `property`; DotSpace;
     };
 
     ListBlock {
       Paragraph {
-        "An element is a number, string or some other value like a date. ";
-        "It can be a variable holding a value or function call that returns a value. ";
+        `An element is a number, string or some other value like a date. `;
+        `It can be a variable holding a value or function call that returns a value. `;
       };
       Paragraph {
-        "A property is a "; Bold "field: value"; " pair that gives a formatter styling information. ";
-        "It can also be used to specify content for some formatters. ";
+        `A property is a `; Bold `field: value`; ` pair that gives a formatter styling information. `;
+        `It can also be used to specify content for some formatters. `;
       };
     };
     BodyPar {
-      "Elements are added to a revision in order of appearance. ";
-      "If an element is an array, then the array itself is not added to the revision. Instead, all the values in the array are added to the revision in order, without changing the array. ";
-      "Properties, on the other hand, have no order and can be specified at any place in the revision. ";
-      "Regardless of where they are placed, they effect the entire revision. ";
-      "For instance the "; attribute Bold; " property makes all the text bold, regardless of whether it is placed at the beginning, middle or end of the revision. ";
+      `Elements are added to a revision in order of appearance. `;
+      `If an element is an array, then the array itself is not added to the revision. Instead, all the values in the array are added to the revision in order, without changing the array. `;
+      `Properties, on the other hand, have no order and can be specified at any place in the revision. `;
+      `Regardless of where they are placed, they effect the entire revision. `;
+      `For instance the `; attribute Bold; ` property makes all the text bold, regardless of whether it is placed at the beginning, middle or end of the revision. `;
     };
     BodyPar {
-      "The entire revision {...} is treated as a single object that can be used to 'operate' on a formatter. ";
-      "When a formatter is 'revised' in this way, a separate object is created that represents the revised formatter. ";
-      Emph "Neither the formatter nor the revision are changed by this operation. ";
-      "This means that revisions can be built from other revisions without causing side effects. ";
-      "A revised formatter can, in turn, be revised further to achieve the desired style structure. ";
-      "This is same idea as cascading style sheets in web programming and styles in word processors. ";
+      `The entire revision {...} is treated as a single object that can be used to 'operate' on a formatter. `;
+      `When a formatter is 'revised' in this way, a separate object is created that represents the revised formatter. `;
+      Emph `Neither the formatter nor the revision are changed by this operation. `;
+      `This means that revisions can be built from other revisions without causing side effects. `;
+      `A revised formatter can, in turn, be revised further to achieve the desired style structure. `;
+      `This is same idea as cascading style sheets in web programming and styles in word processors. `;
     };
 
     BodyPar {
-      "In the example below, the Paragraph is revised to contain one property and two elements. ";
+      `In the example below, the Paragraph is revised to contain one property and two elements. `;
     };
     SourcePar(attribute Examples.ExamplePar);
 
     BodyPar {
-      "These revisions can be combined with other revisions. ";
-      "The next example shows another revision being applied to the previous one, to give it more content and change its color. ";
+      `These revisions can be combined with other revisions. `;
+      `The next example shows another revision being applied to the previous one, to give it more content and change its color. `;
     };
     SourcePar(attribute Examples.RevisedPar);
 
     BodyPar {
-      "If a new revision has a property that is the same as a property from a previous revision (in this case TextColor), then the latter overrides the former. ";
-      "In the next example, the red paragraph from the previous example is revised with a blue color. ";
-      "Again, this does not change the previous paragraph, but instead makes a new object with the revised properties. ";
-      "This allows you to reuse existing styles, while making surgical changes as needed. ";
+      `If a new revision has a property that is the same as a property from a previous revision (in this case TextColor), then the latter overrides the former. `;
+      `In the next example, the red paragraph from the previous example is revised with a blue color. `;
+      `Again, this does not change the previous paragraph, but instead makes a new object with the revised properties. `;
+      `This allows you to reuse existing styles, while making surgical changes as needed. `;
     };
     SourcePar(attribute Examples.BluePar);
 
-    Heading {"Computed Content"};
+    Heading {`Computed Content`};
     BodyPar {
-      "If you are used to working with markup languages, it is easy to forget that the content in Nytril is not static. ";
-      "In Nytril, no content is actually added until the statements creating the content are executed at runtime. ";
-      "This execution occurs when you refresh the document (by pressing F5). ";
-      "As you look at the examples, keep in mind that each of them is a function that executes line by line, just like a normal computer program. ";
-      "If you want to see this in action, simply set a breakpoint on a line by clicking just to the left of the line numbers in your code. ";
-      "When you refresh the document, the program will stop at the breakpoint, and you will be able to step through the logic of your code. ";
-      "The code below shows a more complex set of functions that use an "; ShowStatement(attribute if); " statement to make a decision about what content to include depending on the value of a number. ";
-      "This topic is covered more detain in the "; DocLink("Tutorial", #fda46c87-c829-4c9d-9d64-c89b07aa6643#, "Chapters.Language.Sections.Revisions.Content.Introduction"); DotSpace;
+      `If you are used to working with markup languages, it is easy to forget that the content in Nytril is not static. `;
+      `In Nytril, no content is actually added until the statements creating the content are executed at runtime. `;
+      `This execution occurs when you refresh the document (by pressing F5). `;
+      `As you look at the examples, keep in mind that each of them is a function that executes line by line, just like a normal computer program. `;
+      `If you want to see this in action, simply set a breakpoint on a line by clicking just to the left of the line numbers in your code. `;
+      `When you refresh the document, the program will stop at the breakpoint, and you will be able to step through the logic of your code. `;
+      `The code below shows a more complex set of functions that use an `; ShowStatement(attribute if); ` statement to make a decision about what content to include depending on the value of a number. `;
+      `This topic is covered more detain in the `; DocLink(`Tutorial`, #fda46c87-c829-4c9d-9d64-c89b07aa6643#, `Chapters.Language.Sections.Revisions.Content.Introduction`); DotSpace;
     };
     SourcePar(attribute Examples.TestOutput);
 
-    Heading {"Content Flow"};
+    Heading {`Content Flow`};
     BodyPar {
-      "In general there are two ways that content can flow in a document. ";
+      `In general there are two ways that content can flow in a document. `;
       ListBlock {
         ListItem {
           Paragraph {
             Bold;
-            "Vertical or 'block'";
+            `Vertical or 'block'`;
           };
           ListPar {
-            "In vertical flow, the children are allowed to take up the entire horizontal space between margins, and flow downward to the bottom of the page. ";
-            "If the bottom of the page is reached, a new page is created, and the content will continue to flow. ";
+            `In vertical flow, the children are allowed to take up the entire horizontal space between margins, and flow downward to the bottom of the page. `;
+            `If the bottom of the page is reached, a new page is created, and the content will continue to flow. `;
           };
           DocCanvas {
             HAlign: Center;
@@ -210,26 +243,26 @@ class MyDocument: DocumentEntry {
               Margin: PadT(20%);
               HAlign: Center;
               VAlign: Center;
-              "Paragraph";
+              `Paragraph`;
               Background: 95%;
             };
             Canvas(80%, 40%) {
               Margin: PadT(20%);
               HAlign: Center;
               VAlign: Center;
-              "Table";
+              `Table`;
               Background: 95%;
             };
             Icons.arrow_downward;
           };
         };
         ListItem {
-          Bold "Horizontal or 'span'";
+          Bold `Horizontal or 'span'`;
           ListPar {
-            "In horizontal flow, the child elements become runs of rectangular 'characters' like text, icons, frames, canvases and images. ";
-            "These characters are aligned horizontally, end-to-end on a line, and vertically on the baseline of the text. ";
-            "When the line is too long, a new line is created. ";
-            "When the paragraph runs out of room on a page, a new page is created and the process continues. ";
+            `In horizontal flow, the child elements become runs of rectangular 'characters' like text, icons, frames, canvases and images. `;
+            `These characters are aligned horizontally, end-to-end on a line, and vertically on the baseline of the text. `;
+            `When the line is too long, a new line is created. `;
+            `When the paragraph runs out of room on a page, a new page is created and the process continues. `;
           };
           DocCanvas {
             TextHeight: 7pt;
@@ -238,9 +271,9 @@ class MyDocument: DocumentEntry {
               Margin: PadT(20%);
               Paragraph {
                 ParAlignment: Justify;
-                "Content fills horizontally ";
+                `Content fills horizontally `;
                 Icons.arrow_forward;
-                " until the end of the line is reached and a "; Underline "new line"; " is created. ";
+                ` until the end of the line is reached and a `; Underline `new line`; ` is created. `;
               }
             };
           };
@@ -248,60 +281,60 @@ class MyDocument: DocumentEntry {
       }
     };
 
-    Heading {"The Basic Formatters"};
+    Heading {`The Basic Formatters`};
     BodyPar {
-      "Now that you understand a little about the two kinds of flow, let's take a look at a few of the workhorses. ";
-      "In most documents, almost all of the formatting work will be handled by the formatters below. ";
-      "There is a comprehensive list of formatters at the end. ";
+      `Now that you understand a little about the two kinds of flow, let's take a look at a few of the workhorses. `;
+      `In most documents, almost all of the formatting work will be handled by the formatters below. `;
+      `There is a comprehensive list of formatters at the end. `;
     };
 
-    SubHeading {"Span"};
+    SubHeading {`Span`};
     BodyPar {
-      "A Span is a collection of elements with its own text-formatting properties. ";
-      "A Span never exists in a document by itself and will always be placed inside a Paragraph either explicitly or implicitly. ";
-      "If you want to changed the formatting of some text in a paragraph without changeing the text around it, put it in a Span. ";
+      `A Span is a collection of elements with its own text-formatting properties. `;
+      `A Span never exists in a document by itself and will always be placed inside a Paragraph either explicitly or implicitly. `;
+      `If you want to changed the formatting of some text in a paragraph without changeing the text around it, put it in a Span. `;
     };
     SourcePar(attribute Examples.ExampleSpan);
 
-    SubHeading {"Paragraph"};
+    SubHeading {`Paragraph`};
     BodyPar {
-      "A Paragraph can be thought of as a block that has flowing Spans within. It also has extra properties such as tab stops, indenting, justification and borders. ";
-      "A Paragraph will take up the available horizontal space inside the margins of whatever space it happens to be inside, and will flow left-to-right and downward. ";
-      "There are no 'levels' in a Paragraph. If there are inner Spans, they simply become a differently formatted sections of text inside the Paragraph. ";
+      `A Paragraph can be thought of as a block that has flowing Spans within. It also has extra properties such as tab stops, indenting, justification and borders. `;
+      `A Paragraph will take up the available horizontal space inside the margins of whatever space it happens to be inside, and will flow left-to-right and downward. `;
+      `There are no 'levels' in a Paragraph. If there are inner Spans, they simply become a differently formatted sections of text inside the Paragraph. `;
     };
     SourcePar(attribute Examples.ComplexPar);
 
-    SubHeading {"Block"};
+    SubHeading {`Block`};
     BodyPar {
-      "A Block is a collection of Paragraphs and Tables (and other Blocks) that flow downward in a document. ";
-      "A Block is a convenient way of gathering vertically oriented content together and assigning common properties to the elements. ";
-      "If a child element of a block is not already a Paragraph or Table, it will be 'promoted' the be a Paragraph and it will appear on a new line. ";
-      "If a Block contains another Block, it simply means that the outer Block will add the content of the inner Block to itself. ";
-      "In other words, no nesting 'levels' are created inside a block. ";
-      "In this way, pre-formed Paragraphs and Blocks can be stitched together and reused in a different contexts. ";
+      `A Block is a collection of Paragraphs and Tables (and other Blocks) that flow downward in a document. `;
+      `A Block is a convenient way of gathering vertically oriented content together and assigning common properties to the elements. `;
+      `If a child element of a block is not already a Paragraph or Table, it will be 'promoted' the be a Paragraph and it will appear on a new line. `;
+      `If a Block contains another Block, it simply means that the outer Block will add the content of the inner Block to itself. `;
+      `In other words, no nesting 'levels' are created inside a block. `;
+      `In this way, pre-formed Paragraphs and Blocks can be stitched together and reused in a different contexts. `;
     };
     BodyPar {
-      "The nature of the outer formatter determines how its inner elements are interpreted. ";
-      "Keep in mind that each formatter can only allow certain formatters to be its children. ";
-      "For example, if we try to add a complex formatter like a Table to a Paragraph, there would be no clear way for the table to \"flow\" with the other text in the paragraph horizontally. ";
-      "A table needs to take up the entire horizontal extent of its parent, so a table must be placed in a block. ";
+      `The nature of the outer formatter determines how its inner elements are interpreted. `;
+      `Keep in mind that each formatter can only allow certain formatters to be its children. `;
+      `For example, if we try to add a complex formatter like a Table to a Paragraph, there would be no clear way for the table to "flow" with the other text in the paragraph horizontally. `;
+      `A table needs to take up the entire horizontal extent of its parent, so a table must be placed in a block. `;
     };
     SourcePar(attribute Examples.ExampleBlock);
 
-    SubHeading {"Document"};
+    SubHeading {`Document`};
     BodyPar {
-      "A Document is a Block with many additional properties such as paper size, headers, footers, gutter, etc. ";
-      "The example below shows a Document with custom margins. ";
-      "Notice that the Header and Footer are not Elements of the Document, but are expressed as Properties. ";
-      "Just as in a Block, the content of the document itself is expressed as separate Elements of the Revision that operates on the document. ";
+      `A Document is a Block with many additional properties such as paper size, headers, footers, gutter, etc. `;
+      `The example below shows a Document with custom margins. `;
+      `Notice that the Header and Footer are not Elements of the Document, but are expressed as Properties. `;
+      `Just as in a Block, the content of the document itself is expressed as separate Elements of the Revision that operates on the document. `;
     };
     SourcePar(attribute Examples.ExampleDoc);
 
-    SubHeading {"Formatters by category"};
+    SubHeading {`Formatters by category`};
     BodyPar {
-      "Below is a comprehensive list of the formatters and the container rules. ";
-      "It is critical to understand that each formatter has a very specific set of characteristics the serve a particular formatting need. ";
-      "The important thing is that these formatters can be mixed and matched to generate documents of great complexity. ";
+      `Below is a comprehensive list of the formatters and the container rules. `;
+      `It is critical to understand that each formatter has a very specific set of characteristics the serve a particular formatting need. `;
+      `The important thing is that these formatters can be mixed and matched to generate documents of great complexity. `;
     };
 
     Category("Common") {
@@ -453,7 +486,7 @@ class MyDocument: DocumentEntry {
       DotSpace;
 
       if (inputs is valid) {
-        "Children may include: [";
+        `Children may include` ": [";
         Span {
           TextFace: Mono;
           Separator: CommaSpace;
@@ -468,13 +501,13 @@ class MyDocument: DocumentEntry {
       }
 
       if (convert is valid) {
-        "It will convert its child elements to ";
+        `It will convert its child elements to `;
         Span {
           TextFace: Mono;
           convert.Name;
           Tip: convert;
         };
-        " if they are not already of that type. ";
+        ` if they are not already of that type. `;
       }
     };
   };

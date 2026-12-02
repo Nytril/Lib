@@ -2,7 +2,7 @@ using Format;
 
 namespace Chapters.Formatting.Sections.FormatNumbers;
 
-readonly TutorialLesson Lesson = new(#09a38d79-dde4-4de4-b7cd-ab94c76e050a#, "Number Formatting", "FormatNumbers", "num", "youtu.be/eiBMFdcH5Y0") {
+readonly TutorialLesson Lesson = new(#09a38d79-dde4-4de4-b7cd-ab94c76e050a#, "Number Formatting", "FormatNumbers", "num", "eiBMFdcH5Y0") {
   Description: Span {
     "Use a large selection of different number formatting properties to add data to your documents. ";
   };

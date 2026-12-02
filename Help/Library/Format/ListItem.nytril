@@ -5,6 +5,7 @@ using Format;
 Description = DescriptionBlock {
   Paragraph {
     "Use ListItem when a single list item contains multiple paragraphs. ";
+    "The start parameter indicates the number to start counting the enumeration (def=1). ";
   };
 };
 
@@ -20,4 +21,10 @@ Example = ListBlock {
   "Three";
 };
 
-Main.Help = new HelpExample(attribute(Format.ListItem), 1);
+Example2 = ListBlock {
+  "One";
+  ListItem(@Enumerators.AlphaDot, 2) {"Item"};
+  "Three";
+};
+
+Main.Help = new HelpExample(attribute(Format.ListItem), 2);

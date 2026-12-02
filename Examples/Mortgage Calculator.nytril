@@ -14,7 +14,7 @@ readonly NytrilIconSite Main.Site = new("Nytril.Examples.Mortgage", Icons.home);
 
 class HomePage: SitePage {
   Constructor {
-    super.Constructor(Main.Site, #ac4daea1-bb04-4b9d-9e48-62fe65f01f1f#, "Mortgage Calculator", "Home finanace");
+    super.Constructor(Main.Site, #ac4daea1-bb04-4b9d-9e48-62fe65f01f1f#, `Mortgage Calculator`, `Home finanace`);
 
     Tiles = [
       new DocTile(Main.Documents.PaymentChart, Icons.multiline_chart),
@@ -132,17 +132,17 @@ class MortgageResults {
 
         var format = Span {Bold; TextGroup: true; TextDigits: 0};
 
-        Amount("Years") {format {Options.Term}};
-        Amount("Principle") {format {Currency; Options.Principle}};
-        Amount("Rate") {Span {Bold; TextDigits: 2; TextPercent: true; Options.Rate; "%"}};
+        Amount(`Years`) {format {Options.Term}};
+        Amount(`Principle`) {format {Currency; Options.Principle}};
+        Amount(`Rate`) {Span {Bold; TextDigits: 2; TextPercent: true; Options.Rate; `%`}};
       };
     }
     else {
-      Edit("Years") {
+      Edit(`Years`) {
         IntControl(new(ref Options.Term), 1", null, CEdge, 1, 50, 1) Corner;
       };
 
-      Edit("Principle") {
+      Edit(`Principle`) {
         DoubleControl(new(ref Options.Principle), 1.5", null, CEdge, 10_000, 100_000_000, 100_000) {
           TextGroup: true;
           TextDigits: 0;
@@ -151,7 +151,7 @@ class MortgageResults {
         };
       };
 
-      Edit("Rate") {
+      Edit(`Rate`) {
         DoubleControl(new(ref Options.Rate), 1", null, CEdge, 1, 20, 0.1) {
           TextDigits: 2;
           TextPercent: true;
@@ -166,10 +166,10 @@ class MortgageResults {
 
       var format = Span {Currency; Bold; TextGroup: true; TextDigits: 0};
 
-      Amount("Loan Amount") {format {Options.Principle}};
-      Amount("Monthly Payment") {format {Results.Payment}};
-      Amount("Interest Paid") {format {Results.TotalInterest}};
-      Amount("Total Cost") {format {Results.TotalInterest + Options.Principle}};
+      Amount(`Loan Amount`) {format {Options.Principle}};
+      Amount(`Monthly Payment`) {format {Results.Payment}};
+      Amount(`Interest Paid`) {format {Results.TotalInterest}};
+      Amount(`Total Cost`) {format {Results.TotalInterest + Options.Principle}};
     };
 
     Paragraph;
@@ -177,7 +177,7 @@ class MortgageResults {
 
   MortgageChart(width, height) = VBox(width, height) {
     HAlign: Center;
-    "Payment Schedule";
+    `Payment Schedule`;
     Chart(100%, height) {
       TextHeight: 12pt;
       ChartType: ChartTypes.Line;
@@ -186,7 +186,7 @@ class MortgageResults {
         Direction: Directions.Vertical;
       };
 
-      XLabel: "Calendar Year" {TextHeight: 14pt};
+      XLabel: `Calendar Year` {TextHeight: 14pt};
 
       XAxis: ChartAxis {
         LabelEach: 12;
@@ -199,15 +199,15 @@ class MortgageResults {
       };
 
       ChartSeries {
-        Label: "Principle Paid";
+        Label: `Principle Paid`;
         (each Payments).Principle;
       };
       ChartSeries {
-        Label: "Interest Paid";
+        Label: `Interest Paid`;
         (each Payments).Interest;
       };
       ChartSeries {
-        Label: "Balance";
+        Label: `Balance`;
         (each Payments).Balance;
       };
     };
@@ -223,10 +223,10 @@ class MortgageResults {
       Background: Colors.Blue;
       TextColor: Colors.White;
 
-      "Date";
-      "Principle Paid";
-      "Interest Paid";
-      "Balance";
+      `Date`;
+      `Principle Paid`;
+      `Interest Paid`;
+      `Balance`;
     };
 
     foreach (var p in Payments) {
@@ -255,8 +255,8 @@ class DollarEvent: ControlEvent {
 
 class ChartDocument: DocumentEntry {
   Constructor {
-    super.Constructor(#58e1d2e9-39a0-4135-aed5-bc6325e4f2d6#, "Payment Chart");
-    Description = "Chart of payment schedule";
+    super.Constructor(#58e1d2e9-39a0-4135-aed5-bc6325e4f2d6#, `Payment Chart`);
+    Description = `Chart of payment schedule`;
   }
 
   override GetDocument = Document(48pt) {
@@ -278,8 +278,8 @@ class ChartDocument: DocumentEntry {
 
 class TableDocument: DocumentEntry {
   Constructor {
-    super.Constructor(#b8d24987-001d-4101-b1cb-e83c13cdf299#, "Table of Payments");
-    Description = "Detailed monthly payment schedule";
+    super.Constructor(#b8d24987-001d-4101-b1cb-e83c13cdf299#, `Table of Payments`);
+    Description = `Detailed monthly payment schedule`;
   }
 
   override GetDocument = Document(48pt) {

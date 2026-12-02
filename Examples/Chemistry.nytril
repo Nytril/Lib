@@ -33,7 +33,7 @@ Header = Paragraph {
 
 class HomePage: SitePage {
   Constructor {
-    super.Constructor(Main.Site, #4cff4ec6-8958-499d-a9f3-574593f4ec68#, "Chemistry", "Chemistry and Chemical Compounds");
+    super.Constructor(Main.Site, #4cff4ec6-8958-499d-a9f3-574593f4ec68#, `Chemistry`, `Chemistry and Chemical Compounds`);
 
     Tiles = [
       new DocTile(Main.Documents.PeriodicTable, Icons.grid_view),
@@ -61,19 +61,20 @@ class HomePage: SitePage {
 
 class PropertiesDocument: DocumentEntry {
   Constructor {
-    super.Constructor(#bc4943cb-c846-4d6a-a9bb-f652f2e11632#, "Element Properties");
-    Description = "List of the properties of each element";
+    super.Constructor(#bc4943cb-c846-4d6a-a9bb-f652f2e11632#, `Element Properties`);
+    Description = `List of the properties of each element`;
   }
 
   override GetDocument = Document(0.75") {
     Header {Name};
     ElementPropertiesTable;
     Paragraph {
-      "Source: ";
+      `Source`;
+      ColonSpace;
       new URL("pubchem.ncbi.nlm.nih.gov/periodic-table/");
     };
 
-    Header {"Atomic Mass vs Atomic Number"};
+    Header {`Atomic Mass vs Atomic Number`};
     Chart(100%, 40%) {
       ChartType: Line;
       ChartSeries {
@@ -83,7 +84,7 @@ class PropertiesDocument: DocumentEntry {
       };
     };
 
-    Header {"Electronegativity vs Atomic Number"};
+    Header {`Electronegativity vs Atomic Number`};
     Chart(100%, 40%) {
       ChartType: Line;
       ChartSeries {
@@ -99,8 +100,8 @@ class PropertiesDocument: DocumentEntry {
 
 class CompoundsDocument: DocumentEntry {
   Constructor {
-    super.Constructor(#a9395460-f237-4e85-8fd4-242f6b1150b8#, "Compounds");
-    Description = "Some familiar chemical compounds";
+    super.Constructor(#a9395460-f237-4e85-8fd4-242f6b1150b8#, `Compounds`);
+    Description = `Some familiar chemical compounds`;
   }
 
   override GetDocument = Document(0.75") {
@@ -114,10 +115,10 @@ class CompoundsDocument: DocumentEntry {
       }
     };
 
-    Header {"Chemical Reactions"};
+    Header {`Chemical Reactions`};
     Reactions.ToArray;
     ShowGraph(AtomicElements.Carbon);
-    Header {"Nuclear Reactions"};
+    Header {`Nuclear Reactions`};
     ThoriumDecay;
   };
 
@@ -143,7 +144,8 @@ class CompoundsDocument: DocumentEntry {
       ParAlignment: Center;
       ParBackground: 95%;
       SpaceBefore: 10pt;
-      "Compounds containing ";
+      `Compounds containing`;
+      Space;
       Span {
         element.Name;
         Tip: element;
@@ -164,7 +166,7 @@ class CompoundsDocument: DocumentEntry {
 
 class PeriodicTableDocument: DocumentEntry {
   Constructor {
-    super.Constructor(#1f930e8e-1b56-4d9f-9a95-432a425055d2#, "Periodic Table of the Elements");
+    super.Constructor(#1f930e8e-1b56-4d9f-9a95-432a425055d2#, `Periodic Table of the Elements`);
   }
 
   override GetDocument = Document(0.25", true) {

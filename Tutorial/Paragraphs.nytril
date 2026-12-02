@@ -3,7 +3,7 @@ using Format;
 
 namespace Chapters.Formatting.Sections.Paragraphs;
 
-readonly TutorialLesson Lesson = new(#1e0ee954-bdb1-4e5e-b9f8-986309f4e064#, "Paragraph Formatting", "Paragraphs", "par", "https://youtu.be/0klwAmNHBq8") {
+readonly TutorialLesson Lesson = new(#1e0ee954-bdb1-4e5e-b9f8-986309f4e064#, "Paragraph Formatting", "Paragraphs", "par", "0klwAmNHBq8") {
   Description: Span {
     "Paragraphs wrap content inside the body of a document or frame. ";
     "They are the fundamental container for free flowing text in your documents. ";

@@ -1,0 +1,9 @@
+readonly namespace IgnoreList;
+
+/* This file is revised and sorted programatically. Manual editing is allowed and expected. */
+
+string IgnoreWords = `
+Nytril
+Acme
+`;
+

@@ -17,21 +17,21 @@ enum MatterStates {
   };
 
 
-  None("None", null),
-  Solid("Solid", "s"),
-  Liquid("Liquid", "l"),
-  Gas("Gas", "g"),
-  Plasma("Plasma", "p"),
-  Aqueous("Aqueous", "aq"),
-  Unknown("Unknown", "u"),
+  None(`None`, null),
+  Solid(`Solid`, "s"),
+  Liquid(`Liquid`, "l"),
+  Gas(`Gas`, "g"),
+  Plasma(`Plasma`, "p"),
+  Aqueous(`Aqueous`, "aq"),
+  Unknown(`Unknown`, "u"),
 }
 
 //==================================================================================================
 
 enum ElementOrigins {
-  Primordial("Primordial"),
-  FromDecay("From decay"),
-  Synthetic("Synthetic"),
+  Primordial(`Primordial`),
+  FromDecay(`From decay`),
+  Synthetic(`Synthetic`),
 }
 
 //==================================================================================================
@@ -245,35 +245,39 @@ class AtomicElement: Fact {
       TextHeight: 14pt;
       Table(null, PadR(5), [Column.Fit(2 inch), Column.Fit(2 inch)]) {
         Row {
-          Bold "Electron Configuration";
+          Bold `Electron Configuration`;
           EConfiguration;
         };
         Row {
-          Bold "Oxidation States";
+          Bold `Oxidation States`;
           ShowOxidationStates;
         };
         if (MeltingPoint is valid) {
           Row {
-            Bold "Melting point";
+            Bold `Melting point`;
             MeltingPoint;
           };
         }
         if (BoilingPoint is valid) {
           Row {
-            Bold "Boiling point";
+            Bold `Boiling point`;
             BoilingPoint;
           };
         }
         if (Discovered is valid) {
           Row {
-            Bold "Discovered";
+            Bold `Discovered`;
             Discovered;
           };
         }
       };
       Paragraph;
       Paragraph {
-        Bold "Name derivation: ";
+        Span {
+          Bold;
+          `Name derivation`;
+          ColonSpace;
+        };
         Notes;
       };
     }
@@ -691,8 +695,8 @@ class CompoundNumber {
 
 //==================================================================================================
 
-readonly LinkType ReagentLink  = new(ChemicalReaction, Compound, "Reagent");
-readonly LinkType ReactionLink = new(ChemicalReaction, Compound, "Product");
+readonly LinkType ReagentLink  = new(ChemicalReaction, Compound, `Reagent`);
+readonly LinkType ReactionLink = new(ChemicalReaction, Compound, `Product`);
 
 class ChemicalReaction: Fact {
   enum ReactionTypes {
@@ -807,47 +811,47 @@ readonly namespace<Compound> ChemicalCompounds {
 //==================================================================================================
 
 readonly namespace<ChemicalReaction> Reactions {
-  WaterElectrolysis = new(#01661471-427b-4cf4-8cf5-3a728edd0883#, "Electrolysis of water",
+  WaterElectrolysis = new(#01661471-427b-4cf4-8cf5-3a728edd0883#, `Electrolysis of water`,
     [2 Water],
     [2 DiHydrogen, DiOxygen]
   );
 
-  AmoniaSynthesis = new(#4fcef38a-7553-4abe-a500-825840015768#, "Synthesis of ammonia",
+  AmoniaSynthesis = new(#4fcef38a-7553-4abe-a500-825840015768#, `Synthesis of ammonia`,
     [2 DiHydrogen, 2 DiNitrogen],
     [2 Ammonia]
   );
 
-  HydrogenCombustion = new(#19c0ac55-f349-45e7-bb66-6ac9d7c50d1c#, "Combustion of hydrogen",
+  HydrogenCombustion = new(#19c0ac55-f349-45e7-bb66-6ac9d7c50d1c#, `Combustion of hydrogen`,
     [2 DiHydrogen, DiOxygen],
     [2 Water.Gas]
   );
 
-  MethaneCombustion = new(#b21d1a69-e6d7-4d0c-b7f9-fb968a1478eb#, "Combustion of methane",
+  MethaneCombustion = new(#b21d1a69-e6d7-4d0c-b7f9-fb968a1478eb#, `Combustion of methane`,
     [2 Methane, 2 DiOxygen],
     [CarbonDioxide, 2 Water.Gas]
   );
 
-  Photosynthesis = new(#c06fb71f-8879-45a3-acfc-4f32fd1ba5ca#, "Photosynthesis",
+  Photosynthesis = new(#c06fb71f-8879-45a3-acfc-4f32fd1ba5ca#, `Photosynthesis`,
     [CarbonDioxide, 6 Water],
     [6 DiOxygen, Glucose.Aqueous]
   );
 
-  SulfuricAcidSynthesis = new(#895ff1dc-dfb6-42e2-a121-1307a55e40bb#, "Sulfuric Acid Synthesis",
+  SulfuricAcidSynthesis = new(#895ff1dc-dfb6-42e2-a121-1307a55e40bb#, `Sulfuric Acid Synthesis`,
     [2 Sulfur, 3 DiOxygen, Water],
     [3 SulfuricAcid]
   );
 
-  RustingIron = new(#50bd189c-5f5a-4541-af37-148d48577b02#, "Rusting Iron",
+  RustingIron = new(#50bd189c-5f5a-4541-af37-148d48577b02#, `Rusting Iron`,
     [4 Iron, 3 DiOxygen],
     [2 IronOxide]
   );
 
-  PotassiumCloride = new(#a8472869-8ffb-4d79-8923-47aba73e9c8b#, "Potassium Cloride Synthesis",
+  PotassiumCloride = new(#a8472869-8ffb-4d79-8923-47aba73e9c8b#, `Potassium Cloride Synthesis`,
     [2 PotasiumClorate],
     [3 PotasiumCloride, 2 DiOxygen]
    );
 
-  BatterRising = new(#80750a60-7dba-4026-8d36-296325d4aefd#, "Baked goods rising",
+  BatterRising = new(#80750a60-7dba-4026-8d36-296325d4aefd#, `Baked goods rising`,
     [TartaricAcid.Aqueous, SodiumBiCarbonate.Aqueous],
     [SodiumTartrate, Water, CarbonDioxide]
    );

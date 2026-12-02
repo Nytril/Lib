@@ -2,7 +2,7 @@ using Format;
 
 namespace Chapters.Formatting.Sections.TextFormatting;
 
-readonly TutorialLesson Lesson = new(#a16f0e0f-c474-4bf7-871d-ec7c0cd914b6#, "Formatting Properties", "TextFormatting", "text", "youtu.be/VTASPrEVau4") {
+readonly TutorialLesson Lesson = new(#a16f0e0f-c474-4bf7-871d-ec7c0cd914b6#, "Formatting Properties", "TextFormatting", "text", "VTASPrEVau4") {
   Description: Span {
     "Use a wide variety of formatting properties to program the look of the content in your document. ";
     "Together with the revision mechanism, you can create named styles and combine them with your data to create beautiful, accurate documents. ";

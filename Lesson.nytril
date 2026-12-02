@@ -10,14 +10,14 @@ class TutorialLesson: Fact {
         Title,
         Description,
         Log,
-        YouTube;
+        YouTubeCode;
 
   Constructor(Guid id, title, name=null, log=null, youtube=null) {
     super.Constructor(id);
-    Name    = name;
-    Title   = title;
-    Log     = log;
-    YouTube = youtube;
+    Name        = name;
+    Title       = title;
+    Log         = log;
+    YouTubeCode = youtube;
   }
 }
 
@@ -449,23 +449,14 @@ class ShortLessonDocument: SlideShow {
       Description;
     };
 
-    var url = Video.Lesson.YouTube;
-    if (url is valid) {
+    var ytc = Video.Lesson.YouTubeCode;
+    if (ytc is valid) {
       Paragraph {
         ParAlignment: Center;
-        SpaceBefore: 40pt;
-        HBox {
-          VAlign: Center;
-          TextColor: Colors.Black;
-          TextHeight: 20pt;
-
-          var l = new URL(url);
-          NytrilStyle.YouTubeArrow(l, 20pt);
-          Space;
-          Span {
-            "View on YouTube";
-            Action: l;
-          };
+        "Watch the lesson online";
+        PageBreakBefore: true;
+        AnimationControl(100%, null, null, new YouTubeLink(ytc, Title, 16 / 9)) {
+          Background: Colors.Black;
         };
       };
     }

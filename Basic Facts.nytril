@@ -596,35 +596,43 @@ readonly namespace<Organization> Organizations {
 //======================================================================
 
 readonly namespace<LegalLicense> Licenses {
-  WikimediaCommons = new(#f4b3c310-781d-4791-a6ac-9123e939fed4#, "Wikimedia Commons", "A work is in the public domain in its country of origin and other countries and areas where the copyright term is the author's life plus 100 years or fewer. ") {
+  WikimediaCommons = new(#f4b3c310-781d-4791-a6ac-9123e939fed4#, "Wikimedia Commons",
+    `A work is in the public domain in its country of origin and other countries and areas where the copyright term is the author's life plus 100 years or fewer. `) {
     Link to new URL("https://commons.wikimedia.org/wiki/Commons");
   };
 
-  CCBy4 = new(#b02e136d-afc3-4a01-911f-fa4bd13b3afa#, "Creative Commons By 4.0", "This license enables reusers to distribute, remix, adapt, and build upon the material in any medium or format, so long as attribution is given to the creator. The license allows for commercial use. Credit must be given to the creator. ") {
+  CCBy4 = new(#b02e136d-afc3-4a01-911f-fa4bd13b3afa#, "Creative Commons By 4.0",
+    `This license enables reusers to distribute, remix, adapt, and build upon the material in any medium or format, so long as attribution is given to the creator. The license allows for commercial use. Credit must be given to the creator. `) {
     Link to new URL("https://creativecommons.org/licenses/by/4.0");
   };
 
-  CCBySA4 = new(#b1cde531-6fc4-4970-84e7-18ac5417a734#, "Creative Commons By-SA 4.0", "This license enables reusers to distribute, remix, adapt, and build upon the material in any medium or format, so long as attribution is given to the creator. The license allows for commercial use. If you remix, adapt, or build upon the material, you must license the modified material under identical terms. Credit must be given to the creator. Adaptations must be shared under the same terms. ") {
+  CCBySA4 = new(#b1cde531-6fc4-4970-84e7-18ac5417a734#, "Creative Commons By-SA 4.0",
+    `This license enables reusers to distribute, remix, adapt, and build upon the material in any medium or format, so long as attribution is given to the creator. The license allows for commercial use. If you remix, adapt, or build upon the material, you must license the modified material under identical terms. Credit must be given to the creator. Adaptations must be shared under the same terms. `) {
     Link to new URL("https://creativecommons.org/licenses/by-sa/4.0");
   };
 
-  CCByNC4 = new(#9bac9fca-27fd-4c0c-82fa-ca4f045214a9#, "Creative Commons By-NC 4.0", "This license enables reusers to distribute, remix, adapt, and build upon the material in any medium or format for noncommercial purposes only, and only so long as attribution is given to the creator. Credit must be given to the creator. Only noncommercial uses of the work are permitted. ") {
+  CCByNC4 = new(#9bac9fca-27fd-4c0c-82fa-ca4f045214a9#, "Creative Commons By-NC 4.0",
+    `This license enables reusers to distribute, remix, adapt, and build upon the material in any medium or format for noncommercial purposes only, and only so long as attribution is given to the creator. Credit must be given to the creator. Only noncommercial uses of the work are permitted. `) {
     Link to new URL("https://creativecommons.org/licenses/by-nc/4.0");
   };
 
-  CCByNCSA4 = new(#0d94899e-8b38-45ce-b1fe-8605bf944d84#, "Creative Commons By-NC-SA 4.0", "This license enables reusers to distribute, remix, adapt, and build upon the material in any medium or format for noncommercial purposes only, and only so long as attribution is given to the creator. If you remix, adapt, or build upon the material, you must license the modified material under identical terms. Credit must be given to the creator. Only noncommercial uses of the work are permitted. Adaptations must be shared under the same terms. ") {
+  CCByNCSA4 = new(#0d94899e-8b38-45ce-b1fe-8605bf944d84#, "Creative Commons By-NC-SA 4.0",
+    `This license enables reusers to distribute, remix, adapt, and build upon the material in any medium or format for noncommercial purposes only, and only so long as attribution is given to the creator. If you remix, adapt, or build upon the material, you must license the modified material under identical terms. Credit must be given to the creator. Only noncommercial uses of the work are permitted. Adaptations must be shared under the same terms. `) {
     Link to new URL("https://creativecommons.org/licenses/by-nc-sa/4.0");
   };
 
-  CCByND = new(#457bddc9-b902-462c-9d85-4427e07c8e8e#, "Creative Commons By-ND 4.0", "This license enables reusers to distribute, remix, adapt, and build upon the material in any medium or format for noncommercial purposes only, and only so long as attribution is given to the creator. If you remix, adapt, or build upon the material, you must license the modified material under identical terms. Credit must be given to the creator. Only noncommercial uses of the work are permitted. Adaptations must be shared under the same terms. ") {
+  CCByND = new(#457bddc9-b902-462c-9d85-4427e07c8e8e#, "Creative Commons By-ND 4.0",
+    `This license enables reusers to distribute, remix, adapt, and build upon the material in any medium or format for noncommercial purposes only, and only so long as attribution is given to the creator. If you remix, adapt, or build upon the material, you must license the modified material under identical terms. Credit must be given to the creator. Only noncommercial uses of the work are permitted. Adaptations must be shared under the same terms. `) {
     Link to new URL("https://creativecommons.org/licenses/by-nd/4.0");
   };
 
-  CCByNCND = new(#9e0540e6-23ce-430f-8d07-fadfaddb907a#, "Creative Commons By-NC-ND 4.0", "This license enables reusers to copy and distribute the material in any medium or format in unadapted form only, for noncommercial purposes only, and only so long as attribution is given to the creator. Credit must be given to the creator. Only noncommercial uses of the work are permitted. No derivatives or adaptations of the work are permitted. ") {
+  CCByNCND = new(#9e0540e6-23ce-430f-8d07-fadfaddb907a#, "Creative Commons By-NC-ND 4.0",
+   `This license enables reusers to copy and distribute the material in any medium or format in unadapted form only, for noncommercial purposes only, and only so long as attribution is given to the creator. Credit must be given to the creator. Only noncommercial uses of the work are permitted. No derivatives or adaptations of the work are permitted. `) {
     Link to new URL("https://creativecommons.org/licenses/by-nc-nd/4.0");
   };
 
-  MIT = new(#882c55c4-b9ad-40f4-b2d5-2ae589351626#, "MIT", "This license enables reusers to copy and distribute the material provided that a specific notice is displayed. ") {
+  MIT = new(#882c55c4-b9ad-40f4-b2d5-2ae589351626#, "MIT",
+    `This license enables reusers to copy and distribute the material provided that a specific notice is displayed. `) {
     Link to new URL("https://opensource.org/license/mit");
   };
 }

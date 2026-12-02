@@ -111,9 +111,7 @@ readonly namespace NytrilStyle {
   NameSpace(Attribute s) = "{0} namespace "(s.Prototype);
 
   OpAttribute(Attribute prop) = Span {
-    "using the ";
-    PropName(prop);
-     " operator.";
+    `using the {0} operator.`(PropName(prop));
   };
 
   KW(Attribute prop) = Span {
@@ -123,13 +121,13 @@ readonly namespace NytrilStyle {
   };
 
   Keyword(Attribute prop) = Span {
-    " using the keyword ";
+    ` using the keyword `;
     KW(prop);
   };
 
-  OpText(x)  = Operator("using the operator", x);
+  OpText(x)  = Operator(`using the operator`, x);
 
-  ArrayIndex = Operator("square brackets", "[]");
+  ArrayIndex = Operator(`square brackets`, "[]");
 
   StandardLogo = Shape(NytrilPalette.LogoGradient) {
     AppIcons.NytrilLogo;

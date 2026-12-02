@@ -156,7 +156,7 @@ Nick(name) = {
 
 ListPeople(FamilyMember[] list) = Span {
   Span {
-    LastSeparator: " and ";
+    LastSeparator: ` and `;
     Separator: CommaSpace;
     (each list).ShowLink;
   };
@@ -223,7 +223,7 @@ class BornEvent: Event {
 
   override GetLayoutSpan = Span {
     Person.ShowFullLink(false);
-    " was born";
+    ` was born`;
   };
 
   override Icon GetIcon = Icons.child_care;
@@ -238,7 +238,7 @@ class DiedEvent: BornEvent {
 
   override GetLayoutSpan = Span {
     Person.ShowFullLink(false);
-    " died";
+    ` died`;
   };
 
   override Icon GetIcon = Icons.deceased;
@@ -340,7 +340,7 @@ class FamilyMember: Person {
     if (Died is valid) {
       Span {
         TextColor: Colors.DarkGray;
-        Styles.TextDate(", died ", Died);
+        Styles.TextDate(`, died `, Died);
       }
     }
   };
@@ -349,7 +349,7 @@ class FamilyMember: Person {
     if (Born is valid) {
       if (DeathDateUnknown is valid) {
         Paragraph {
-          "Unknown time of death";
+          `Unknown time of death`;
         }
       }
       else if (Died is not valid and (Metrics.CurrentDate - Born).Years < 100) {
@@ -358,17 +358,17 @@ class FamilyMember: Person {
           var years = Math.Floor(age.Years);
           if (years < 2) {
             if (years < 0.09)
-              "{0} days old"(Math.Floor(age.Days));
+              `{0} days old`(Math.Floor(age.Days));
             else
-              "{0} months old"(Math.Floor(age.Years * 12.0));
+              `{0} months old`(Math.Floor(age.Years * 12.0));
           }
           else
-            "{0} years old"(years);
+            `{0} years old`(years);
         }
       }
 
       Paragraph {
-        Styles.TextDate("Born ", Born);
+        Styles.TextDate(`Born `, Born);
         var place = FindFirstFact(BornLink);
         if (place is valid) {
           " in ";
@@ -378,7 +378,7 @@ class FamilyMember: Person {
         if (Died is valid) {
           LineBreak;
           Span {
-            Styles.TextDate("Died ", Died);
+            Styles.TextDate(`Died `, Died);
             Styles.DiedAtAge(this);
           };
         }
@@ -399,7 +399,7 @@ class FamilyMember: Person {
     if (Parents is valid) {
       Paragraph {
         Bold;
-        "Parents";
+        `Parents`;
       };
       Paragraph {
         LeftIndent: 12pt;
@@ -414,7 +414,7 @@ class FamilyMember: Person {
     var stories = FindFacts(Story) as Story[];
     if (stories is valid) {
       Span {
-        Bold "Stories"; ColonSpace;
+        Bold `Stories`; ColonSpace;
         Span {
           Separator: CommaSpace;
           foreach (var story in stories) {
@@ -457,12 +457,12 @@ class FamilyMember: Person {
 
           if (children.Length > 0) {
             if (children.Length > 1)
-              " with {0} children: "(children.Length);
+              ` with {0} children: `(children.Length);
             else
-              " with one child: ";
+              ` with one child: `;
             Span {
               Separator: CommaSpace;
-              LastSeparator: " and ";
+              LastSeparator: ` and `;
               (each children).ShowFullLink(false);
             }
           }
@@ -560,7 +560,7 @@ class Couple: Fact {
 
   Constructor(Guid id, FamilyMember partner1, FamilyMember partner2) {
     super.Constructor(id);
-    System.Assert(partner1 is valid and partner2 is valid, "Expecting both partners");
+    System.Assert(partner1 is valid and partner2 is valid, `Expecting both partners`);
     Partner1 = partner1;
     Partner2 = partner2;
     Link.Connect(this, partner1);
@@ -722,7 +722,7 @@ readonly namespace Styles {
   }
 
   DiedAtAge(FamilyMember person) = Span {
-     ", at age {0}"(Math.Floor((person.Died - person.Born).Years))
+     `, at age {0}`(Math.Floor((person.Died - person.Born).Years))
   };
 
   LevelPar(level, border=true) = Paragraph(border ? BorderL(new(3pt, 3pt, 90%)) : null) {
@@ -809,7 +809,7 @@ readonly namespace Timeline {
   };
 
   Show = Block {
-    DocSection("Timeline");
+    DocSection(`Timeline`);
     var rows = Math.Floor(((ExtentHeight - 1") toscale Units.pixels) / (RowHeight toscale Units.pixels));
 
     ShowBlock(each (SortedEvents / rows));
@@ -849,7 +849,7 @@ class FamilyDocument: DocumentEntry {
     super.Constructor(docid, title);
     FamilyLines = lines;
     Title       = Name;
-    Description = "Collect and display family history events and people";
+    Description = `Collect and display family history events and people`;
   }
 
   override GetDocument = Document(Metrics.MainMargin) {
@@ -863,14 +863,14 @@ class FamilyDocument: DocumentEntry {
     Timeline.Show;
 
     if (StoryList.Length > 0) {
-      DocSection("Stories");
+      DocSection(`Stories`);
       Block {
         Styles.Header2(Name);
         (each StoryList).ShowFullEvent(ExtentWidth);
       };
     }
 
-    ShowFamilyMembers("Family Members");
+    ShowFamilyMembers(`Family Members`);
   };
 
   static ShowPortrait(Couple couple) = HBox {
@@ -998,7 +998,7 @@ class FamilyDocument: DocumentEntry {
   };
 
   ShowTree(FamilyLineClass line) = Block {
-    Styles.Header1("The descendants of " line.Root.Title);
+    Styles.Header1(`The descendants of {0}`(line.Root.Title));
     TreeBox(ExtentWidth, null) {
       TextHeight: line.TextHeight;
 

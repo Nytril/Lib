@@ -1,0 +1,64 @@
+using Format;
+
+include "Site";
+//=====================================================================
+
+readonly NytrilIconSite Main.Site = new("Nytril.Examples.VideoPlayer", Icons.video_file);
+
+//=====================================================================
+
+readonly Main.Documents = [new VideoDocument, new BlankDocument];
+
+//=====================================================================
+
+class VideoDocument: DocumentEntry {
+  static readonly Edge CEdge = new(1, 3);
+  static readonly      EOpt  = {BorderRadius: 5};
+
+  Constructor {
+    super.Constructor(#c65264ab-4d8f-4057-bbbd-57177fb97d9f#, "Video Player");
+  }
+
+  Edit(name) = VBox {
+    TextHeight: 16pt;
+    Margin: PadAll(10);
+    name;
+  };
+
+  override GetDocument = Document {
+    var border = 5;
+    var aspect = 9 / 16;
+    var vid    = new MediaFile("C:/Users/shawn/Documents/Code/Nytril/DevFiles/Lesson Videos/Fills/Short/video.mp4", "Colors and Fills", aspect);
+
+//     var vid    = new YouTubeLink("eEq4A_cOes8", "Colors and Fills", aspect);
+    AnimationControl(400 + border*2, null, new Edge(border, 0, Colors.Red), vid) {
+      Background: Colors.Black;
+      BorderClip: true;
+      BorderRadius: 5;
+/*
+      Canvas(100%, 100%) {
+        HBox {
+          HAlignment: Center;
+          TextHeight: 30;
+          TextColor: Colors.White;
+          vid .Title;
+        };
+      };
+*/
+    };
+  };
+}
+
+//=====================================================================
+
+class BlankDocument: DocumentEntry {
+  Constructor {
+    super.Constructor(#829b219b-5469-4f33-a50e-713fcc789097#, "Blank");
+  }
+
+  override GetDocument = Document {
+    "Blank";
+  };
+}
+
+//=====================================================================

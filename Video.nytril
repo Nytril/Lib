@@ -5,13 +5,15 @@ using Format, IO;
 class VideoFrame {
   delegate DrawFunction(Size size);
 
+  var double       StartTime,
+                   Duration;
   var int          Index;
-  var double       Duration;
   var bool         Fade;
   var DrawFunction Draw;
 
-  Constructor(int index, duration, bool fade, DrawFunction draw) {
+  Constructor(int index, double start, double duration, bool fade, DrawFunction draw) {
     Index    = index;
+    StartTime    = start;
     Duration = duration;
     Fade     = fade;
     Draw     = draw;
@@ -33,6 +35,7 @@ class VideoChapter {
 //==================================================================================
 
 class AudioFile {
+  var Sound  Audio;
   var        FullPath,
              RelPath,
              Text;
@@ -41,11 +44,12 @@ class AudioFile {
   var bool   Caption,
              FileFound;
 
-  Constructor(fullpath, relpath, text, duration, bool caption) {
+  Constructor(Sound audio, fullpath, relpath, text, bool caption) {
+    Audio     = audio;
     FullPath  = fullpath;
     RelPath   = relpath;
     Text      = text;
-    Duration  = duration;
+    Duration  = audio.Duration;
     Caption   = caption;
     FileFound = FileExists(fullpath);
   }
@@ -272,32 +276,31 @@ class VideoBuilder {
   }
 
   AudioFile AddAudioFile(fullpath, relpath, text, bool caption) {
-    var duration = GetAudioDuration(fullpath);
-    if (duration > 0.0) {
-      var f = new AudioFile(fullpath, relpath, text, duration, caption);
+    var sound = Sound.Read(fullpath, 1.0);
+    if (sound is valid) {
+      var f = new AudioFile(sound, fullpath, relpath, text, caption);
       AudioFiles.Add(f);
       return f;
     }
     return null;
   }
 
-  AudioFrame AddAudio(AudioFile file, double pause) {
-    var f = new AudioFrame(file, VideoTime, pause);
-    AudioFrames.Add(f);
-    return f;
+  void AddAudio(AudioFile file, double start, double pause) {
+    AudioFrames.Add(new(file, start, pause));
   }
 }
 
 //==================================================================================
 
 class LessonBuilder: VideoBuilder {
-  const double ClickPause   = 1.0;
-  const double SplashPause  = 2.0;
-  const double TitlePause   = 1.0;
-  const double ContentPause = 2.0;
-  const double FollowPause  = 1.0;
-  const double ClickDelta   = 0.2;
-  const double ShortSplash  = 2.0;
+  const double ClickPause   = 1.0,
+               SplashPause  = 2.0,
+               TitlePause   = 1.0,
+               ContentPause = 2.0,
+               FollowPause  = 1.0,
+               ClickDelta   = 0.2,
+               ShortSplash  = 2.0,
+               ClickTotal   = ClickPause + ClickDelta;
 
   static readonly FollowUsText = Span {
     "To contact us or see this lesson document online, use the links provided in the description. ";
@@ -341,7 +344,7 @@ class LessonBuilder: VideoBuilder {
     if (full) {
       pause = TitlePause;
       var intro = AddAudioFile(root introfile, relroot introfile, "Intro", false);
-      AddAudio(intro, 0);
+      AddAudio(intro, VideoTime, 0);
 
       MakeVideoFrame(size => SeriesIntro(size, null), SplashPause, false);
       MakeVideoFrame(size => SeriesIntro(size, Lesson.Title), intro.Duration - SplashPause + TitlePause, true);
@@ -351,7 +354,7 @@ class LessonBuilder: VideoBuilder {
       AddChapter("Lesson Contents");
       var contents = AddAudioFile(source contentfile, relaudio contentfile, Lesson.Description, true);
       if (contents is valid) {
-        AddAudio(contents, ContentPause);
+        AddAudio(contents, VideoTime, ContentPause);
         MakeVideoFrame(@LessonIntro, contents.Duration + ContentPause, true);
       }
       else
@@ -373,11 +376,11 @@ class LessonBuilder: VideoBuilder {
       if (f is valid) {
         AddChapter(e.Title);
         if (full) {
-          AddAudio(f, pause - ClickDelta);
-          AddAudio(click, ClickPause + ClickDelta);
+          AddAudio(f, VideoTime, pause - ClickDelta);
+          AddAudio(click, VideoTime + f.Duration + ClickPause - ClickDelta, ClickTotal);
         }
         else
-          AddAudio(f, pause);
+          AddAudio(f, VideoTime, pause);
 
         if (e.Sel is valid or e.Tip is valid) {
           var code = Math.Min(f.Duration * 60%, 2.0);
@@ -411,13 +414,13 @@ class LessonBuilder: VideoBuilder {
 
     if (full) {
       AddChapter("Thanks for watching");
-      AddAudio(follow, pause);
+      AddAudio(follow, VideoTime, pause);
       MakeVideoFrame(@FollowUs, follow.Duration + FollowPause, true);
       EndBackground = VideoTime;
       EndFade       = follow.Duration;
 
       var outro = AddAudioFile(root outrofile, relroot outrofile, "Outro", false);
-      AddAudio(outro, FollowPause);
+      AddAudio(outro, VideoTime, FollowPause);
       MakeVideoFrame(size => SeriesIntro(size, Lesson.Title), 7, true);
     }
     else {
@@ -750,12 +753,40 @@ class LessonBuilder: VideoBuilder {
   };
 
   void MakeVideoFrame(VideoFrame.DrawFunction draw, double duration, bool fade=false) {
-    Frames.Add(new(VideoIndex++, duration, fade, draw));
+    Frames.Add(new(VideoIndex++, VideoTime, duration, fade, draw));
     VideoTime += duration;
   }
 
   void ShowLesson(LessonExample lesson, LessonExample.ShowOptions options, double duration, bool fade=false) {
     MakeVideoFrame(size => lesson.FormatVideo(size, options), duration, fade);
+  }
+}
+
+//=====================================================================
+
+class LessonAnimation: Animation {
+  var LessonBuilder Builder;
+  var Sound         Audio;
+
+  Constructor(LessonBuilder builder, Size size, name) {
+    super.Constructor(size.Width, size.Height, 30, name);
+    Builder = builder;
+    Audio   = new(builder.VideoTime, 2, 48000);
+
+    // Background track
+    var music = Sound.Read(res "../DevFiles/Lesson Videos/Theme.wav");
+    Audio.Mix(music, 50%, builder.StartBackground, builder.VideoTime - builder.StartBackground);
+
+
+    foreach (var a in builder.AudioFrames) {
+      var f = a.File;
+      Audio.Mix(f.Audio, 1.0, a.StartTime, f.Duration);
+    }
+
+    foreach (var f in Builder.Frames)
+      AddScene(f.Draw(size), f.StartTime, f.Duration);
+
+    SetSoundTrack(Audio);
   }
 }
 

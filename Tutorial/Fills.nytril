@@ -3,7 +3,7 @@ using Format;
 
 namespace Chapters.Formatting.Sections.Fills;
 
-readonly TutorialLesson Lesson = new(#292ffb8f-5144-4624-9067-094b815327e9#, "Colors and Fills", "Fills", "fil", "https://youtu.be/f8MxWW2yUjk") {
+readonly TutorialLesson Lesson = new(#292ffb8f-5144-4624-9067-094b815327e9#, "Colors and Fills", "Fills", "fil", "f8MxWW2yUjk") {
   Description: Span {
     "Nytril gives you full control over colors and fill patterns with lines, shapes and text. ";
     "Use a color palette and different fill gradients to make colorful and informative documents. ";

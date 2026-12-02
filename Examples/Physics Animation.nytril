@@ -87,10 +87,6 @@ class PhysicsAnimation: Animation {
 
     Audio = new(Options.Time, 2, SampleRate);
 
-// Add a background track
-//    var music = Sound.Read(res "../DevFiles/Lesson Videos/Theme.wav");
-//    Audio.Mix(music, 0, 1.0, Options.Time);
-
     var frames = Math.Round(Options.Time * FramesPerSecond);
     var tic    = 1.0 / FramesPerSecond;
     for (int f = 0; f < frames; ++f) {
@@ -191,13 +187,13 @@ class PhysicsAnimation: Animation {
     b2.Vx -= (impulse / m2) * nx;
     b2.Vy -= (impulse / m2) * ny;
 
-    Audio.Mix(Clack, Time, vnormal * 0.005); // Volume proportional to impact speed
+    Audio.Mix(Clack, Math.Min(vnormal * 0.001, 25%), Time); // Volume proportional to impact speed
   }
 
   void Wall(v) {
     v = Math.Abs(v);
     if (v > 4)
-      Audio.Mix(Thud, Time, v * 0.04);
+      Audio.Mix(Thud, Math.Min(v * 0.003, 25%), Time);
   }
 
   void CheckBounds(Ball b) {
@@ -300,7 +296,7 @@ Sound MakeSound(double frequency, double duration) {
   return sound;
 }
 
-SoundChart(Sound sound) = Chart(100%, 2") {
+SoundChart(Sound sound) = Chart(50%, 2") {
   var channel = sound.GetChannel(0);
   ChartType: Line;
   XLabel: "Seconds";

@@ -2,7 +2,7 @@ using Format;
 
 namespace Chapters.Formatting.Sections.MathFormatting;
 
-readonly TutorialLesson Lesson = new(#ab14edd1-c877-41cd-b93a-abf0dc2d81dd#, "Math Formatting", "MathFormatting", "math", "youtu.be/26eQQWji7tM") {
+readonly TutorialLesson Lesson = new(#ab14edd1-c877-41cd-b93a-abf0dc2d81dd#, "Math Formatting", "MathFormatting", "math", "26eQQWji7tM") {
   Description: Span {
     "Create professionally typeset math equations using a small number of formatting primitives. ";
   };

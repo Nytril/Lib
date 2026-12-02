@@ -2,7 +2,7 @@ using Format;
 
 namespace Chapters.Formatting.Sections.Hyperlinks;
 
-readonly TutorialLesson Lesson = new(#33766643-430b-4d2d-83d9-31572a89f15f#, "Hyperlinks and Tips", "Hyperlinks", "link", "https://youtu.be/6rrTNDsIkNg") {
+readonly TutorialLesson Lesson = new(#33766643-430b-4d2d-83d9-31572a89f15f#, "Hyperlinks and Tips", "Hyperlinks", "link", "6rrTNDsIkNg") {
   Description: Span {
     "Use hyperlinks to create content that is connected to other Nytril documents or content on the Web. ";
     "Connect user input to different types of custom actions to create dynamiclly generated content. ";

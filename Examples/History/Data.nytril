@@ -193,9 +193,9 @@ readonly namespace<Comment> Comments {
     Link to GeorgeWashington;
     Reference: References.GeorgeWashington;
     Text: Span {
-      "An American soldier, statesman, and Founding Father who served as the first President of the United States from 1789 to 1797. ";
-      "Appointed by the Continental Congress as commander of the Continental Army, Washington led the Patriot forces to victory in the American Revolutionary War, and presided at the Constitutional Convention of 1787, which established the Constitution of the United States and a federal government. ";
-      "Washington has been called the \"Father of the Nation\" for his manifold leadership in the formative days of the country.";
+      `An American soldier, statesman, and Founding Father who served as the first President of the United States from 1789 to 1797. `;
+      `Appointed by the Continental Congress as commander of the Continental Army, Washington led the Patriot forces to victory in the American Revolutionary War, and presided at the Constitutional Convention of 1787, which established the Constitution of the United States and a federal government. `;
+      `Washington has been called the "Father of the Nation" for his manifold leadership in the formative days of the country.`;
     }
   };
 
@@ -203,10 +203,10 @@ readonly namespace<Comment> Comments {
     Link to ThomasJefferson;
     Reference: References.ThomasJefferson;
     Text: Span {
-      "An American statesman, diplomat, lawyer, architect, philosopher, and Founding Father who served as the third president of the United States from 1801 to 1809. ";
-      "He had previously served as the second vice president of the United States under John Adams and as the first United States Secretary of State under George Washington. ";
-      "The principal author of the Declaration of Independence, Jefferson was a proponent of democracy, republicanism, and individual rights, motivating American colonists to break from the Kingdom of Great Britain and form a new nation; ";
-      "he produced formative documents and decisions at both the state and national levels.";
+      `An American statesman, diplomat, lawyer, architect, philosopher, and Founding Father who served as the third president of the United States from 1801 to 1809. `;
+      `He had previously served as the second vice president of the United States under John Adams and as the first United States Secretary of State under George Washington. `;
+      `The principal author of the Declaration of Independence, Jefferson was a proponent of democracy, republicanism, and individual rights, motivating American colonists to break from the Kingdom of Great Britain and form a new nation; `;
+      `he produced formative documents and decisions at both the state and national levels.`;
     };
   };
 
@@ -214,9 +214,9 @@ readonly namespace<Comment> Comments {
     Link to JohnAdams;
     Reference: References.JohnAdams;
     Text: Span {
-      "An American statesman, attorney, diplomat, writer, and Founding Father who was the second president of the United States. ";
-      "Before his presidency, he was a leader of the American Revolution that achieved independence from Great Britain. ";
-      "Adams was a dedicated diarist and regularly corresponded with many important figures in early American history, including his wife and adviser Abigail Adams and Thomas Jefferson";
+      `An American statesman, attorney, diplomat, writer, and Founding Father who was the second president of the United States. `;
+      `Before his presidency, he was a leader of the American Revolution that achieved independence from Great Britain. `;
+      `Adams was a dedicated diarist and regularly corresponded with many important figures in early American history, including his wife and adviser Abigail Adams and Thomas Jefferson`;
     };
   };
 
@@ -224,8 +224,8 @@ readonly namespace<Comment> Comments {
     Link to JohnQuincyAdams;
     Reference: References.JohnQuincyAdams;
     Text: Span {
-      "An American statesman, diplomat, lawyer, and diarist, who served as the 6th president of the United States from 1825 to 1829. ";
-      "He previously served as the 8th United States Secretary of State from 1817 to 1825.";
+      `An American statesman, diplomat, lawyer, and diarist, who served as the 6th president of the United States from 1825 to 1829. `;
+      `He previously served as the 8th United States Secretary of State from 1817 to 1825.`;
     };
   };
 
@@ -233,9 +233,9 @@ readonly namespace<Comment> Comments {
     Link to Events.WarForIndependance;
     Reference: References.WarForIndependance;
     Text: Span {
-      "Also known as the Revolutionary War or American War of Independence. It secured a United States of America independent from Great Britain. ";
-      "The American Patriots were supported by France and Spain, conflict taking place in North America, the Caribbean, and Atlantic Ocean. ";
-      "It ended when Britain accepted American independence in the Treaty of Paris, while the Treaties of Versailles resolved separate conflicts with France and Spain.";
+      `Also known as the Revolutionary War or American War of Independence. It secured a United States of America independent from Great Britain. `;
+      `The American Patriots were supported by France and Spain, conflict taking place in North America, the Caribbean, and Atlantic Ocean. `;
+      `It ended when Britain accepted American independence in the Treaty of Paris, while the Treaties of Versailles resolved separate conflicts with France and Spain.`;
     };
   };
 
@@ -243,10 +243,10 @@ readonly namespace<Comment> Comments {
     Link to Events.DeclarationOfIndependance;
     Reference: References.DeclarationOfIndependance;
     Text: Span {
-      "The United States Declaration of Independence is the pronouncement adopted by the Second Continental Congress meeting in Philadelphia, Pennsylvania, on July 4, 1776. ";
-      "Enacted during the American Revolution, the Declaration explains why the Thirteen Colonies at war with the Kingdom of Great Britain regarded themselves as thirteen independent sovereign states, no longer under British rule. ";
-      "With the Declaration, these new states took a collective first step in forming the United States of America. ";
-      "The declaration was signed by 56 of America's Founding Fathers, congressional representatives from New Hampshire, Massachusetts Bay, Rhode Island and Providence Plantations, Connecticut, New York, New Jersey, Pennsylvania, Maryland, Delaware, Virginia, North Carolina, South Carolina, and Georgia.";
+      `The United States Declaration of Independence is the pronouncement adopted by the Second Continental Congress meeting in Philadelphia, Pennsylvania, on July 4, 1776. `;
+      `Enacted during the American Revolution, the Declaration explains why the Thirteen Colonies at war with the Kingdom of Great Britain regarded themselves as thirteen independent sovereign states, no longer under British rule. `;
+      `With the Declaration, these new states took a collective first step in forming the United States of America. `;
+      `The declaration was signed by 56 of America's Founding Fathers, congressional representatives from New Hampshire, Massachusetts Bay, Rhode Island and Providence Plantations, Connecticut, New York, New Jersey, Pennsylvania, Maryland, Delaware, Virginia, North Carolina, South Carolina, and Georgia.`;
     };
   };
 }
@@ -357,7 +357,7 @@ class PersonEvents: Content {
     var table = new TimelineClass(Person);
     style.Par {
       style.TableReference(table);
-      " shows a list of the major events in the life of ";
+      ` shows a list of the major events in the life of `;
       ContentStyle.GetFullName(Person); DotSpace;
     };
     style.AddTable(table, FigureOptions.Here);
@@ -400,7 +400,7 @@ class PersonSection: Content {
     super.Constructor(null);
     var intro = new PersonIntro(reference);
     Title       = intro.Title;
-    intro.Title = "Overview";
+    intro.Title = `Overview`;
     AddContent(intro);
     AddContent(new PersonEvents(intro.Person));
   }
@@ -409,8 +409,8 @@ class PersonSection: Content {
 //=====================================================================
 
 readonly DocReference PaperReference = new(#7038de1c-1d87-4edc-8eb8-a2f2f841e189#, Article) {
-  Title: "History of the Early United States";
-  Subtitle: "The first four presidents";
+  Title: `History of the Early United States`;
+  Subtitle: `The first four presidents`;
   AuthorLink to [People.David_McCullum, People.Isabel_Allen];
 };
 
@@ -418,7 +418,7 @@ class HistoryContentClass: AuthoredContent {
   Constructor(DocReference reference) {
     super.Constructor(reference.Title, reference);
     Correspondant = People.David_McCullum;
-    Keywords = ["United States", "History"];
+    Keywords = [`United States`, `History`];
   }
 }
 
@@ -439,8 +439,8 @@ class PaperContent: HistoryContentClass {
 //=====================================================================
 
 readonly DocReference BookReference = new(#b60b7e59-904c-4d4b-8013-def4dc7dddd7#, Book) {
-  Title: "History of the United States";
-  Subtitle: "The early years";
+  Title: `History of the United States`;
+  Subtitle: `The early years`;
   AuthorLink to People.David_McCullum;
 };
 
@@ -498,10 +498,10 @@ namespace History {
           ShowPortrait(other, 0.75");
           style.Par {
             ShowDate(null, union.Married);
-            ": married to ";
+            `: married to `;
             other;
             if (union.Divorced is valid) {
-              " divorced on ";
+              ` divorced on `;
               union.Divorced;
             }
           };
@@ -516,7 +516,7 @@ namespace History {
                 ShowDate(null, child.Born);
                 ": ";
                 child;
-                " was born";
+                ` was born`;
               };
             };
           }
@@ -552,7 +552,7 @@ namespace History {
     Paragraph(BorderB(0.5pt), [2.5", 4.8"]) {
       person;
       Tab;
-      ShowDates("Born ", FindOccurrenceDate(person, BornLink), "\tDied ", FindOccurrenceDate(person, DiedLink));
+      ShowDates(`Born `, FindOccurrenceDate(person, BornLink), Tab `Died `, FindOccurrenceDate(person, DiedLink));
     };
 
     var comments = person.FindFacts(Comment) as Comment[];
@@ -575,7 +575,8 @@ namespace History {
       Paragraph {
         LeftIndent: 10pt;
         Bold;
-        "Offices:"
+        `Offices`;
+        Colon;
       };
       ListBlock {
         var officetenures = (new OfficeTenure(person, each offices)).ToSortedArray(false);

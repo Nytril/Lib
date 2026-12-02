@@ -33,10 +33,10 @@ HelpFolder = Folder("Help");
 
 readonly Example[] LearnMore = [
   new(Lang.Introduction, HelpFolder FileName("Introduction"), Icons.content_paste),
-  new("Formatting Overview", HelpFolder FileName("Formatting Overview"), Icons.format_size),
-  new("Tutorial", Folder("Tutorial") FileName("Tutorial"), Icons.school),
-  new("Install Git Desktop", HelpFolder FileName("Install Git"), Icons.install_desktop),
-  new("Install Nytril Desktop", HelpFolder FileName("Install Nytril"), Icons.get_app)
+  new(`Formatting Overview`, HelpFolder FileName("Formatting Overview"), Icons.format_size),
+  new(`Tutorial`, Folder("Tutorial") FileName("Tutorial"), Icons.school),
+  new(`Install Git Desktop`, HelpFolder FileName("Install Git"), Icons.install_desktop),
+  new(`Install Nytril Desktop`, HelpFolder FileName("Install Nytril"), Icons.get_app)
 ];
 
 //======================================================================
@@ -111,7 +111,7 @@ class AboutDocument: DocumentEntry {
         Row {
           NytrilStyle.SiteIcon(ex.Icon);
           Span {
-            Tip: "Preview this example";
+            Tip: `Preview this example`;
             Action: new Action(Actions.RunScript, ex.Main);
             ex.Title;
           };

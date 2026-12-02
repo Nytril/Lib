@@ -6,6 +6,9 @@ Description = DescriptionBlock {
   Paragraph {
     "ListBlocks are collections of items that are numbered or bulleted. ";
     "If present, the enumerator specifies a string OR a delegate taking a 1-based index as a parameter. ";
+    "The start parameter indicates the number to start counting the enumeration (def=1). ";
+    "textpos is the offset of the text from the left margin of the list. ";
+    "markerpos is an offset adjustment to the position of the marker. ";
   };
 };
 
@@ -23,7 +26,7 @@ Example3 = ListBlock(@Enumerators.RomanDot) {
   Items;
 };
 
-Example4 = ListBlock(i => "Number {0})"(i), 101) {
+Example4 = ListBlock(i => "#{0}#)"(i), 101, 60pt) {
   Items;
 };
 
@@ -36,4 +39,17 @@ Example5 = ListBlock(@Enumerators.Number) {
   "Two";
 };
 
-Main.Help = new HelpExample(attribute(Format.ListBlock), 5);
+Example6 = ListBlock(Tex.EmDash) {
+  "One";
+  ListItem {
+    "Two";
+    ListBlock(Tex.blackcirc) {
+      "A"; "B"; "C";
+    };
+  };
+  "Three";
+};
+
+
+
+Main.Help = new HelpExample(attribute(Format.ListBlock), 6);
