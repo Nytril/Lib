@@ -133,20 +133,25 @@ class MyDocument: DocumentEntry {
       `The type you use depends on how the string will be used in your code. `
     };
     ListBlock {
-      var table = Table(0.25, PadLR(3), [Column.Fit(3")]);
+      var table = Table(0.25, PadLR(5pt), [Column.Fit(2")]);
       ListItem {
-        Bold `Lang Strings`;
-        `Strings that contain user-facing language are coded inside "backtick" characters (``lang string``). `;
-        `All characters are treated as literal including tabs and line breaks except for: `;
-        Italic `Special sequences in a lang string:`;
+        Bold `Language Strings`;
+        Paragraph {
+          `Strings that contain user-facing language are coded inside "backtick" characters ({0}). `("`lang string`");
+          `All characters are treated as literal including tabs and line breaks except for: `;
+        };
+        Italic "Special sequences in a Lang string:";
         table {
           Row {`Argument`; "{n}"};
           Row {`Backtick`; "``"};
         };
       };
       ListItem {
-        Bold `Code Strings`;
-        `Strings that contain file paths, field names, urls or other values that are not intended for translation, are coded inside double-quotes ("code string"). `;
+        Bold `Literal Strings`;
+        Paragraph {
+          `Strings that are not intended to be translated or spell-checked, are coded inside double-quotes ("literal string"). `;
+          `This includes file paths, database field names, code, URLs or other exact string values. `;
+        };
         Italic `Special sequences in a code string:`;
         table {
           Row {`Argument`; "{n}"};
@@ -189,7 +194,7 @@ class MyDocument: DocumentEntry {
       Emph `Neither the formatter nor the revision are changed by this operation. `;
       `This means that revisions can be built from other revisions without causing side effects. `;
       `A revised formatter can, in turn, be revised further to achieve the desired style structure. `;
-      `This is same idea as cascading style sheets in web programming and styles in word processors. `;
+      `This is the same idea as Cascading Style Sheets in web programming and styles in word processors. `;
     };
 
     BodyPar {
@@ -204,7 +209,7 @@ class MyDocument: DocumentEntry {
     SourcePar(attribute Examples.RevisedPar);
 
     BodyPar {
-      `If a new revision has a property that is the same as a property from a previous revision (in this case TextColor), then the latter overrides the former. `;
+      `If a new revision has a property that is the same as a property from a previous revision, then the latter overrides the former. `;
       `In the next example, the red paragraph from the previous example is revised with a blue color. `;
       `Again, this does not change the previous paragraph, but instead makes a new object with the revised properties. `;
       `This allows you to reuse existing styles, while making surgical changes as needed. `;
@@ -273,7 +278,7 @@ class MyDocument: DocumentEntry {
                 ParAlignment: Justify;
                 `Content fills horizontally `;
                 Icons.arrow_forward;
-                ` until the end of the line is reached and a `; Underline `new line`; ` is created. `;
+                ` until the end of the line is reached, and a `; Underline `new line`; ` is created. `;
               }
             };
           };
@@ -284,7 +289,7 @@ class MyDocument: DocumentEntry {
     Heading {`The Basic Formatters`};
     BodyPar {
       `Now that you understand a little about the two kinds of flow, let's take a look at a few of the workhorses. `;
-      `In most documents, almost all of the formatting work will be handled by the formatters below. `;
+      `In most documents, almost all the formatting work will be handled by the formatters below. `;
       `There is a comprehensive list of formatters at the end. `;
     };
 
@@ -292,7 +297,7 @@ class MyDocument: DocumentEntry {
     BodyPar {
       `A Span is a collection of elements with its own text-formatting properties. `;
       `A Span never exists in a document by itself and will always be placed inside a Paragraph either explicitly or implicitly. `;
-      `If you want to changed the formatting of some text in a paragraph without changeing the text around it, put it in a Span. `;
+      `If you want to change the formatting of text in a paragraph without affecting the text surrounding it, put it in a Span. `;
     };
     SourcePar(attribute Examples.ExampleSpan);
 
@@ -308,10 +313,10 @@ class MyDocument: DocumentEntry {
     BodyPar {
       `A Block is a collection of Paragraphs and Tables (and other Blocks) that flow downward in a document. `;
       `A Block is a convenient way of gathering vertically oriented content together and assigning common properties to the elements. `;
-      `If a child element of a block is not already a Paragraph or Table, it will be 'promoted' the be a Paragraph and it will appear on a new line. `;
+      `If a child element of a block is not already a Paragraph or Table, it will be 'promoted' to be a Paragraph, and it will appear on a new line. `;
       `If a Block contains another Block, it simply means that the outer Block will add the content of the inner Block to itself. `;
       `In other words, no nesting 'levels' are created inside a block. `;
-      `In this way, pre-formed Paragraphs and Blocks can be stitched together and reused in a different contexts. `;
+      `In this way, pre-formed Paragraphs and Blocks can be stitched together and reused in different contexts. `;
     };
     BodyPar {
       `The nature of the outer formatter determines how its inner elements are interpreted. `;

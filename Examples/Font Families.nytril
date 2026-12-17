@@ -23,7 +23,6 @@ class FontFamilyDocument: DocumentEntry {
         KeepWithNext: true;
         TextHeight: 20pt;
         SpaceBefore: 10pt;
-        TextFamily: TextFamilies.Calibri;
         Underline;
         family.Name;
       };

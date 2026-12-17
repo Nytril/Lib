@@ -3,7 +3,7 @@ using Math, Format, IO;
 
 readonly namespace Chapters.Formatting.Sections.Trees;
 
-readonly TutorialLesson Lesson = new(#1adf73a2-5dbf-4396-8dac-d5d07de8ca6f#, "Trees");
+readonly TutorialLesson Lesson = new(#1adf73a2-5dbf-4396-8dac-d5d07de8ca6f#, `Trees`);
 
 //======================================================================
 
@@ -26,7 +26,7 @@ ShowTree = TreeBox(3", null) {
 };
 
 readonly LessonExample Content.SmallTreeEx = new(#c68ca540-a997-4821-a208-48fa4ac5869e#, "Trees") {
-  Text: "A tree is a structure comprising nested nodes, each one having its own branch length.";
+  Text: `A tree is a structure comprising nested nodes, each one having its own branch length.`;
   Code: [attribute MyTree, attribute ShowTree];
 };
 
@@ -57,7 +57,7 @@ ShowTree2 = TreeBox(3", 2") {
 };
 
 readonly LessonExample Content.CalculatedTreeEx = new(#d4632388-fa21-4f9e-b739-fc65d0fe1422#) {
-  Text: "Some or all of a tree's contents may be calculated.";
+  Text: `Some or all of a tree's contents may be calculated.`;
   Code: [attribute Circle, attribute ShowTree2];
 };
 
@@ -91,7 +91,7 @@ ShowTree3 = TreeBox(null, 1.5") {
 };
 
 readonly LessonExample Content.RecursiveTreeEx = new(#a99b0c9f-6441-4026-bd95-c5a148fdd5d6#) {
-  Text: "A tree's contents may be generated recursively.";
+  Text: `A tree's contents may be generated recursively.`;
   Code: [attribute TreeMarkers, attribute ShowTree3];
 };
 
@@ -123,7 +123,7 @@ ShowEquation = HBox(null, null, new Edge(0.5, 8pt)) {
 };
 
 readonly LessonExample Content.ShowExpressionTreeEx = new(#d6154434-6e2a-4401-b9f9-61280cffaacb#) {
-  Text: NytrilStyle.Function(attribute (object.GetExpressionTree), "The structure of a math expression may be shown");
+  Text: NytrilStyle.Function(attribute (object.GetExpressionTree), `The structure of a math expression may be shown`);
   Code: [attribute Equation, attribute ShowEquation];
 };
 
@@ -199,7 +199,7 @@ ShowTrees = Block {
 };
 
 readonly LessonExample Content.ShowTreeFileEx = new(#0aebd768-8a4b-452c-b009-cf79082c49b8#) {
-  Text: "Tree structures can be read directly from a data file.";
+  Text: `Tree structures can be read directly from a data file.`;
   Code: [attribute ShowTrees];
 };
 
@@ -211,8 +211,8 @@ FormattedTrees = Block {
 };
 
 readonly LessonExample Content.ShowFormattedTreesEx = new(#5f3981fb-518c-4e0f-8526-b0123123f197#) {
-  Text: Span {"Tree structures can be formatted in a variety of ways using "; NytrilStyle.PropName(attribute Node.Bevel);
-   " and "; NytrilStyle.PropName(attribute Node.Curvature); " settings"};
+  Text: Span {`Tree structures can be formatted in a variety of ways using `; NytrilStyle.PropName(attribute Node.Bevel);
+   ` and `; NytrilStyle.PropName(attribute Node.Curvature); ` settings`};
   Code: [attribute FormattedTrees];
 };
 

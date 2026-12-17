@@ -2,9 +2,9 @@ using Format, HelpConcepts;
 
 class RepoAndSourceControl: AuthoredContent {
   Constructor {
-    super.Constructor("Nytril Repository");
+    super.Constructor("Nytril " `Repository`);
 
-    Watermark = "DRAFT";
+    Watermark = `DRAFT`;
 
     AddAuthor(People.ColbertAuthor);
     AddAuthor(People.McCreightAuthor);
@@ -24,7 +24,7 @@ class RepoAndSourceControl: AuthoredContent {
 readonly RepoAndSourcePurposeSection RepoAndSourcePurpose = new;
 class RepoAndSourcePurposeSection: Content {
   Constructor() {
-    super.Constructor("Purpose");
+    super.Constructor(`Purpose`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -33,7 +33,7 @@ class RepoAndSourcePurposeSection: Content {
     };
 
     design.NormalParagraph {
-      "This document explains Nytril repositories, their shared resources, and how to create or open a repository.";
+      `This document explains Nytril repositories, their shared resources, and how to create or open a repository.`;
     };
   };
 }
@@ -42,7 +42,7 @@ class RepoAndSourcePurposeSection: Content {
 readonly RepoAndSourceAboutSection RepoAndSourceAbout = new;
 class RepoAndSourceAboutSection: Content {
   Constructor() {
-    super.Constructor("Nytril Repository");
+    super.Constructor(`Nytril Repository`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -51,27 +51,27 @@ class RepoAndSourceAboutSection: Content {
     };
 
     design.SpacedParagraph {
-        "A repository in Nytril is a required structural component for all documents. ";
-        "Nytril maintains a default repository for projects created without selecting or creating another repository. ";
-        "The current repository appears under "; design.Emphasis{"Repo"}; " in the main menu bar. ";
-        "Nytril creates new projects in the selected repository.";
+        `A repository in Nytril is a required structural component for all documents. `;
+        `Nytril maintains a default repository for projects created without selecting or creating another repository. `;
+        `The current repository appears under `; design.Emphasis{`Repo`}; ` in the main menu bar. `;
+        `Nytril creates new projects in the selected repository.`;
       };
 
     design.SpacedParagraph {
-      "A repository corresponds to a folder on the hard drive. ";
-      "This folder contains project files and shared resources. ";
-      "By default, language files, if used, reside in the repository root, where they can be shared across projects. ";
-      "This avoids duplicating common text.";
+      `A repository corresponds to a folder on the hard drive. `;
+      `This folder contains project files and shared resources. `;
+      `By default, language files, if used, reside in the repository root, where they can be shared across projects. `;
+      `This avoids duplicating common text.`;
     };
 
     design.SpacedParagraph {
-      "A repository stores one or more Nytril projects and their shared resources. ";
-      "Projects can also use resources located outside the repository. ";
-      "Depending on how source control is configured, those external resources may not be tracked.";
+      `A repository stores one or more Nytril projects and their shared resources. `;
+      `Projects can also use resources located outside the repository. `;
+      `Depending on how source control is configured, those external resources may not be tracked.`;
     };
 
     design.SpacedParagraph {
-      "A source control system, such as Git, normally targets the repository root. ";
+      `A source control system, such as Git, normally targets the repository root. `;
     };
   };
 }
@@ -80,7 +80,7 @@ class RepoAndSourceAboutSection: Content {
 readonly RepoAndSourceOpenSection RepoAndSourceOpen = new;
 class RepoAndSourceOpenSection: Content {
   Constructor() {
-    super.Constructor("Opening an Existing Repository");
+    super.Constructor(`Opening an Existing Repository`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -89,9 +89,9 @@ class RepoAndSourceOpenSection: Content {
     };
 
     design.SpacedParagraph {
-      "If a Nytril project has been obtained from Git or another user, use the open repository feature to open the folder containing the project. ";
-      "This is the recommended way to connect an existing repository and its project to Nytril. ";
-      "Nytril selects the repository and loads the project.";
+      `If a Nytril project has been obtained from Git or another user, use the open repository feature to open the folder containing the project. `;
+      `This is the recommended way to connect an existing repository and its project to Nytril. `;
+      `Nytril selects the repository and loads the project.`;
     };
   };
 }
@@ -100,7 +100,7 @@ class RepoAndSourceOpenSection: Content {
 readonly RepoAndSourceCreateSection RepoAndSourceCreate = new;
 class RepoAndSourceCreateSection: Content {
   Constructor() {
-    super.Constructor("Creating a Repository");
+    super.Constructor(`Creating a Repository`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -109,39 +109,39 @@ class RepoAndSourceCreateSection: Content {
     };
 
     design.SpacedParagraph {
-      "Consider whether the project requires a new repository or benefits from an existing repository with established configurations such as language, units, or paper size. ";
-      "Existing repositories may already include source control and shared resources, making them a better starting point.";
+      `Consider whether the project requires a new repository or benefits from an existing repository with established configurations such as language, units, or paper size. `;
+      `Existing repositories may already include source control and shared resources, making them a better starting point.`;
     };
 
     design.SpacedParagraph {
-      "In the New Repo dialog, enter the Repository Name and specify the Local folder. ";
-      "A repository cannot be created without a project. The First Project list determines whether Nytril creates a new project or opens an existing project.";
+      `In the New Repo dialog, enter the Repository Name and specify the Local folder. `;
+      `A repository cannot be created without a project. The First Project list determines whether Nytril creates a new project or opens an existing project.`;
     };
 
     design.AddFigure(RepoLangFig, Here);
 
     design.SpacedParagraph {
-      "Repository creation can initialize ";
+      `Repository creation can initialize `;
       design.InLineLink { ConfigsConcept };
-      ", allowing Nytril to scaffold the configuration system. ";
-      "A single language configuration enables advanced language features that otherwise remain unavailable. ";
-      "Repository setup supports skipping language options and adding them later.";
+      `, allowing Nytril to scaffold the configuration system. `;
+      `A single language configuration enables advanced language features that otherwise remain unavailable. `;
+      `Repository setup supports skipping language options and adding them later.`;
     };
 
     design.SpacedParagraph {
-      "When languages are selected during repository creation, Nytril creates any selected language files that do not already exist. ";
-      "Existing individual language files, such as English.nytril, are never overwritten by this operation.  ";
+      `When languages are selected during repository creation, Nytril creates any selected language files that do not already exist. `;
+      `Existing individual language files, such as English.nytril, are never overwritten by this operation.  `;
 
     };
 
     design.SpacedParagraph {
-      "If Lang.nytril already exists, Nytril prompts whether to overwrite it. ";
-      "Overwriting replaces its previous contents with the current language selections. ";
-      "If it is not overwritten, Lang.nytril remains unchanged; any new language files are still created but are not added to it. ";
+      `If Lang.nytril already exists, Nytril prompts whether to overwrite it. `;
+      `Overwriting replaces its previous contents with the current language selections. `;
+      `If it is not overwritten, Lang.nytril remains unchanged; any new language files are still created but are not added to it. `;
     };
 
     design.SpacedParagraph {
-      "Choose one of the First Project options shown in "; design.FigureReference(RepoFirstProjectFig); DotSpace;
+      `Choose one of the First Project options shown in `; design.FigureReference(RepoFirstProjectFig); DotSpace;
     };
 
     design.AddFigure(RepoFirstProjectFig, Here, ExtentWidth, null, false);
@@ -153,7 +153,7 @@ class RepoAndSourceCreateSection: Content {
 readonly RepoAndSourceNewProjSection RepoAndSourceNewProj = new;
 class RepoAndSourceNewProjSection: Content {
   Constructor() {
-    super.Constructor("Create a New Project");
+    super.Constructor(`Create a New Project`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -164,11 +164,11 @@ class RepoAndSourceNewProjSection: Content {
     };
 
     design.SpacedParagraph {
-      "Select Create a New Project to create the repository with a new initial project. ";
-      "Select OK, then enter a project name in the new project dialog. ";
-      "The project path defaults to the repository. ";
-      "Nytril creates the repository and the project within it, then generates any required configuration files in the repository root. ";
-      "Nytril adds the include statements needed to reference any generated configuration files.";
+      `Select Create a New Project to create the repository with a new initial project. `;
+      `Select OK, then enter a project name in the new project dialog. `;
+      `The project path defaults to the repository. `;
+      `Nytril creates the repository and the project within it, then generates any required configuration files in the repository root. `;
+      `Nytril adds the include statements needed to reference any generated configuration files.`;
     };
   };
 }
@@ -177,7 +177,7 @@ class RepoAndSourceNewProjSection: Content {
 readonly RepoAndSourceOpenProjSection RepoAndSourceOpenProj = new;
 class RepoAndSourceOpenProjSection: Content {
   Constructor() {
-    super.Constructor("Open an Existing Project");
+    super.Constructor(`Open an Existing Project`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -186,10 +186,10 @@ class RepoAndSourceOpenProjSection: Content {
     };
 
     design.SpacedParagraph {
-      "To use an existing project, set Local folder to the folder containing that project and select Open an Existing Project under First Project. ";
-      "Select OK, then select the existing project to open. ";
-      "This connects the repository and project to Nytril in the same way as opening an existing repository. ";
-      "For a project obtained from Git or another user, opening the repository directly is the recommended approach; this option provides an alternative through the New Repo dialog.";
+      `To use an existing project, set Local folder to the folder containing that project and select Open an Existing Project under First Project. `;
+      `Select OK, then select the existing project to open. `;
+      `This connects the repository and project to Nytril in the same way as opening an existing repository. `;
+      `For a project obtained from Git or another user, opening the repository directly is the recommended approach; this option provides an alternative through the New Repo dialog.`;
     };
   };
 }
@@ -198,7 +198,7 @@ class RepoAndSourceOpenProjSection: Content {
 readonly RepoAndSourceSelectedSection RepoAndSourceSelected = new;
 class RepoAndSourceSelectedSection: Content {
   Constructor() {
-    super.Constructor("After Creating or Opening a Repository");
+    super.Constructor(`After Creating or Opening a Repository`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -207,8 +207,8 @@ class RepoAndSourceSelectedSection: Content {
     };
 
     design.SpacedParagraph {
-      "Whether the repository is created or opened, Nytril selects it and loads the project. ";
-      "The repository appears in the Repo menu. When that repository is selected, its project appears in the Project menu.";
+      `Whether the repository is created or opened, Nytril selects it and loads the project. `;
+      `The repository appears in the Repo menu. When that repository is selected, its project appears in the Project menu.`;
     };
   };
 }
@@ -219,7 +219,7 @@ class RepoAndSourceSelectedSection: Content {
 readonly RepoAndSourceResourcesSection RepoResources = new;
 class RepoAndSourceResourcesSection: Content {
   Constructor() {
-    super.Constructor("Resources");
+    super.Constructor(`Resources`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -228,7 +228,7 @@ class RepoAndSourceResourcesSection: Content {
     };
 
     design.HyperlinkParagraph {
-      var action = new ActionObj(Actions.ToLink, "Repository Introduction Video", "https://youtu.be/eydMErOaSMo");
+      var action = new ActionObj(Actions.ToLink, `Repository Introduction Video`, "https://youtu.be/eydMErOaSMo");
       design.ActionSpan(action);
     };
 
@@ -244,7 +244,7 @@ class RepoAndSourceResourcesSection: Content {
 readonly RepoLangFigure  RepoLangFig = new;
 class  RepoLangFigure: Content {
   Constructor() {
-    super.Constructor("New Repository");
+    super.Constructor(`New Repository`);
   }
 
   override GetCaption(TechDesign design) = Title;
@@ -255,7 +255,7 @@ class  RepoLangFigure: Content {
 readonly RepoFirstProjectFigure RepoFirstProjectFig = new;
 class RepoFirstProjectFigure: Content {
   Constructor() {
-    super.Constructor("First Project Options");
+    super.Constructor(`First Project Options`);
   }
 
   override GetCaption(TechDesign design) = Title;

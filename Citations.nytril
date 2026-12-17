@@ -574,6 +574,7 @@ class ContentStyle: ReferenceStyle {
     IsAnonymous      = options.HasFlag(Anonymous);
     Columns          = options.HasFlag(TwoColumn) ? 2 : 1;
     ColGap           = 16pt;
+    LineHeight       = 1.4;
     Margins          = margins;
     FullWidth        = ExtentPage.Width - Margins.Right - Margins.Left;
     HalfWidth        = (FullWidth - ColGap) / Columns;
@@ -594,7 +595,6 @@ class ContentStyle: ReferenceStyle {
   };
 
   virtual SetDocumentOptions(AuthoredContent content) = {
-    LineHeight: LineHeight;
     Watermark: content.Watermark;
     SetTextStyle;
   };
@@ -795,6 +795,8 @@ class ContentStyle: ReferenceStyle {
     ParAlignment: Justify;
     ParLineNumbers: DocOptions.HasFlag(LineNumbers);
     SpaceAfter: 4pt;
+    LineRule: Exact;
+    LineHeight: LineHeight;
   };
 
   virtual HeadingPar(int level) = Paragraph {
@@ -1050,7 +1052,6 @@ class ContentStyle: ReferenceStyle {
   };
 
   virtual ShowAuthor(AuthoredContent content, Person author) = Span {
-    TextEquation: true;
     TextLiteral: true;
 
     GetFullName(author) {

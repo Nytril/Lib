@@ -14,7 +14,7 @@ readonly TutorialLesson Lesson = new(#d874f09c-8b57-460a-8c6a-56024294bf91#, "Ba
 Base1 = Dna.Cytosine + Dna.Guanine;
 
 readonly LessonExample Content.BasesEx = new(#b9c262c2-e352-434b-9088-8754a1167ded#) {
-  Text: "Bases can be specified by using built-in symbols joined together with a + sign to form a sequence";
+  Text: `Bases can be specified by using built-in symbols joined together with a + sign to form a sequence`;
   Code: [attribute Base1];
 };
 
@@ -23,7 +23,7 @@ readonly LessonExample Content.BasesEx = new(#b9c262c2-e352-434b-9088-8754a1167d
 Set1 = Dna.Thymine | Dna.Guanine;
 
 readonly LessonExample Content.SetsEx = new(#1dae84c0-79b2-49c3-a6f6-8743ab35f97c#) {
-  Text: "Bases can be combined into a base set using {0} "(NytrilStyle.Operator("the binary or operator", "|"));
+  Text: `Bases can be combined into a base set using {0} `(NytrilStyle.Operator(`the binary or operator`, "|"));
   Code: [attribute Set1];
 };
 
@@ -35,7 +35,7 @@ Codons1   = codon"<MDI><AIHHPWIRR>";
 Protein1  = protein"MDIAIHHPWIRR";
 
 readonly LessonExample Content.DirectSequenceEx = new(#cc46f653-d7ef-4a50-8ef2-17c6c7194f13#) {
-  Text: "Longer sequences can be input by using the correct string prefix";
+  Text: `Longer sequences can be input by using the correct string prefix`;
   Code: [attribute DNA1, attribute RNA1, attribute Codons1, attribute Protein1];
   Show: [DNA1, RNA1, Codons1, Protein1];
 };
@@ -47,7 +47,7 @@ Call    = DNAFunc(Dna.N);
 Iterate = DNAFunc(each [dna"-AA-", dna"-CC-", dna"-TT-", dna"-GG-"]);
 
 readonly LessonExample Content.FunctionSequenceEx = new(#839288ac-cbf0-4827-b594-e5f66f932a26#) {
-  Text: "Use string functions to generate several variations of a sequence";
+  Text: `Use string functions to generate several variations of a sequence`;
   Code: [attribute DNAFunc, attribute Call, attribute Iterate];
   Show: [Call, Iterate];
 };
@@ -58,7 +58,7 @@ Promoter = dna"TATAAA";
 Repeats  = Promoter + Dna.Gap*4 + dna"-ACTG-" * 5 + 10;
 
 readonly LessonExample Content.RepeatedSequencesEx = new(#e5af83b6-5e77-49d8-9b19-7b9ca982f861#) {
-  Text: "Sequences can be repeated by using {0} with an integer"(NytrilStyle.OpAttribute(attribute *));
+  Text: `Sequences can be repeated by using the {0} operator with an integer.`(NytrilStyle.PropName(attribute *));
   Code: [attribute Promoter, attribute Repeats];
 };
 
@@ -67,7 +67,7 @@ readonly LessonExample Content.RepeatedSequencesEx = new(#e5af83b6-5e77-49d8-9b1
 Gene2 = Promoter 30 dna"CCTCCCAGG";
 
 readonly LessonExample Content.PlusOperatorEx = new(#fda6e1a0-19ef-4257-80eb-74d34f59f0eb#) {
-  Text: "Sequences can also be constructed by placing the components adjacent to each other";
+  Text: `Sequences can also be constructed by placing the components adjacent to each other`;
   Code: [attribute Gene2];
 };
 

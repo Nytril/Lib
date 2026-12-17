@@ -181,6 +181,7 @@ class LessonExample: Fact {
     if (Formula is valid) {
       TextHeight: textsize;
       Paragraph {
+        ParAlignment: Justify;
         Text;
       };
       Paragraph {
@@ -195,6 +196,7 @@ class LessonExample: Fact {
     }
     else if (Text is valid) {
       Paragraph {
+        ParAlignment: Justify;
         TextHeight: textsize;
         SpaceAfter: 8pt;
         Text;

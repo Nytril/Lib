@@ -190,7 +190,7 @@ AngleRange = 0..Symbolic.PI2;
 AllAngles  = AngleRange step Symbolic.PI/12;
 
 FuncSeries(Attribute func, marker) = ChartSeries {
-  Label: func.Prototype;
+  Label: func.Name;
   Marker: marker;
 
   foreach (var a in AllAngles)

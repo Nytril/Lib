@@ -1,7 +1,5 @@
 using Format, IO, DB;
 
-readonly DataFile = res "Address List.xlsx";
-
 readonly UserOptions                      Options = new;
 readonly MailMergeDocument Main.Documents.Options   = new(#600789e3-18b4-4039-9640-a1f5e2aa4ccf#, "Setup Labels", true);
 readonly MailMergeDocument Main.Documents.MailMerge = new(#47a4cce0-ef87-4e4e-a8d9-9d9eee44fd2f#, "Print Labels", false);
@@ -59,9 +57,11 @@ class UserOptions: Fact {
   field AveryLabels Label;
   field LabelStyles Style;
   field int         LabelStart;
+  field string      FilePath;
 
   Constructor {
     super.Constructor(#7067a3f9-6269-447d-b81a-9eb833b707f7#);
+    FilePath = res "Address List.xlsx";
     ReadFromStorage;
   }
 }
@@ -127,7 +127,7 @@ class MailMergeDocument: DocumentEntry {
         all.Add(null);
     }
 
-    foreach (var p in new ExcelDb(DataFile).RunQuery("SELECT * FROM [Sheet1$];")) {
+    foreach (var p in new ExcelDb(Options.FilePath).RunQuery("SELECT * FROM [Sheet1$];")) {
       if (p.FindField("Name").Value is valid)
         all.Add(p);
     }
@@ -155,17 +155,29 @@ class MailMergeDocument: DocumentEntry {
     Paragraph {
       TextHeight: 32pt;
       ParAlignment: Center;
+      SpaceAfter: 20pt;
       Name;
     };
 
-    HBox {
+
+    "Input Spreadsheet File (xlsx)";
+    TextControl(new(ref Options.FilePath), 100%, null, new Edge(0.25, 5), TextControlOptions.None) {
+      TextHeight: 11pt;
+      Placement: Placements.Top;
+      BorderRadius: 3;
+      Action: Actions.Rebuild;
+    };
+    Empty;
+
+    HBox(100%) {
+      Justify: SpaceAround;
       VAlign: Top;
 
       Separation: 20;
-      InputLabel("Style", attribute UserOptions.Label, ref Options.Label);
-      InputLabel("Avery Label Number", attribute UserOptions.Style, ref Options.Style);
+      InputLabel("Avery Label Number", attribute UserOptions.Label, ref Options.Label);
+      InputLabel("Style", attribute UserOptions.Style, ref Options.Style);
 
-      IntControl(new(ref Options.LabelStart), 32pt, null, new Edge(1, 2), 0, 100, 1) {
+      IntControl(new(ref Options.LabelStart), 32pt, null, new Edge(0.25, 3), 0, 100, 1) {
         Placement: Placements.Top;
         BorderRadius: 3;
         "Used Labels";
@@ -176,7 +188,7 @@ class MailMergeDocument: DocumentEntry {
 
   InputLabel(name, Attribute prop, ref data) = VBox {
     name;
-    VBox(null, null, new Edge(0.5, 6)) {
+    VBox(null, null, new Edge(0.25, 6)) {
       BorderRadius: 5;
       foreach (var label in prop.Type.GetEnumValues) {
         Paragraph {

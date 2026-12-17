@@ -55,9 +55,9 @@ include "DbConfig";
 
 class DataSourceConcept: AuthoredContent {
   Constructor {
-    super.Constructor("Connecting Data Sources");
+    super.Constructor(`Connecting Data Sources`);
 
-    Watermark = "DRAFT";
+    Watermark = `DRAFT`;
 
     AddAuthor(People.ColbertAuthor);
     AddAuthor(People.McCreightAuthor);
@@ -75,7 +75,7 @@ class DataSourceConcept: AuthoredContent {
 readonly  DataSourcePurposeSection  DataSourcePurpose = new;
 class  DataSourcePurposeSection: Content {
   Constructor() {
-    super.Constructor("Purpose");
+    super.Constructor(`Purpose`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -84,10 +84,10 @@ class  DataSourcePurposeSection: Content {
     };
 
     design.SpacedParagraph {
-      "This document describes the process of connecting data sources to the Nytril IDE for use in a project. ";
-      "Nytril can be connected to external data sources such as databases and Excel files and can make external calls, such as calling an API method. ";
-      "Nytril also has the ability to use results from an imported C# library. ";
-      "This document describes the basic process of using these features. ";
+      `This document describes the process of connecting data sources to the Nytril IDE for use in a project. `;
+      `Nytril can be connected to external data sources such as databases and Excel files and can make external calls, such as calling an API method. `;
+      `Nytril also has the ability to use results from an imported C# library. `;
+      `This document describes the basic process of using these features. `;
     };
   };
 }
@@ -98,7 +98,7 @@ class  DataSourcePurposeSection: Content {
 readonly  DataSourceConnectingSection  DataSourceConnecting = new;
 class  DataSourceConnectingSection: Content {
   Constructor() {
-    super.Constructor("Connecting Data Sources Feature");
+    super.Constructor(`Connecting Data Sources Feature`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -115,7 +115,7 @@ class  DataSourceConnectingSection: Content {
 readonly  DataSourceTypesSection  DataSourceTypes = new;
 class  DataSourceTypesSection: Content {
   Constructor() {
-    super.Constructor("Database types");
+    super.Constructor(`Database types`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -124,7 +124,7 @@ class  DataSourceTypesSection: Content {
     };
 
     design.TightParagraph {
-      "The DB namespace provides the following database types: ";
+      `The DB namespace provides the following database types: `;
     };
 
     ListBlock {
@@ -143,7 +143,7 @@ class  DataSourceTypesSection: Content {
     };
 
     design.TightParagraph {
-      "Instantiate the appropriate database type using a file path or connection string, depending on the type. ";
+      `Instantiate the appropriate database type using a file path or connection string, depending on the type. `;
     };
   };
 }
@@ -152,7 +152,7 @@ class  DataSourceTypesSection: Content {
 readonly  DataSourceConnectSection  DataSourceConnect = new;
 class  DataSourceConnectSection: Content {
   Constructor() {
-    super.Constructor("Establishing a connection");
+    super.Constructor(`Establishing a connection`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -162,9 +162,9 @@ class  DataSourceConnectSection: Content {
     };
 
     design.SpacedParagraph {
-      "Connecting to a database source is simple. ";
-      "Use the built-in DB namespace to access database connection methods. ";
-      "All connection methods, assuming correct connection strings and credentials, return a DbConnection.";
+      `Connecting to a database source is simple. `;
+      `Use the built-in DB namespace to access database connection methods. `;
+      `All connection methods, assuming correct connection strings and credentials, return a DbConnection.`;
     };
 
     design.AddFigure(DbConnFig, Here);
@@ -177,7 +177,7 @@ class  DataSourceConnectSection: Content {
 readonly  DataSourceCredsSection  DataSourceCreds = new;
 class  DataSourceCredsSection: Content {
   Constructor() {
-    super.Constructor("Securing credentials");
+    super.Constructor(`Securing credentials`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -186,16 +186,16 @@ class  DataSourceCredsSection: Content {
     };
 
     design.SpacedParagraph {
-      "Each database connection method includes an optional parameter for credentials. ";
-      "The parameter can be omitted as credentials may be supplied in the connection string. ";
-      "If credentials are embedded in a connection string stored in source code, anyone with access to that code can read them, and they may be committed to source control. ";
+      `Each database connection method includes an optional parameter for credentials. `;
+      `The parameter can be omitted as credentials may be supplied in the connection string. `;
+      `If credentials are embedded in a connection string stored in source code, anyone with access to that code can read them, and they may be committed to source control. `;
     };
 
     design.SpacedParagraph {
-      "To ameliorate that concern, Nytril includes a \"User Credentials\" feature that stores credentials securely. ";
-      "The credential set is named and thereafter is referenced by that name. ";
-      "The named credentials will not be included in source control and are not visible to other developers. ";
-      "This is the recommended method for connecting to databases, APIs, or other external systems that require credentials. ";
+      `To ameliorate that concern, Nytril includes a "User Credentials" feature that stores credentials securely. `;
+      `The credential set is named and thereafter is referenced by that name. `;
+      `The named credentials will not be included in source control and are not visible to other developers. `;
+      `This is the recommended method for connecting to databases, APIs, or other external systems that require credentials. `;
     };
   };
 }
@@ -206,7 +206,7 @@ class  DataSourceCredsSection: Content {
 readonly DataSourceQuerySection DataSourceQuery = new;
 class DataSourceQuerySection: Content {
   Constructor() {
-    super.Constructor("Querying the Connection");
+    super.Constructor(`Querying the Connection`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -217,10 +217,10 @@ class DataSourceQuerySection: Content {
     };
 
     design.SpacedParagraph {
-      "Once a DbConnection has been established, the database can be queried using the RunQuery method. ";
-      "The only parameter for the method is the query command.  ";
-      "Pass the query command to RunQuery. ";
-      "The method returns an array of DbRows containing the query results.";
+      `Once a DbConnection has been established, the database can be queried using the RunQuery method. `;
+      `The only parameter for the method is the query command.  `;
+      `Pass the query command to RunQuery. `;
+      `The method returns an array of DbRows containing the query results.`;
     };
 
     design.AddFigure(DbQueryFig, Here);
@@ -231,7 +231,7 @@ class DataSourceQuerySection: Content {
 readonly DataSourceExcelSection DataSourceExcel = new;
 class DataSourceExcelSection: Content {
   Constructor() {
-    super.Constructor("Connecting to an Excel File");
+    super.Constructor(`Connecting to an Excel File`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -240,13 +240,13 @@ class DataSourceExcelSection: Content {
     };
 
     design.SpacedParagraph {
-      "Use DB.ExcelDb to read an Excel workbook through the same DB library used for database connections. The example references Address List.xlsx as a project resource and queries the Sheet1 worksheet.";
+      `Use `; design.SpanHighlight{ "DB.ExcelDb" }; ` to read an Excel workbook through the same DB library used for database connections. The example references Address List.xlsx as a project resource and queries the Sheet1 worksheet.`;
     };
 
     design.AddFigure(DataSourceExcelFig, Here);
 
     design.SpacedParagraph {
-      "The query uses [Sheet1$] as the worksheet name. RunQuery returns DbRows, and the example reads the Name field from each row. Replace the workbook, worksheet, and field names with those used by your data.";
+      `The query uses [Sheet1$] as the worksheet name. RunQuery returns DbRows, and the example reads the Name field from each row. Replace the workbook, worksheet, and field names with those used by your data.`;
     };
   };
 }
@@ -255,7 +255,7 @@ class DataSourceExcelSection: Content {
 readonly DataSourceApiSection DataSourceApi = new;
 class DataSourceApiSection: Content {
   Constructor() {
-    super.Constructor("Calling an API and Retrieving External Resources");
+    super.Constructor(`Calling an API and Retrieving External Resources`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -264,21 +264,21 @@ class DataSourceApiSection: Content {
     };
 
     design.SpacedParagraph {
-      "The Net namespace provides HttpGet, HttpPost, HttpPut, and HttpDelete request classes. HttpRequest is the base request class, and HttpResponse represents a response. This example uses HttpGet to request JSON data from a news API.";
+      `The Net namespace provides HttpGet, HttpPost, HttpPut, and HttpDelete request classes. HttpRequest is the base request class, and HttpResponse represents a response. This example uses HttpGet to request JSON data from a news API.`;
     };
 
     design.SpacedParagraph {
-      "For this example, store the API token as the password in a User Credentials entry named Finnhub. AddCredential uses that named credential for the X-Finnhub-Token request header. The credential name and header depend on the service being called.";
+      `For this example, store the API token as the password in a User Credentials entry named Finnhub. AddCredential uses that named credential for the X-Finnhub-Token request header. The credential name and header depend on the service being called.`;
     };
 
     design.AddFigure(DataSourceApiFig, Here);
 
     design.SpacedParagraph {
-      "QueryParameter adds the category parameter, and CacheTimeSpan sets a five-minute cache duration. Send sends the request. After checking that a response is available and IsSuccessStatusCode is true, the example reads ContentJSON and uses each story headline in a paragraph.";
+      `QueryParameter adds the category parameter, and CacheTimeSpan sets a five-minute cache duration. Send sends the request. After checking that a response is available and IsSuccessStatusCode is true, the example reads ContentJSON and uses each story headline in a paragraph.`;
     };
 
     design.SpacedParagraph {
-      "An HTTP request can also retrieve an external resource such as an image. In the following example, imageUrl is the URL of the image to retrieve. ContentBlob supplies the response data to Image.";
+      `An HTTP request can also retrieve an external resource such as an image. In the following example, imageUrl is the URL of the image to retrieve. ContentBlob supplies the response data to Image.`;
     };
 
     design.AddFigure(DataSourceImageFig, Here);
@@ -289,7 +289,7 @@ class DataSourceApiSection: Content {
 readonly DataSourceLibrarySection DataSourceLibrary = new;
 class DataSourceLibrarySection: Content {
   Constructor() {
-    super.Constructor("Using a C# Library");
+    super.Constructor(`Using a C# Library`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -298,13 +298,13 @@ class DataSourceLibrarySection: Content {
     };
 
     design.SpacedParagraph {
-      "Developers can use a custom C# library for processing and bring the results into Nytril document content. The importlib declaration identifies the compiled library and gives it a name used to access its classes and methods.";
+      `Developers can use a custom C# library for processing and bring the results into Nytril document content. The importlib declaration identifies the compiled library and gives it a name used to access its classes and methods.`;
     };
 
     design.AddFigure(DataSourceLibraryFig, Here);
 
     design.SpacedParagraph {
-      "In this example, Extra is the imported library name. The call to Extra.UtilityClass.GetPrimeNumbers returns values that Nytril displays in a paragraph. Replace the library path, class, and method with those of your compiled library. The library must be available at the specified path.";
+      `In this example, Extra is the imported library name. The call to Extra.UtilityClass.GetPrimeNumbers returns values that Nytril displays in a paragraph. Replace the library path, class, and method with those of your compiled library. The library must be available at the specified path.`;
     };
   };
 }
@@ -313,7 +313,7 @@ class DataSourceLibrarySection: Content {
 readonly DataSourceExcelFigFigure DataSourceExcelFig = new;
 class DataSourceExcelFigFigure: Content {
   Constructor() {
-    super.Constructor("Reading an Excel Worksheet");
+    super.Constructor(`Reading an Excel Worksheet`);
   }
 
   override GetCaption(TechDesign design) = Title;
@@ -326,7 +326,7 @@ class DataSourceExcelFigFigure: Content {
 readonly DataSourceApiFigFigure DataSourceApiFig = new;
 class DataSourceApiFigFigure: Content {
   Constructor() {
-    super.Constructor("Requesting JSON from an API");
+    super.Constructor(`Requesting JSON from an API`);
   }
 
   override GetCaption(TechDesign design) = Title;
@@ -339,7 +339,7 @@ class DataSourceApiFigFigure: Content {
 readonly DataSourceImageFigFigure DataSourceImageFig = new;
 class DataSourceImageFigFigure: Content {
   Constructor() {
-    super.Constructor("Retrieving an External Image");
+    super.Constructor(`Retrieving an External Image`);
   }
 
   override GetCaption(TechDesign design) = Title;
@@ -352,7 +352,7 @@ class DataSourceImageFigFigure: Content {
 readonly DataSourceLibraryFigFigure DataSourceLibraryFig = new;
 class DataSourceLibraryFigFigure: Content {
   Constructor() {
-    super.Constructor("Importing and Using a C# Library");
+    super.Constructor(`Importing and Using a C# Library`);
   }
 
   override GetCaption(TechDesign design) = Title;

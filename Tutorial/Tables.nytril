@@ -65,7 +65,7 @@ TrigTable = Table(new Edge(1, 0, Colors.LightGray), PadAll(1), [1", 1.5"]) {
     TextHeight: 12pt;
     "Angle";
     foreach (var f in TrigFunctions) {
-      Span {f.Prototype; Tip: f};
+      Span {f.Name; Tip: f};
     }
   };
   TrigRow(each Angles)

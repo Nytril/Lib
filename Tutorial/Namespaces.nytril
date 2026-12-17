@@ -19,10 +19,10 @@ ShowProducts = Block {
 
 readonly LessonExample Content.ShowProductsEx = new(#180c89fd-c69e-4d1b-8995-bbfe60b0b676#) {
   Text: Span {
-    "A namespace is a collection of global variables, functions and classes. ";
-    "A namespace can be declared"; NytrilStyle.Keyword(attribute namespace); DotSpace;
-    "If the namespace does not already exist, it will be created. ";
-    "The variables declared within the space will be added in the order encountered. ";
+    `A namespace is a collection of global variables, functions and classes. `;
+    `A namespace can be declared using the keyword `; NytrilStyle.Keyword(attribute namespace); DotSpace;
+    `If the namespace does not already exist, it will be created. `;
+    `The variables declared within the space will be added in the order encountered. `;
   };
 
   Code: [attribute Products, attribute ShowProducts];
@@ -53,8 +53,8 @@ ShowAllHandbags = Block {
 
 readonly LessonExample Content.ShowAllHandbagsEx = new(#cf565e38-8f94-486c-8881-66921c099566#) {
   Text: Span {
-    "Namespaces can also be declared with an indentifier followed by a dot and then the identifier to add to that namespace. ";
-    "As in the case of the of the explicity declared namespace, a namespace will be created if it does not already exist. ";
+    `Namespaces can also be declared with an identifier followed by a dot and then the identifier to add to that namespace. `;
+    `As before, a namespace will be created if it does not already exist. `;
   };
   Code: [attribute Handbags.LouisVuitton, attribute ShowAllHandbags];
 };
@@ -86,7 +86,7 @@ ShowRevenue = Chart(3", 2") {
 
 readonly LessonExample Content.ShowRevenueEx = new(#b89ec6b9-77e0-417a-86f9-ee67216cf5db#) {
   Text: Span {
-    "Namespaces can be used to accumulate data into a common container. The container can then be used to make charts, tables or do other calculations. ";
+    `Namespaces can be used to accumulate data into a common container. The container can then be used to make charts, tables or do other calculations. `;
   };
   Code: [attribute Revenue, attribute ShowRevenue];
 };

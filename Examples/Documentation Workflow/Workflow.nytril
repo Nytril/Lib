@@ -4,12 +4,12 @@ using Format, HelpConcepts;
 
 class TechDocWorkflowContent: AuthoredContent {
   var int StepNumber;
-  const DocTitle = "Technical Documentation Engineering Workflow";
+  const DocTitle = `Technical Documentation Engineering Workflow`;
 
   Constructor {
-    super.Constructor("Technical Documentation Engineering Workflow");
+    super.Constructor(`Technical Documentation Engineering Workflow`);
 
-    Watermark = "DRAFT";
+    Watermark = `DRAFT`;
 
     AddAuthor(People.ColbertAuthor);
     AddAuthor(People.McCreightAuthor);
@@ -66,7 +66,7 @@ class StepStyler: Content {
       GetDescription(design);
 
       if (StepConcepts is valid) {
-        design.SpecialHeading1 { "Concepts" };
+        design.SpecialHeading1 { `Concepts` };
         design.SpecialFrame1 {
           each(StepConcepts);
         };
@@ -89,14 +89,14 @@ class QuickRefSection: Content {
 
   override GetLayout(TechDesign design) = Block {
     design.Heading3 {
-      "Quick Reference";
+      `Quick Reference`;
     };
 
     design.QuickRefTable {
       design.QuickRefHeaderRow {
-        "PHASE I";
-        "PHASE II";
-        "PHASE III";
+        `PHASE I`;
+        `PHASE II`;
+        `PHASE III`;
       };
       Row {
         design.QuickRefCell {
@@ -126,7 +126,7 @@ class QuickRefSection: Content {
 readonly PurposeSection Purpose = new;
 class PurposeSection: Content {
   Constructor() {
-    super.Constructor("Purpose");
+    super.Constructor(`Purpose`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -135,9 +135,9 @@ class PurposeSection: Content {
     };
 
     design.SpacedParagraph {
-      "This document covers creating technical documents in Nytril, from preparation through publishing. ";
-      "The steps guide engineers and professionals who design repeatable technical documentation for any purpose. ";
-      "Technical documents that require ongoing updates, frequent version changes, language translations, or unit conversions fit well with Nytril and this process.";
+      `This document covers creating technical documents in Nytril, from preparation through publishing. `;
+      `The steps guide engineers and professionals who design repeatable technical documentation for any purpose. `;
+      `Technical documents that require ongoing updates, frequent version changes, language translations, or unit conversions fit well with Nytril and this process.`;
     };
   };
 }
@@ -148,7 +148,7 @@ class PurposeSection: Content {
 readonly Phase1Sec Phase1 = new;
 class Phase1Sec: Content {
   Constructor {
-    super.Constructor("Phase I");
+    super.Constructor(`Phase I`);
 
     AddContent(AudienceEnvironmentStep);
     AddContent(OutputStrategyStep);
@@ -162,11 +162,11 @@ class Phase1Sec: Content {
     };
 
     design.Heading2 {
-      "Strategic Foundation";
+      `Strategic Foundation`;
     };
 
     design.NormalParagraph {
-      "In this phase, you will determine the environmental needs and gather resources before initializing the project. ";
+      `In this phase, you will determine the environmental needs and gather resources before initializing the project. `;
     };
   };
 }
@@ -175,33 +175,33 @@ class Phase1Sec: Content {
 readonly AudienceEnvironment AudienceEnvironmentStep = new;
 class AudienceEnvironment: StepStyler {
   Constructor() {
-    super.Constructor("Define Audience Environment");
+    super.Constructor(`Define Audience Environment`);
     StepConcepts = [ ConfigsConcept, Repositories ];
   }
 
   override GetBody(TechDesign design) = Block {
     design.TightParagraph {
-      "Define target languages and unit standards before making structural decisions.";
+      `Define target languages and unit standards before making structural decisions.`;
     };
 
     design.TightParagraph {
-      "Documents that require multiple languages, unit systems (imperial and metric), or paper systems require configurations. ";
-      "Nytril can scaffold configurations during repository creation, which is why this decision belongs early in the workflow. ";
-      "You can create or adjust configurations later if this information is not yet available.";
+      `Documents that require multiple languages, unit systems (imperial and metric), or paper systems require configurations. `;
+      `Nytril can scaffold configurations during repository creation, which is why this decision belongs early in the workflow. `;
+      `You can create or adjust configurations later if this information is not yet available.`;
     };
 
     design.TightParagraph {
-      "A key factor in this step is deciding whether to use existing configurations or create fresh ones. ";
-      "Using common language files across projects is a substantive advantage for an organization. ";
-      "It reduces the need to continuously restate common terms or phrases and can reduce translation load. ";
+      `A key factor in this step is deciding whether to use existing configurations or create fresh ones. `;
+      `Using common language files across projects is a substantive advantage for an organization. `;
+      `It reduces the need to continuously restate common terms or phrases and can reduce translation load. `;
     };
   };
 
   override GetDescription(TechDesign design) = design.CalloutFrame {
     design.CalloutParagraph {
-      "Not every project benefits from shared configurations. ";
-      "A fresh start may be a better strategy. ";
-      "Nytril allows for full control over how you deploy and use configuration metrics and you can configure them at any time. ";
+      `Not every project benefits from shared configurations. `;
+      `A fresh start may be a better strategy. `;
+      `Nytril allows for full control over how you deploy and use configuration metrics and you can configure them at any time. `;
     };
   };
 }
@@ -210,32 +210,32 @@ class AudienceEnvironment: StepStyler {
 readonly OutputStrategy OutputStrategyStep = new;
 class OutputStrategy: StepStyler {
   Constructor() {
-    super.Constructor("Define Output Strategy");
+    super.Constructor(`Define Output Strategy`);
     StepConcepts = [ ConfigsConcept, Publishing ];
   }
 
   override GetBody(TechDesign design) = Block {
     design.TightParagraph {
-      "Choose electronic delivery, print publishing, or hybrid output models."
+      `Choose electronic delivery, print publishing, or hybrid output models.`
     };
 
     design.TightParagraph {
       KeepTogether: true;
-      "Nytril's built-in output methods include publishing and exporting, two concepts explained in more detail in the Publishing concept. ";
-      "Of course, you can write your own methods to output content. ";
+      `Nytril's built-in output methods include publishing and exporting, two concepts explained in more detail in the Publishing concept. `;
+      `Of course, you can write your own methods to output content. `;
     };
 
     design.TightParagraph {
-      "Understanding the intended method of distribution helps in scaffolding the project, though one can always configure these options later. ";
-      "For instance, using Nytril's hosting environment for a rich and interactive user experience requires the creation of a "; design.Emphasis{"Site"}; " in the code (see the Publishing concept). ";
-      "All other forms of output, other than writing your own output files, require no special setup. ";
+      `Understanding the intended method of distribution helps in scaffolding the project, though one can always configure these options later. `;
+      `For instance, using Nytril's hosting environment for a rich and interactive user experience requires the creation of a `; design.Emphasis{`Site`}; ` in the code (see the Publishing concept). `;
+      `All other forms of output, other than writing your own output files, require no special setup. `;
     };
   };
 
   override GetDescription(TechDesign design) = design.CalloutFrame {
     design.CalloutParagraph {
-      "As discussed in step 1, the output may require modification for local considerations, such as the paper-size system and the units of measure. ";
-      "Producing these output variations requires changes to the configurations in the "; design.Emphasis{"Lang"} " file. ";
+      `As discussed in step 1, the output may require modification for local considerations, such as the paper-size system and the units of measure. `;
+      `Producing these output variations requires changes to the configurations in the `; design.Emphasis{`Lang`} ` file. `;
     };
   };
 }
@@ -244,18 +244,18 @@ class OutputStrategy: StepStyler {
 readonly IdContentAndData IdContentAndDataStep = new;
 class IdContentAndData: StepStyler {
   Constructor() {
-    super.Constructor("Identify Content and Data Sources");
+    super.Constructor(`Identify Content and Data Sources`);
     StepConcepts = [ DataSource ];
   }
 
   override GetBody(TechDesign design) = Block {
     design.TightParagraph {
-      "Determine required databases, APIs, and structured inputs necessary for document construction.";
+      `Determine required databases, APIs, and structured inputs necessary for document construction.`;
     };
 
     design.TightParagraph {
-      "Your project may require structured data from an external source such as product specifications, configuration tables, or other content. ";
-      "Identify these sources early, define how to access them, and gather connection strings, keys, or credentials for use within Nytril. ";
+      `Your project may require structured data from an external source such as product specifications, configuration tables, or other content. `;
+      `Identify these sources early, define how to access them, and gather connection strings, keys, or credentials for use within Nytril. `;
     };
   };
 
@@ -266,21 +266,21 @@ class IdContentAndData: StepStyler {
 readonly DesignFramework DesignFrameworkStep = new;
 class DesignFramework: StepStyler {
   Constructor() {
-    super.Constructor("Design Document Framework");
+    super.Constructor(`Design Document Framework`);
   }
 
   override GetBody(TechDesign design) = Block {
     design.TightParagraph {
-      "Define layout, visual hierarchy, and structural components before implementation."
+      `Define layout, visual hierarchy, and structural components before implementation.`
     };
 
     design.TightParagraph {
-      "Design the document layout including headers, footers, typography systems, theme, and page structure. ";
-      "A good practice is to establish reusable layout patterns for simplified coding and code maintenance. ";
+      `Design the document layout including headers, footers, typography systems, theme, and page structure. `;
+      `A good practice is to establish reusable layout patterns for simplified coding and code maintenance. `;
     };
 
     design.TightParagraph {
-      "When conferring with a graphic designer, obtain any required complex graphics, color schemes, font sizes, or other formatting metrics necessary to create the document design. ";
+      `When conferring with a graphic designer, obtain any required complex graphics, color schemes, font sizes, or other formatting metrics necessary to create the document design. `;
     };
   };
 
@@ -293,7 +293,7 @@ class DesignFramework: StepStyler {
 readonly Phase2Sec Phase2 = new;
 class Phase2Sec: Content {
   Constructor {
-    super.Constructor("Phase II");
+    super.Constructor(`Phase II`);
 
     AddContent(RepoAndSourceStep);
     AddContent(CreateProjectStep);
@@ -309,12 +309,12 @@ class Phase2Sec: Content {
     };
 
     design.Heading2 {
-      "Architecture & Implementation";
+      `Architecture & Implementation`;
     };
 
     design.SpacedParagraph {
-      "In this phase, you will set up the environment, create the project, design the layout, and insert the content. ";
-      "At the completion of this phase, you will have documents ready for review, translations, or distribution. ";
+      `In this phase, you will set up the environment, create the project, design the layout, and insert the content. `;
+      `At the completion of this phase, you will have documents ready for review, translations, or distribution. `;
     };
   };
 }
@@ -323,34 +323,34 @@ class Phase2Sec: Content {
 readonly RepoAndSource RepoAndSourceStep = new;
 class RepoAndSource: StepStyler {
   Constructor() {
-    super.Constructor("Establish a Repository and Source Control");
+    super.Constructor(`Establish a Repository and Source Control`);
     StepConcepts = [ ConfigsConcept, Repositories, SourceControl ];
   }
 
   override GetBody(TechDesign design) = Block {
     design.TightParagraph {
-      "Determine whether to use the default repository, an existing repository, or a new repository. Connect source control to the chosen repository.";
+      `Determine whether to use the default repository, an existing repository, or a new repository. Connect source control to the chosen repository.`;
     };
 
     design.TightParagraph {
-      "If using an existing repository, skip repository creation and confirm that source control is connected, if applicable. ";
+      `If using an existing repository, skip repository creation and confirm that source control is connected, if applicable. `;
     };
 
     design.TightParagraph {
-      "Otherwise, create a new repository and select the required languages to include. ";
-      "If only using one language, it is best to select that single language since that will cause Nytril to scaffold the Configuration system and enable advanced language features. ";
+      `Otherwise, create a new repository and select the required languages to include. `;
+      `If only using one language, it is best to select that single language since that will cause Nytril to scaffold the Configuration system and enable advanced language features. `;
     };
 
     design.TightParagraph {
-      "If you use source control, be sure to connect it to the chosen repository. ";
-      "If using Git, you can connect it to Nytril for use inside the IDE (see Source Control concept).";
+      `If you use source control, be sure to connect it to the chosen repository. `;
+      `If using Git, you can connect it to Nytril for use inside the IDE (see Source Control concept).`;
     };
   };
 
   override GetDescription(TechDesign design) = design.CalloutFrame {
     design.CalloutParagraph {
-      "If a new repository is necessary, a project can be created during repository setup. ";
-      "If the project is created at this stage, skip the next step. ";
+      `If a new repository is necessary, a project can be created during repository setup. `;
+      `If the project is created at this stage, skip the next step. `;
     };
   };
 }
@@ -359,35 +359,35 @@ class RepoAndSource: StepStyler {
 readonly CreateProject CreateProjectStep = new;
 class CreateProject: StepStyler {
   Constructor() {
-    super.Constructor("Create the Project");
-    PrimaryAction = new ActionObj(Actions.ToLink, "New Project Video", "https://youtu.be/HgsddkTq_EI");
+    super.Constructor(`Create the Project`);
+    PrimaryAction = new ActionObj(Actions.ToLink, `New Project Video`, "https://youtu.be/HgsddkTq_EI");
   }
 
   override GetBody(TechDesign design) = Block {
     design.TightParagraph {
-      "Create a new project in Nytril under the intended repository.";
+      `Create a new project in Nytril under the intended repository.`;
     };
 
     design.TightParagraph {
-      "If you already created the project in the prior step, "; design.Emphasis{"skip this step"} ". ";
+      `If you already created the project in the prior step, `; design.Emphasis{`skip this step`} `. `;
     };
 
     design.TightParagraph {
-      "Be sure to select the repository using the "; design.Emphasis{"Repo"} " menu option before creating the project. ";
-      "Doing so ensures Nytril creates the project under the intended repository.";
+      `Be sure to select the repository using the `; design.Emphasis{`Repo`} ` menu option before creating the project. `;
+      `Doing so ensures Nytril creates the project under the intended repository.`;
     };
 
     design.TightParagraph {
-      "If your purpose is to produce a single document, even if the document will be produced in more than one configuration, then create a Nytril project for a single document. ";
-      "If your objective is to produce multiple documents, then select the option to scaffold a multi-document project. ";
+      `If your purpose is to produce a single document, even if the document will be produced in more than one configuration, then create a Nytril project for a single document. `;
+      `If your objective is to produce multiple documents, then select the option to scaffold a multi-document project. `;
     };
   };
 
   override GetDescription(TechDesign design) = design.CalloutFrame {
     design.CalloutParagraph {
-      "A project created during repository setup starts with a single-document scaffold. ";
-      "Developers can revise it later to support multiple documents. ";
-      "If the project is created during repository setup, skip step 6";
+      `A project created during repository setup starts with a single-document scaffold. `;
+      `Developers can revise it later to support multiple documents. `;
+      `If the project is created during repository setup, skip step 6`;
     };
   };
 }
@@ -396,28 +396,28 @@ class CreateProject: StepStyler {
 readonly Localization LocalizationStep = new;
 class Localization: StepStyler {
   Constructor() {
-    super.Constructor("Configure Localization");
+    super.Constructor(`Configure Localization`);
     StepConcepts = [ ConfigsConcept, MeasuresConcept ];
   }
 
   override GetBody(TechDesign design) = Block {
     design.TightParagraph {
-      "If your planned documentation requires translation into other languages or use of multiple unit systems or paper-size systems, then configure the environment to produce the required variations.";
+      `If your planned documentation requires translation into other languages or use of multiple unit systems or paper-size systems, then configure the environment to produce the required variations.`;
     };
 
     design.TightParagraph {
-      "Key points from the "; Italic "Configurations concept";
+      `Key points from the `; Italic `Configurations concept`;
     };
 
     design.NumberedList {
-      "The Lang file contains the configurations.";
-      "You can modify or create configuration arrangements for your project. ";
-      "The project must include a reference to the Lang file (i.e., \"include \"Lang\"\").";
+      `The Lang file contains the configurations.`;
+      `You can modify or create configuration arrangements for your project. `;
+      `The project must include a reference to the Lang file (i.e., "include "Lang"").`;
     };
 
     Paragraph;
     design.TightParagraph {
-      "If your project will produce both Imperial and Metric variations, review the Measures concept to learn how to properly refer to measures throughout your code. ";
+      `If your project will produce both Imperial and Metric variations, review the Measures concept to learn how to properly refer to measures throughout your code. `;
     };
   };
 
@@ -425,7 +425,7 @@ class Localization: StepStyler {
     LineBreak;
     design.CalloutFrame {
       design.CalloutParagraph {
-        "If your project is missing the Lang file, refer to the Configurations concept to learn more about setting up configurations manually.";
+        `If your project is missing the Lang file, refer to the Configurations concept to learn more about setting up configurations manually.`;
       };
     };
   };
@@ -435,32 +435,32 @@ class Localization: StepStyler {
 readonly ImplementLayout ImplementLayoutStep = new;
 class ImplementLayout: StepStyler {
   Constructor() {
-    super.Constructor("Implement Layout");
-    PrimaryAction = new ActionObj(Actions.ToLink, "Fundamentals Videos", "https://www.youtube.com/playlist?list=PLvme8jGUQBRyHhHE29HcOwQCca_yaRX30");
+    super.Constructor(`Implement Layout`);
+    PrimaryAction = new ActionObj(Actions.ToLink, `Fundamentals Videos`, "https://www.youtube.com/playlist?list=PLvme8jGUQBRyHhHE29HcOwQCca_yaRX30");
     StepConcepts  = [DesignTemplates, HeadersAndFooters];
   }
 
   override GetBody(TechDesign design) = Block {
     design.TightParagraph {
-      "The bulk of your work will take place between this step and the next. ";
-      "Expect to cycle between these two steps until the development is complete.";
+      `The bulk of your work will take place between this step and the next. `;
+      `Expect to cycle between these two steps until the development is complete.`;
     };
 
     design.TightParagraph {
-      "If your intent is to use Nytril-provided design templates or to develop your own styling system, refer to the Design Template concept and set up your project accordingly. ";
+      `If your intent is to use Nytril-provided design templates or to develop your own styling system, refer to the Design Template concept and set up your project accordingly. `;
     };
 
     design.TightParagraph {
-      "Set the document’s margins, size, and other properties using parameters of the Document formatter. ";
-      "If you use a provided design template, refer to the documentation on how to set up the document for that system.";
+      `Set the document’s margins, size, and other properties using parameters of the Document formatter. `;
+      `If you use a provided design template, refer to the documentation on how to set up the document for that system.`;
     };
 
     design.TightParagraph {
-      "Design the Headers and footers. ";
+      `Design the Headers and footers. `;
     };
 
     design.TightParagraph {
-      "You are now ready to start adding formatted content. ";
+      `You are now ready to start adding formatted content. `;
     };
   };
 
@@ -471,41 +471,41 @@ class ImplementLayout: StepStyler {
 readonly InsertContent InsertContentStep = new;
 class InsertContent: StepStyler {
   Constructor() {
-    super.Constructor("Insert Content");
-    Body        = "Insert dynamic and structured content into the defined layout framework.";
+    super.Constructor(`Insert Content`);
+    Body        = `Insert dynamic and structured content into the defined layout framework.`;
 
-    Description = "The bulk of the effort is in this step. This is where the content is placed into the document structure."
-                  "Blocks of text that are being pasted in, can be auto inserted using Ctrl-Shift-V, where the text will be automatically placed into the language file, and a variable inserted into code."
-                  "Integrate the necessary structured data, reusable content blocks, and any other necessary information into the document. "
-                  "The conclusion of this step should result in fully functional documentation.";
+    Description = `The bulk of the effort is in this step. This is where the content is placed into the document structure.`
+                  `Blocks of text that are being pasted in, can be auto inserted using Ctrl-Shift-V, where the text will be automatically placed into the language file, and a variable inserted into code.`
+                  `Integrate the necessary structured data, reusable content blocks, and any other necessary information into the document. `
+                  `The conclusion of this step should result in fully functional documentation.`;
   }
 
   override GetBody(TechDesign design) = Block {
     design.TightParagraph {
-      "Insert dynamic and structured content into the defined layout framework.";
+      `Insert dynamic and structured content into the defined layout framework.`;
     };
 
     design.TightParagraph {
-      "This is where the document starts coming together. ";
+      `This is where the document starts coming together. `;
     };
 
     design.TightParagraph {
-      "Begin adding content. ";
-      "If using the design system, follow the methods shown in the related documentation. ";
-      "Using Nytril formatters, begin laying out the content into the document. ";
-      "Work iteratively with the prior step, until the process is complete. ";
+      `Begin adding content. `;
+      `If using the design system, follow the methods shown in the related documentation. `;
+      `Using Nytril formatters, begin laying out the content into the document. `;
+      `Work iteratively with the prior step, until the process is complete. `;
     };
 
     design.TightParagraph {
-      "If adding structured data from a data source, revise the appropriate formatter to include it. ";
-      "Press "; design.Emphasis{"F5"} " after changes to see the result in the document. ";
+      `If adding structured data from a data source, revise the appropriate formatter to include it. `;
+      `Press `; design.Emphasis{`F5`} ` after changes to see the result in the document. `;
     };
   };
 
   override GetDescription(TechDesign design) = design.CalloutFrame {
     design.CalloutParagraph {
-      "Later in this document is a discussion on converting text strings into Lang variables, as is necessary for translations. ";
-      "You can insert text directly into Lang variables using the keystroke Ctrl-Shift-L, wherein Nytril places your named variable at the string position and moves the text into the appropriate language file.";
+      `Later in this document is a discussion on converting text strings into Lang variables, as is necessary for translations. `;
+      `You can insert text directly into Lang variables using the keystroke Ctrl-Shift-L, wherein Nytril places your named variable at the string position and moves the text into the appropriate language file.`;
     };
   };
 }
@@ -516,7 +516,7 @@ class InsertContent: StepStyler {
 readonly Phase3Sec Phase3 = new;
 class Phase3Sec: Content {
   Constructor {
-    super.Constructor("Phase III");
+    super.Constructor(`Phase III`);
 
     AddContent(TranslationsStep     );
     AddContent(ValidateAndReviewStep);
@@ -529,7 +529,7 @@ class Phase3Sec: Content {
     };
 
     design.Heading2 {
-      "Release & Distribution";
+      `Release & Distribution`;
     };
   };
 }
@@ -538,36 +538,36 @@ class Phase3Sec: Content {
 readonly Translations TranslationsStep = new;
 class Translations: StepStyler {
   Constructor() {
-    super.Constructor("Translations - Optional");
+    super.Constructor(`Translations - Optional`);
     StepConcepts = [TranslationsConcept];
   }
 
   override GetBody(TechDesign design) = Block {
     design.TightParagraph {
-      "Complete this optional step if the document requires translation into another language. ";
+      `Complete this optional step if the document requires translation into another language. `;
     };
 
     design.TightParagraph {
-      "Refer to the Translations concept for more detailed information on translating text. ";
+      `Refer to the Translations concept for more detailed information on translating text. `;
     };
 
     LineBreak;
     design.TightParagraph {
-      "In Summary, the process involves: ";
+      `In Summary, the process involves: `;
     };
 
     design.NumberedList {
-      Span {"Moving strings into the language file using Ctrl-Shift-L or the "; design.Emphasis{"Text to Lang Symbol"} " feature. " };
-      Span {"Right clicking on that language file and selecting "; design.SpanHighlight{"Advanced => Translate Language Strings"} "." };
-      "Selecting the language and translating the text. ";
-      "Validating the translations. ";
-      "Fixing any resulting display issues.";
+      Span {`Moving strings into the language file using Ctrl-Shift-L or the `; design.Emphasis{`Text to Lang Symbol`} ` feature. ` };
+      Span {`Right clicking on that language file and selecting `; design.SpanHighlight{`Advanced => Translate Language Strings`} `.` };
+      `Selecting the language and translating the text. `;
+      `Validating the translations. `;
+      `Fixing any resulting display issues.`;
     };
   };
 
   override GetDescription(TechDesign design) = design.CalloutFrame {
     design.CalloutParagraph {
-      "After translating text, select the alternate language option in the Documents menu, then open the document. ";
+      `After translating text, select the alternate language option in the Documents menu, then open the document. `;
     };
   };
 }
@@ -576,16 +576,16 @@ class Translations: StepStyler {
 readonly ValidateAndReview ValidateAndReviewStep = new;
 class ValidateAndReview: StepStyler {
   Constructor() {
-    super.Constructor("Validate and Review");
+    super.Constructor(`Validate and Review`);
   }
 
   override GetBody(TechDesign design) = Block {
     design.TightParagraph {
-      "Verify formatting, data accuracy, and localization specifics before publishing.";
+      `Verify formatting, data accuracy, and localization specifics before publishing.`;
     };
 
     design.TightParagraph {
-      "Conduct your organization's internal review process to ensure content is ready for publishing. ";
+      `Conduct your organization's internal review process to ensure content is ready for publishing. `;
     };
   };
 
@@ -596,17 +596,17 @@ class ValidateAndReview: StepStyler {
 readonly Publish PublishStep = new;
 class Publish: StepStyler {
   Constructor() {
-    super.Constructor("Publish Documents");
+    super.Constructor(`Publish Documents`);
     StepConcepts = [Publishing];
   }
 
   override GetBody(TechDesign design) = Block {
     design.TightParagraph {
-      "Generate production outputs.";
+      `Generate production outputs.`;
     };
 
     design.TightParagraph {
-      "Review the Publishing concept for more information, options, and specifics on publishing content. ";
+      `Review the Publishing concept for more information, options, and specifics on publishing content. `;
     };
   };
 

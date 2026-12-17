@@ -171,13 +171,13 @@ class InputDocument: DocumentEntry {
         SpaceAfter: 6pt;
         v.Title;
         Tab;
-        TextControl(v, 3", null, new Edge(0.5, 1)) {BorderRadius: 2};
+        TextControl(v, 3", null, new Edge(0.5, 3)) {BorderRadius: 2};
       };
     }
 
     Paragraph(null, [4"]) {
       SpaceBefore: 20pt;
-      ButtonControl(40, null, new Edge(1, 8)) {
+      ButtonControl(null, null, new Edge(1, 8)) {
         Background: new RadialGradient(10%, 20%, 10%, 20%, 90%, 50%, [new(0, Colors.White), new(100%, Colors.LightGreen)]);
         BorderRadius: 5;
         TextColor: Colors.Green;

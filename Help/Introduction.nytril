@@ -25,10 +25,7 @@ readonly ExampleFolder = Folder("Examples");
 
 readonly Example[] Examples = [
   new("Mortgage Calculator"),
-  new("Family Tree", ExampleFolder Folder("Family Tree") FileName("Main")),
   new("Chemistry", ExampleFolder FileName("Chemistry")),
-  new("Résumé Portfolio", ExampleFolder Folder("Resumes") FileName("Main")),
-  new("Recipe Book", ExampleFolder Folder("Recipes") FileName("Main")),
   new("Angle Calculator"),
   new("Mad Libs Game", ExampleFolder FileName("Mad Lib")),
   new("Random Walk"),
@@ -87,7 +84,6 @@ class IntroDocument: DocumentEntry {
     Paragraph {
       // The formatting below applies only to this paragraph
       TextHeight: 40pt;
-      TextFamily: TextFamilies.Calibri;
       ParAlignment: Center;
 
       var logo = Span {
@@ -135,7 +131,6 @@ class IntroDocument: DocumentEntry {
   };
 
   HeaderPar = Paragraph {
-    TextFamily: TextFamilies.Calibri;
     TextHeight: 16pt;
     SpaceBefore: 24pt;
   };
@@ -147,7 +142,7 @@ class IntroDocument: DocumentEntry {
       title;
     };
 
-    Table(null, PadL(10), [Column.Fit(2")]) {
+    Table(null, PadL(10), [Column.Fit(4")]) {
       LeftIndent: 12pt;
       foreach (var ex in Examples) {
         Row {

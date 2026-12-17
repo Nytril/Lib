@@ -3,10 +3,10 @@ using Format;
 
 namespace Chapters.Formatting.Sections.Drawings;
 
-readonly TutorialLesson Lesson = new(#7d95b214-b935-43d5-861d-b20bef12c39d#, "Drawings", "Drawings", "drw", "iy-4S5-Jlk8") {
+readonly TutorialLesson Lesson = new(#7d95b214-b935-43d5-861d-b20bef12c39d#, `Drawings`, "Drawings", "drw", "iy-4S5-Jlk8") {
   Description: Span {
-    "Create drawings using canvases and shapes. ";
-    "You can combine lines and curves with fill patterns using a variety of colors and styles. ";
+    `Create drawings using canvases and shapes. `;
+    `You can combine lines and curves with fill patterns using a variety of colors and styles. `;
   };
 };
 
@@ -24,10 +24,10 @@ LineSeg = Canvas(ExtentWidth * 50%, ExtentWidth * 10%) {
   };
 };
 
-readonly LessonExample Content.SimpleLineShapeEx = new(#a2f85e0f-46bb-4d96-9b85-67280596a379#, "Shapes") {
+readonly LessonExample Content.SimpleLineShapeEx = new(#a2f85e0f-46bb-4d96-9b85-67280596a379#, `Shapes`) {
   Text: Span {
-    "A {0} formatter holds a group of open or closed paths. "(NytrilStyle.Formatter(attribute Shape));
-    "Here the path is a simple line segment. ";
+    `A {0} formatter holds a group of open or closed paths. `(NytrilStyle.Formatter(attribute Shape));
+    `Here the path is a simple line segment. `;
   };
   Code: [attribute LineSize, attribute LineSeg];
   Sel: new(5, 2, 5);
@@ -48,10 +48,10 @@ ZigZag(Stroke stroke) = Canvas(ExtentWidth * 50%, ExtentWidth * 10%) {
 
 BlackZigZag = ZigZag(Stroke1);
 
-readonly LessonExample Content.OpenPathsEx = new(#bd5d2dae-3738-488e-856c-b1262434f7ff#, "Open Paths") {
+readonly LessonExample Content.OpenPathsEx = new(#bd5d2dae-3738-488e-856c-b1262434f7ff#, `Open Paths`) {
   Text: Span {
-    "Make an open line path using the {0} formatter"(NytrilStyle.Formatter(attribute OpenPath));
-    "The arguments are the starting point of the shape. ";
+    `Make an open line path using the {0} formatter. `(NytrilStyle.Formatter(attribute OpenPath));
+    `The arguments are the starting point of the shape. `;
   };
   Code: [attribute  ZigZag, attribute BlackZigZag];
   Sel: new(3, 4, 8);
@@ -63,8 +63,8 @@ Stroke LS1 = new(LineSize, Colors.Red);
 
 Line1 = ZigZag(LS1);
 
-readonly LessonExample Content.ColorOptionsEx = new(#6f481e80-d600-4ceb-a607-a81dd5fb5a7a#, "Color options") {
-  Text: "Change the color of the line with the 2nd parameter of the {0} constructor. "(NytrilStyle.Class(attribute Stroke));
+readonly LessonExample Content.ColorOptionsEx = new(#6f481e80-d600-4ceb-a607-a81dd5fb5a7a#, `Color options`) {
+  Text: `Change the color of the line with the 2nd parameter of the {0} constructor. `(NytrilStyle.Class(attribute Stroke));
   Code: [attribute LS1, attribute Line1];
   Sel: new(0, 27, 10);
   Options: NoShort;
@@ -76,8 +76,8 @@ Stroke LS2 = new(LineSize, Colors.Red, Dotted);
 
 Line2 = ZigZag(LS2);
 
-readonly LessonExample Content.LineStyleOptionsEx = new(#5939574f-45a5-4609-8a26-097197175f91#, "Line Styles") {
-  Text: "Change the style of the line using LineStyles, the 3rd parameter of the {0} constructor. "(NytrilStyle.Class(attribute Stroke));
+readonly LessonExample Content.LineStyleOptionsEx = new(#5939574f-45a5-4609-8a26-097197175f91#, `Line Styles`) {
+  Text: `Change the style of the line using the 3rd parameter of the {0} constructor. `(NytrilStyle.Class(attribute Stroke));
   Code: [attribute LS2, attribute Line2];
   Sel: new(0, 39, 6);
   Options: NoShort;
@@ -100,8 +100,8 @@ LineStyleList = TwoColumTable {
     Row {style.Name; DrawLineStyle(style)};
 };
 
-readonly LessonExample Content.LineStylesListEx = new(#c26e89ec-eacc-4ede-b0d4-b836fb67a2f4#, "Line Style Gallery") {
-  Text: "Use a loop to enumerate the different {0} options. "(NytrilStyle.Class(attribute LineStyles));
+readonly LessonExample Content.LineStylesListEx = new(#c26e89ec-eacc-4ede-b0d4-b836fb67a2f4#, `Line Style Gallery`) {
+  Text: `Use a loop to enumerate the different {0} options. `(NytrilStyle.Class(attribute LineStyles));
   Code: [attribute DrawLineStyle, attribute LineStyleList];
   Sel: new(7, 2, 33);
   Options: NoShort;
@@ -113,8 +113,8 @@ Stroke LS3 = new(LineSize, Colors.Red, Dotted, Round);
 
 Line3 = ZigZag(LS3);
 
-readonly LessonExample Content.LineCapsOptionsEx = new(#1589afe1-f9c6-4234-a8f5-4c071c740665#, "Line Caps") {
-  Text: "Change the LineCap style using the 4th parameter of the {0} constructor. "(NytrilStyle.Class(attribute Stroke));
+readonly LessonExample Content.LineCapsOptionsEx = new(#1589afe1-f9c6-4234-a8f5-4c071c740665#, `Line Caps`) {
+  Text: `Change the ` NytrilStyle.Class(attribute LineCaps) ` style using the 4th parameter of the {0} constructor. `(NytrilStyle.Class(attribute Stroke));
   Code: [attribute LS3, attribute Line3];
   Sel: new(0, 47, 5);
   Options: NoShort;
@@ -136,8 +136,8 @@ LineCapTable = TwoColumTable {
     Row {cap.Name; DrawLineCap(cap)};
 };
 
-readonly LessonExample Content.LineCapListEx = new(#c64bfe90-faaf-46fa-a2d9-b63759553a93#, "Line Cap Gallery") {
-  Text: "Iterate over the different {0} options. "(NytrilStyle.Class(attribute LineCaps));
+readonly LessonExample Content.LineCapListEx = new(#c64bfe90-faaf-46fa-a2d9-b63759553a93#, `Line Cap Gallery`) {
+  Text: `Iterate over the different {0} options. `(NytrilStyle.Class(attribute LineCaps));
   Code: [attribute DrawLineCap, attribute LineCapTable];
   Sel: new(10, 2, 29);
   Options: NoShort;
@@ -148,8 +148,8 @@ readonly LessonExample Content.LineCapListEx = new(#c64bfe90-faaf-46fa-a2d9-b637
 Stroke LS4 = new(LineSize*2, Colors.Blue, Solid, Flat, Round);
 Line4 = ZigZag(LS4);
 
-readonly LessonExample Content.LineJoinEx = new(#df6cf766-9061-454e-8d61-fa84d3de769c#, "Line Joins") {
-  Text: "Change the LineJoin style using the 5th parameter of the {0} constructor. "(NytrilStyle.Class(attribute Stroke));
+readonly LessonExample Content.LineJoinEx = new(#df6cf766-9061-454e-8d61-fa84d3de769c#, `Line Joins`) {
+  Text: `Change the ` NytrilStyle.Class(attribute LineJoins) ` style using the 5th parameter of the {0} constructor. `(NytrilStyle.Class(attribute Stroke));
   Code: [attribute LS4, attribute Line4];
   Sel: new(0, 55, 5);
   Options: NoShort;
@@ -169,8 +169,8 @@ LineJoinTable = TwoColumTable {
     Row {linejoin.Name; DrawLineJoin(linejoin)};
 };
 
-readonly LessonExample Content.LineJoinListEx = new(#496a5865-04d8-4047-8f14-c7b591d8a64e#, "Line Join Gallery") {
-  Text: "Loop over the different {0} options. "(NytrilStyle.Class(attribute LineJoins));
+readonly LessonExample Content.LineJoinListEx = new(#496a5865-04d8-4047-8f14-c7b591d8a64e#, `Line Join Gallery`) {
+  Text: `Loop over the different {0} options. `(NytrilStyle.Class(attribute LineJoins));
   Code: [attribute DrawLineJoin, attribute LineJoinTable];
   Sel: new(2, 55, 8);
   Options: NoShort;
@@ -186,13 +186,13 @@ DrawMiterJoin(miter) = Canvas(6%, LessonExample.FontHeight*1.5) {
 };
 
 MiterTable = TwoColumTable {
-  Row {Bold; "Miter Limit"; "Effect"};
+  Row {Bold; `Miter Limit`; `Effect`};
   foreach (var m in [50, 1])
     Row {TextDigits: 0; m; DrawMiterJoin(m)};
 };
 
-readonly LessonExample Content.MiterListEx = new(#18d90f7f-7bdf-47ca-aae0-9efb19e70370#, "Miter limit") {
-  Text: "Use the miterlimit parameter to limit the ratio of the extent of a miter join to the stroke size (default: 4.0).";
+readonly LessonExample Content.MiterListEx = new(#18d90f7f-7bdf-47ca-aae0-9efb19e70370#, `Miter limit`) {
+  Text: `Use the ` NytrilStyle.Parameter("miterlimit") ` parameter to limit the ratio of the extent of a miter join to the stroke size (default: 4.0).`;
   Code: [attribute DrawMiterJoin, attribute MiterTable];
   Sel: new(2, 67, 5);
   Options: NoShort;
@@ -210,10 +210,10 @@ ShowClosedPath = Canvas(LessonExample.FontHeight*10, LessonExample.FontHeight*10
   };
 };
 
-readonly LessonExample Content.ClosedPathEx = new(#29d4d668-8ed4-4e84-86f1-b119d8393b19#, "Closed paths") {
+readonly LessonExample Content.ClosedPathEx = new(#29d4d668-8ed4-4e84-86f1-b119d8393b19#, `Closed paths`) {
   Text: Span {
-    "Use the {0} formatter to create a closed, fillable path. "(NytrilStyle.Formatter(attribute ClosedPath));
-    "A final line segment to the origin of the path is automatically added to the end of the path. ";
+    `Use the {0} formatter to create a closed, fillable path. `(NytrilStyle.Formatter(attribute ClosedPath));
+    `A final line segment to the origin of the path is automatically added to the end of the path. `;
   };
   Code: [attribute ShowClosedPath];
   Sel: new(2, 4, 10);
@@ -232,7 +232,7 @@ CutoutFigure = Canvas(LessonExample.FontHeight*10, LessonExample.FontHeight*10) 
 };
 
 readonly LessonExample Content.TrianglePathEx = new(#ac17d815-db96-4b45-8555-d5da7a7236f6#, "Cutouts") {
-  Text: "Adding a second closed path in the same shape will 'cut a hole' in the first shape. ";
+  Text: `Adding a second closed path in the same shape will 'cut a hole' in the first shape. `;
   Code: [attribute CutoutFigure];
   Sel: new(6, 4, 11);
 };
@@ -251,8 +251,8 @@ Saw = Canvas(90%, LessonExample.FontHeight*3) {
   };
 };
 
-readonly LessonExample Content.RepeatedPatternsEx = new(#20b51a63-1ff6-4392-b75e-6feb33c85aaa#, "Repeated segments") {
-  Text: "Use a loop to make a shape with a repeated set of line segments. ";
+readonly LessonExample Content.RepeatedPatternsEx = new(#20b51a63-1ff6-4392-b75e-6feb33c85aaa#, `Repeated segments`) {
+  Text: `Use a loop to make a shape with a repeated set of line segments. `;
   Code: [attribute Saw];
   Sel: new(3, 6, 36);
 };
@@ -276,7 +276,7 @@ NGons = HBox {
 };
 
 readonly LessonExample Content.PolygonsEx = new(#c0339f84-f0f6-4c5c-a7c7-5894ec76a584#, "PolygonPath") {
-  Text: NytrilStyle.Function(attribute PolygonPath, "Make a regular n-sided polygon");
+  Text: NytrilStyle.Function(attribute PolygonPath, `Make a regular n-sided polygon`);
   Code: [attribute NGon, attribute NGons];
   Sel: new(5, 4, 11);
   Options: NoShort;
@@ -298,7 +298,7 @@ CheckMark = Canvas(LessonExample.FontHeight*7, LessonExample.FontHeight*5) {
 };
 
 readonly LessonExample Content.CombinedFigureEx = new(#2cdbd9f3-d45f-47e5-b748-8dc858b26c51#, "QuadTo formatter") {
-  Text: "Make a quadratic curve with two endpoints and a control point using the {0} function. "(NytrilStyle.Formatter(attribute QuadTo));
+  Text: `Make a quadratic curve with two endpoints and a control point using the {0} function. `(NytrilStyle.Formatter(attribute QuadTo));
   Code: [attribute CheckMark];
   Sel: new(3, 6, 6);
 };
@@ -348,8 +348,8 @@ ShowQuads = Canvas {
   ShowQExample(each QuadExamples);
 };
 
-readonly LessonExample Content.QuadraticExamplesEx = new(#d6f69534-6e22-4dc7-a169-1c769abb2dce#, "Quadratic Examples") {
-  Text: "Here are some examples of how the position of the control point affects the shape of a quadratic curve. ";
+readonly LessonExample Content.QuadraticExamplesEx = new(#d6f69534-6e22-4dc7-a169-1c769abb2dce#, `Quadratic Examples`) {
+  Text: `Here are some examples of how the position of the control point affects the shape of a quadratic curve. `;
   Code: [attribute ShowQuads];
 };
 
@@ -363,8 +363,8 @@ BowTie = Canvas(LessonExample.FontHeight*5, LessonExample.FontHeight*5) {
   };
 };
 
-readonly LessonExample Content.CurveToEx = new(#d1d7a367-94e0-4dcb-9ac4-ee4cee63b2dd#, "Cubic curves") {
-  Text: "Make a cubic curve with two endpoints and two control points, using the {0} function. "(NytrilStyle.Formatter(attribute CurveTo));
+readonly LessonExample Content.CurveToEx = new(#d1d7a367-94e0-4dcb-9ac4-ee4cee63b2dd#, `Cubic curves`) {
+  Text: `Make a cubic curve with two endpoints and two control points, using the {0} function. `(NytrilStyle.Formatter(attribute CurveTo));
   Code: [attribute BowTie];
   Sel: new(3, 6, 7);
 };
@@ -408,8 +408,8 @@ ShowCubics = Canvas {
   ShowCurve(each CubicExamples);
 };
 
-readonly LessonExample Content.CubicExamplesEx = new(#52b3ccda-b146-4c20-9b25-7f9709c93038#, "Cubic Examples") {
-  Text: "The following examples show how the control points bend the curve.";
+readonly LessonExample Content.CubicExamplesEx = new(#52b3ccda-b146-4c20-9b25-7f9709c93038#, `Cubic Examples`) {
+  Text: `The following examples show how the control points bend the curve.`;
   Code: [attribute ShowCubics];
 };
 
@@ -438,10 +438,10 @@ AGlyph = HBox {
   GlyphBox("Range", 20 degrees);
 };
 
-readonly LessonExample Content.AGlyphEx = new(#e0dddbcc-0975-4106-91e1-a009bdbcce03#, "Glyph paths") {
+readonly LessonExample Content.AGlyphEx = new(#e0dddbcc-0975-4106-91e1-a009bdbcce03#, `Glyph paths`) {
   Text: Span {
-    "Placing a string inside a shape will cause the paths of the character glyphs to be added to the shape. ";
-    "This allows you to build fanciful titles and designs with text. "
+    `Placing a string inside a shape will cause the paths of the character glyphs to be added to the shape. `;
+    `This allows you to build fanciful titles and designs with text. `
   };
   Code: [attribute GlyphBox, attribute AGlyph];
   Sel: new(5, 4, 4);
@@ -504,8 +504,8 @@ ShowArcs(large) = HBox {
 readonly LessonExample Content.ShowArcFiguresEx = new(#9eddd719-efe0-4beb-825c-ec1a5b03f915#) {
   Other: Block {
     Paragraph {
-      "Elliptic arcs flow between two end points, around an invisible ellipse rotated at the specified angle. ";
-      "The following examples show how the angle effects the curve. ";
+      `Elliptic arcs flow between two end points, around an invisible ellipse rotated at the specified angle. `;
+      `The following examples show how the angle affects the curve. `;
     };
     ShowArcs(false);
     ShowArcs(true);
@@ -549,8 +549,8 @@ ShowSweeps(large) = HBox {
 readonly LessonExample Content.ShowSweepDifferencesEx = new(#8e7ad77c-6274-47c8-a794-dec8d2dc2da7#) {
   Other: Block {
     Paragraph {
-      "If you want to create a circular arc (such as for a pie wedge), set the radius(width, height) to the same number. There are four different paths that are determined by the two boolean parameters large and clockwise. ";
-      "Imagine two circles drawn along the major axis. If large is set to true, then the larger of the two possible arcs will be selected. ";
+      `If you want to create a circular arc (such as for a pie wedge), set the radius (width, height) to the same number. There are four different paths that are determined by the two boolean parameters large and clockwise. `;
+      `Imagine two circles drawn along the major axis. If large is set to true, then the larger of the two possible arcs will be selected. `;
     };
     ShowSweeps(false);
     ShowSweeps(true);
@@ -617,17 +617,18 @@ ShowFigures(FillRules rule) = Paragraph {
 readonly LessonExample Content.ExplainFillRulesEx = new(#8ddc4d61-31f6-42a2-9281-247dc7c5744b#) {
   Text: Block {
     Paragraph {
-      "Use the 'fillrule' parameter to change the way of determining which points are inside the shape. ";
-      "The following values determine the 'insideness' of a point in the shape. This determines which areas will be filled."
+      `Use the ` NytrilStyle.Parameter("fillrule") ` parameter to change the way of determining which points are inside the shape. `;
+      `The following values determine how inside a point is in the shape. `;
+      `This determines which areas will be filled. `
     };
     Paragraph {
       SpaceBefore: 10pt;
       Span {FillRules.EvenOdd; Bold};
-      ": Default"
+      `: Default`
     };
     Paragraph {
-      "Imagine drawing a ray from a point in the shape to infinity in any direction, and then examining the places where a segment of the shape crosses the ray. ";
-      "If this number is even, the point is outside."
+      `Imagine drawing a ray from a point in the shape to infinity in any direction, and then examining the places where a segment of the shape crosses the ray. `;
+      `If this number is even, the point is outside.`
     };
     ShowFigures(FillRules.EvenOdd);
     Paragraph {
@@ -635,8 +636,8 @@ readonly LessonExample Content.ExplainFillRulesEx = new(#8ddc4d61-31f6-42a2-9281
       Span {FillRules.NonZero; Bold};
     };
     Paragraph {
-      "Imagine drawing a ray from any point in the shape to infinity in any direction and counting the number of path segments from the given shape that the ray crosses. Starting with a count of zero, add one each time a path segment crosses the ray from left to right and subtract one each time a path segment crosses the ray from right to left. ";
-      "After counting the crossings, if the result is zero then the point is outside."
+      `Imagine drawing a ray from any point in the shape to infinity in any direction and counting the number of path segments from the given shape that the ray crosses. Starting with a count of zero, add one each time a path segment crosses the ray from left to right and subtract one each time a path segment crosses the ray from right to left. `;
+      `After counting the crossings, if the result is zero then the point is outside.`
     };
     ShowFigures(FillRules.NonZero);
   };

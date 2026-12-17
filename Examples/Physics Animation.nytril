@@ -229,7 +229,7 @@ class PhysicsDocument: DocumentEntry {
   static readonly      EOpt  = {BorderRadius: 5};
 
   Constructor {
-    super.Constructor(#bf5c4b8d-8da5-47d4-9047-8f25456d12f7#, "Video Player");
+    super.Constructor(#bf5c4b8d-8da5-47d4-9047-8f25456d12f7#, `Physics Animation`);
   }
 
   Edit(name) = VBox {
@@ -239,7 +239,6 @@ class PhysicsDocument: DocumentEntry {
   };
 
   override GetDocument = Document {
-//    SoundChart(Thud);
     HBox {
       ButtonControl(null, null, CEdge) {
         "Reset";
@@ -271,6 +270,17 @@ class PhysicsDocument: DocumentEntry {
       BorderClip: true;
       BorderRadius: 10;
     };
+
+    Paragraph {
+      SpaceBefore: 10pt;
+      ParAlignment: Center;
+      Bold; "Sound Waveforms";
+    };
+    Paragraph {
+      ParAlignment: Center;
+      SoundChart(Thud, "Thud");
+      SoundChart(Clack, "Clack");
+    };
   };
 }
 
@@ -296,19 +306,23 @@ Sound MakeSound(double frequency, double duration) {
   return sound;
 }
 
-SoundChart(Sound sound) = Chart(50%, 2") {
-  var channel = sound.GetChannel(0);
-  ChartType: Line;
-  XLabel: "Seconds";
-  XAxis: ChartAxis {
-    {Start: 0; Stop: sound.Duration};
-  };
-  ChartSeries(null, new(0.25)) {
-    double t   = 0;
-    double tic = 1.0 / sound.SampleRate;
-    foreach (var d in channel) {
-      new DataPoint(t, d);
-      t += tic;
+SoundChart(Sound sound, name) = VBox(45%) {
+  HAlign: Center;
+  name;
+  Chart(100%, 2") {
+    var channel = sound.GetChannel(0);
+    ChartType: Line;
+    XLabel: "Seconds";
+    XAxis: ChartAxis {
+      {Start: 0; Stop: sound.Duration};
+    };
+    ChartSeries(null, new(0.25)) {
+      double t   = 0;
+      double tic = 1.0 / sound.SampleRate;
+      foreach (var d in channel) {
+        new DataPoint(t, d);
+        t += tic;
+      }
     }
   }
 };

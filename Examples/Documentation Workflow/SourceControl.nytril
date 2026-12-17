@@ -2,9 +2,9 @@ using Format, HelpConcepts;
 
 class SourceControlConcept: AuthoredContent {
   Constructor {
-    super.Constructor("Connecting Nytril IDE & Repo to Git");
+    super.Constructor(`Connecting Nytril IDE & Repo to Git`);
 
-    Watermark = "DRAFT";
+    Watermark = `DRAFT`;
 
     AddAuthor(People.ColbertAuthor);
     AddAuthor(People.McCreightAuthor);
@@ -23,7 +23,7 @@ readonly GitPurposeSection GitPurpose = new;
 
 class GitPurposeSection: Content {
   Constructor() {
-    super.Constructor("Purpose");
+    super.Constructor(`Purpose`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -32,7 +32,7 @@ class GitPurposeSection: Content {
     };
 
     design.SpacedParagraph {
-      "This document describes how to connect a Git repository to the Nytril IDE for version tracking and collaboration.";
+      `This document describes how to connect a Git repository to the Nytril IDE for version tracking and collaboration.`;
     };
   };
 }
@@ -41,7 +41,7 @@ class GitPurposeSection: Content {
 readonly GitRequirementsSection GitRequirements = new;
 class GitRequirementsSection: Content {
   Constructor() {
-    super.Constructor("Requirements");
+    super.Constructor(`Requirements`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -50,18 +50,18 @@ class GitRequirementsSection: Content {
     };
 
     design.SpacedParagraph {
-      "Nytril checks for a .git folder in the root of the Nytril repository. The Git menu depends on whether that folder exists and whether Git credentials have been entered. ";
-      "If a Git repository has already been cloned or Git has been set up in that folder, enter credentials for the existing repository. Otherwise, use Clone from Git.";
+      `Nytril checks for a .git folder in the root of the Nytril repository. The Git menu depends on whether that folder exists and whether Git credentials have been entered. `;
+      `If a Git repository has already been cloned or Git has been set up in that folder, enter credentials for the existing repository. Otherwise, use Clone from Git.`;
     };
 
     design.TightParagraph {
-      "Before connecting Git, ensure the following:";
+      `Before connecting Git, ensure the following:`;
     };
 
     design.NumberedList {
-      "The user has permission to access the Git repository.";
-      "The user has a Git personal access token.";
-      "If cloning a repository, its repository address or clone URL is available.";
+      `The user has permission to access the Git repository.`;
+      `The user has a Git personal access token.`;
+      `If cloning a repository, its repository address or clone URL is available.`;
     };
   };
 }
@@ -70,7 +70,7 @@ class GitRequirementsSection: Content {
 readonly GitConnectStepsSection GitConnectSteps = new;
 class GitConnectStepsSection: Content {
   Constructor() {
-    super.Constructor("Connect Git");
+    super.Constructor(`Connect Git`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -80,19 +80,19 @@ class GitConnectStepsSection: Content {
     };
 
     design.Heading3 {
-      "Git already exists";
+      `Git already exists`;
     };
 
     Table(null, null, [new Column(70%), new Column(20), Column.Expand] ) {
       Row {
         Cell {
           design.SpacedParagraph {
-            "If the root of the Nytril repository contains a .git folder but Git credentials have not been entered, Nytril displays the menu shown in "; design.FigureReference(GitExistsMenuFig); DotSpace;
-            "Commands such as Commit, Push, and Pull are disabled until credentials have been entered.";
+            `If the root of the Nytril repository contains a .git folder but Git credentials have not been entered, Nytril displays the menu shown in `; design.FigureReference(GitExistsMenuFig); DotSpace;
+            `Commands such as Commit, Push, and Pull are disabled until credentials have been entered.`;
           };
 
            design.SpacedParagraph {
-              "Select "; design.SpanHighlight { "Git => Git Credentials for Current Repo" }; " and enter the Git credentials for the repository. Once this is complete, the full Git menu is available, as shown in "; design.FigureReference(GitConnectedMenuFig); DotSpace;
+              `Select `; design.SpanHighlight { `Git => Git Credentials for Current Repo` }; ` and enter the Git credentials for the repository. Once this is complete, the full Git menu is available, as shown in `; design.FigureReference(GitConnectedMenuFig); DotSpace;
             };
         };
         Cell;
@@ -112,15 +112,15 @@ class GitConnectStepsSection: Content {
         Cell {
           design.Heading3 {
             SpaceBefore: 0;
-            "Git does not exist";
+            `Git does not exist`;
           };
 
           design.SpacedParagraph {
-            "If the root of the Nytril repository does not contain a .git folder, the Git menu offers only Clone from Git, as shown in "; design.FigureReference(NoGitMenuFig); DotSpace;
+            `If the root of the Nytril repository does not contain a .git folder, the Git menu offers only Clone from Git, as shown in `; design.FigureReference(NoGitMenuFig); DotSpace;
           };
 
           design.SpacedParagraph {
-            "Select "; design.SpanHighlight { "Git => Clone from Git" }; " to open the connection dialog shown in "; design.FigureReference(GitConnectDialogFig); DotSpace;
+            `Select `; design.SpanHighlight { `Git => Clone from Git` }; ` to open the connection dialog shown in `; design.FigureReference(GitConnectDialogFig); DotSpace;
           };
         };
       };
@@ -130,11 +130,11 @@ class GitConnectStepsSection: Content {
     design.FigureCaption(GitConnectDialogFig);
 
     design.NumberedList {
-      "Browse to the Nytril code repository and select its root folder.";
-      "Enter the repository address in the Repository URL field.";
-      "Provide the sign-in credentials.";
-      "Enter a branch (optional).";
-      "Select OK and allow Nytril to validate Git repository access.";
+      `Browse to the Nytril code repository and select its root folder.`;
+      `Enter the repository address in the Repository URL field.`;
+      `Provide the sign-in credentials.`;
+      `Enter a branch (optional).`;
+      `Select OK and allow Nytril to validate Git repository access.`;
     };
   };
 }
@@ -143,7 +143,7 @@ class GitConnectStepsSection: Content {
 readonly GitConnectedSection GitConnected = new;
 class GitConnectedSection: Content {
   Constructor() {
-    super.Constructor("Git Is Ready");
+    super.Constructor(`Git Is Ready`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -155,13 +155,13 @@ class GitConnectedSection: Content {
           };
 
           design.SpacedParagraph {
-            "When the .git folder exists and Git credentials have been entered, Nytril displays the full Git menu shown in "; design.FigureReference(GitConnectedMenuFig); DotSpace;
-            "If the repository is already in this state, no further Git setup is required.";
+            `When the .git folder exists and Git credentials have been entered, Nytril displays the full Git menu shown in `; design.FigureReference(GitConnectedMenuFig); DotSpace;
+            `If the repository is already in this state, no further Git setup is required.`;
           };
 
           design.SpacedParagraph {
-            "The menu provides Commit, Push, Pull, and Stash commands, along with Changes, History, and Switch Branch. ";
-            "To update the repository credentials, select "; design.SpanHighlight { "Git => Git Credentials for Current Repo" }; DotSpace;
+            `The menu provides Commit, Push, Pull, and Stash commands, along with Changes, History, and Switch Branch. `;
+            `To update the repository credentials, select `; design.SpanHighlight { `Git => Git Credentials for Current Repo` }; DotSpace;
           };
         };
         Cell;
@@ -178,7 +178,7 @@ readonly GitAuthenticationSection GitAuthentication = new;
 
 class GitAuthenticationSection: Content {
   Constructor() {
-    super.Constructor("Authentication");
+    super.Constructor(`Authentication`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -189,14 +189,13 @@ class GitAuthenticationSection: Content {
     };
 
     design.SpacedParagraph {
-      "Git repositories often require authentication before Nytril can connect, fetch, push, or pull changes. ";
-      "Nytril uses a personal access token to authorize Git access. ";
+      `Git repositories often require authentication before Nytril can connect, fetch, push, or pull changes. `;
+      `Nytril uses a personal access token to authorize Git access. `;
     };
 
     design.SpacedParagraph {
-      "If the connection fails, verify the repository location, then confirm that the Git account has permission to read from or write to the repository. ";
+      `If the connection fails, verify the repository location, then confirm that the Git account has permission to read from or write to the repository. `;
     };
-
   };
 }
 // ============================================================================
@@ -207,7 +206,7 @@ readonly GitResourcesSection GitResources = new;
 
 class GitResourcesSection: Content {
   Constructor() {
-    super.Constructor("Resources");
+    super.Constructor(`Resources`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -227,7 +226,7 @@ class GitResourcesSection: Content {
 readonly GitConnectDialogFigure GitConnectDialogFig = new;
 class GitConnectDialogFigure: Content {
   Constructor() {
-    super.Constructor("Git Repository Connection");
+    super.Constructor(`Git Repository Connection`);
   }
 
   override GetCaption(TechDesign design) = Title;
@@ -238,7 +237,7 @@ class GitConnectDialogFigure: Content {
 readonly GitExistsMenuFigure GitExistsMenuFig = new;
 class GitExistsMenuFigure: Content {
   Constructor() {
-    super.Constructor("Git Exists Menu Options");
+    super.Constructor(`Git Exists Menu Options`);
   }
 
   override GetCaption(TechDesign design) = Title;
@@ -249,7 +248,7 @@ class GitExistsMenuFigure: Content {
 readonly GitConnectedMenuFigure GitConnectedMenuFig = new;
 class GitConnectedMenuFigure: Content {
   Constructor() {
-    super.Constructor("Git Connected Menu");
+    super.Constructor(`Git Connected Menu`);
   }
 
   override GetCaption(TechDesign design) = Title;
@@ -260,7 +259,7 @@ class GitConnectedMenuFigure: Content {
 readonly NoGitMenuFigure NoGitMenuFig = new;
 class NoGitMenuFigure: Content {
   Constructor() {
-    super.Constructor("No Git Detected Menu");
+    super.Constructor(`No Git Detected Menu`);
   }
 
   override GetCaption(TechDesign design) = Title;

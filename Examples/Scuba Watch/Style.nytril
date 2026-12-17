@@ -68,7 +68,7 @@ class ModernStyleClass: CatalogStyleClass {
         SpaceBefore: 20pt;
         TextHeight: 150%;
         Bold;
-        TextFamily: TextFamilies.Calibri;
+        TextFamily: TextFamilies.NotoSans;
       };
     }
     return super.HeadingPar(level);

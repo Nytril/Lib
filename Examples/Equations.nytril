@@ -62,10 +62,10 @@ readonly namespace<EquationSymbol> EquationSymbols {
   Xc                  = new(#9fd686b0-d3fd-4e99-8471-4ef190c12332#, Symbol("x"), `x-coordinate`);
   X0                  = new(#eb8fb5b3-da08-4bbe-bb78-8c72496faf7a#, Symbol("x") sub "0", `Initial x position`);
   Yc                  = new(#fa018328-c1a0-46cc-80fb-189676f15f2e#, Symbol("y"), `y-coordinate`);
-  Y0                  = new(#026e0080-074a-4bed-834c-7a29e24b2fb7#, Symbol("y") sub 0, `Initail y position`);
+  Y0                  = new(#026e0080-074a-4bed-834c-7a29e24b2fb7#, Symbol("y") sub 0, `Initial y position`);
   Zc                  = new(#848f0f42-542d-4bed-8af1-3fdb43e259fb#, Symbol("z"), `z-coordinate`);
-  Xv                  = new(#73532e46-36d3-4657-84f5-a78809565c72#, Symbol("x"), `Independant variable x`);
-  Yv                  = new(#97259246-6929-48e7-a8f8-2cb9b1f8c8ba#, Symbol("y"), `Independant variable y`);
+  Xv                  = new(#73532e46-36d3-4657-84f5-a78809565c72#, Symbol("x"), `Independent variable x`);
+  Yv                  = new(#97259246-6929-48e7-a8f8-2cb9b1f8c8ba#, Symbol("y"), `Independent variable y`);
   Xaverage            = new(#f8350292-d93f-46be-b342-096e56739732#, Span {TextOverline: true; Symbol("x")}, `Average over all x`);
   Yaverage            = new(#88a4561c-b09a-4ffe-9ac7-3ce1484b0a15#, Span {TextOverline: true; Symbol("y")}, `Average over all y`);
   XObserver           = new(#ea5f073f-7f29-43bd-b97c-25efd250db22#, Symbol("x") Tex.prime, `Observer x`);

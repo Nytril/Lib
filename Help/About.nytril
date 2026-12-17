@@ -105,7 +105,7 @@ class AboutDocument: DocumentEntry {
       title;
     };
 
-    Table(null, PadL(10), [Column.Fit(2")]) {
+    Table(null, PadL(10), [Column.Fit(4")]) {
       LeftIndent: 8pt;
       foreach (var ex in examples) {
         Row {

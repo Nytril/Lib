@@ -2,9 +2,9 @@ using Format, HelpConcepts;
 
 class PublishingConcept: AuthoredContent {
   Constructor {
-    super.Constructor("Publishing & Exporting Nytril Documents");
+    super.Constructor(`Publishing & Exporting Nytril Documents`);
 
-    Watermark = "DRAFT";
+    Watermark = `DRAFT`;
 
     AddAuthor(People.ColbertAuthor);
     AddAuthor(People.McCreightAuthor);
@@ -23,7 +23,7 @@ class PublishingConcept: AuthoredContent {
 readonly  PublishingPurposeSection  PublishingPurpose = new;
 class  PublishingPurposeSection: Content {
   Constructor() {
-    super.Constructor("Purpose");
+    super.Constructor(`Purpose`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -32,7 +32,7 @@ class  PublishingPurposeSection: Content {
     };
 
     design.SpacedParagraph {
-      "This document describes the process of publishing or exporting documents for use outside of the Nytril IDE.";
+      `This document describes the process of publishing or exporting documents for use outside of the Nytril IDE.`;
     };
 
     design.AddFigure(FullPublishFig, Here, ExtentWidth, null, false);
@@ -44,7 +44,7 @@ class  PublishingPurposeSection: Content {
 readonly  PublishingAboutSection  PublishingAbout = new;
 class  PublishingAboutSection: Content {
   Constructor() {
-    super.Constructor("Publish Feature");
+    super.Constructor(`Publish Feature`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -53,10 +53,10 @@ class  PublishingAboutSection: Content {
     };
 
     design.SpacedParagraph {
-      "Publishing builds and exports all documents in a project to a selected file type, the Nytril hosting site, or both. ";
-      "Nytril publishes to PDF, Word, or HTML. ";
-      "Nytril also publishes to the Nytril.com hosting site, placing documents in your private or public realm. ";
-      "The publish process produces one version of each document per configuration, allowing output in multiple languages, such as English and French. ";
+      `Publishing builds and exports all documents in a project to a selected file type, the Nytril hosting site, or both. `;
+      `Nytril publishes to PDF, Word, or HTML. `;
+      `Nytril also publishes to the Nytril.com hosting site, placing documents in your private or public realm. `;
+      `The publish process produces one version of each document per configuration, allowing output in multiple languages, such as English and French. `;
     };
   };
 }
@@ -65,7 +65,7 @@ class  PublishingAboutSection: Content {
 readonly  PublishingExportAboutSection  ExportAbout = new;
 class  PublishingExportAboutSection: Content {
   Constructor() {
-    super.Constructor("Export Feature");
+    super.Constructor(`Export Feature`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -74,21 +74,21 @@ class  PublishingExportAboutSection: Content {
     };
 
     design.SpacedParagraph {
-      "The Export feature serves a different purpose than publishing. ";
-      "Export outputs the document in its currently displayed state and formats it into one of several file types. ";
-      "Unlike publishing, which operates on all documents and configurations in a project, export applies only to the active document and supports a broader range of output types. ";
+      `The Export feature serves a different purpose than publishing. `;
+      `Export outputs the document in its currently displayed state and formats it into one of several file types. `;
+      `Unlike publishing, which operates on all documents and configurations in a project, export applies only to the active document and supports a broader range of output types. `;
     };
 
     design.SpacedParagraph {
-      "Export supports additional file types beyond publish, including LaTeX, image files, and text files. ";
-      "Users access the feature through the right-click context menu on an open document.";
+      `Export supports additional file types beyond publish, including LaTeX, image files, and text files. `;
+      `Users access the feature through the right-click context menu on an open document.`;
     };
 
     design.SpacedParagraph {
-      "When a document contains volatile data that changes with each build, export captures the content exactly as displayed. ";
-      "The export process does not execute document code; it converts the currently displayed content into the selected output format. ";
-      "In contrast, publishing rebuilds each document and resolves dynamic content at build time. ";
-      "This distinction defines the primary difference between export and publish operations. ";
+      `When a document contains volatile data that changes with each build, export captures the content exactly as displayed. `;
+      `The export process does not execute document code; it converts the currently displayed content into the selected output format. `;
+      `In contrast, publishing rebuilds each document and resolves dynamic content at build time. `;
+      `This distinction defines the primary difference between export and publish operations. `;
     };
   };
 }
@@ -97,7 +97,7 @@ class  PublishingExportAboutSection: Content {
 readonly  PublishingLocalSection  PublishingLocal = new;
 class  PublishingLocalSection: Content {
   Constructor() {
-    super.Constructor("Publish Locally");
+    super.Constructor(`Publish Locally`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -106,17 +106,17 @@ class  PublishingLocalSection: Content {
     };
 
     design.NormalParagraph {
-      "Nytril uses local publishing as its default setup. ";
-      "The process builds all documents in the project based on configuration settings, formats them into the selected type, and writes each document to the selected folder. ";
-      "After completion, Nytril opens the folder for review.";
+      `Nytril uses local publishing as its default setup. `;
+      `The process builds all documents in the project based on configuration settings, formats them into the selected type, and writes each document to the selected folder. `;
+      `After completion, Nytril opens the folder for review.`;
     };
 
     design.IndentedBlock {
       design.CalloutFrame {
         design.NormalParagraph {
-          "Local publishing produces flat documents that exclude tip popups, user controls, and interactive actions. ";
-          "Nytril preserves only supported actions, such as web links, based on the capabilities of the selected output type. ";
-          "This approach allows the same codebase to generate both rich documents and flat, printable versions. ";
+          `Local publishing produces flat documents that exclude tip popups, user controls, and interactive actions. `;
+          `Nytril preserves only supported actions, such as web links, based on the capabilities of the selected output type. `;
+          `This approach allows the same codebase to generate both rich documents and flat, printable versions. `;
         };
       };
     };
@@ -124,10 +124,10 @@ class  PublishingLocalSection: Content {
     Paragraph;
 
     design.SpacedParagraph {
-      "PDF is the most common output format and works well for distribution or website downloads. ";
-      "When exporting to Word, Nytril maps most document elements directly to Word features, except for certain advanced elements such as charts or complex graphics. ";
-      "If the computer used to open the document in Word does not have the required fonts installed, Word will substitute default fonts, which may alter the document’s appearance. ";
-      "The HtmlDoc option outputs each document as a separate HTML file. ";
+      `PDF is the most common output format and works well for distribution or website downloads. `;
+      `When exporting to Word, Nytril maps most document elements directly to Word features, except for certain advanced elements such as charts or complex graphics. `;
+      `If the computer used to open the document in Word does not have the required fonts installed, Word will substitute default fonts, which may alter the document’s appearance. `;
+      `The HtmlDoc option outputs each document as a separate HTML file. `;
     };
   };
 }
@@ -136,7 +136,7 @@ class  PublishingLocalSection: Content {
 readonly  PublishingRemoteSection  PublishingRemote = new;
 class  PublishingRemoteSection: Content {
   Constructor() {
-    super.Constructor("Publish To Nytril.com");
+    super.Constructor(`Publish To Nytril.com`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -174,20 +174,20 @@ class  PublishingRemoteSection: Content {
     };
 
     design.TightParagraph {
-      "The Publish dialog enables online publishing when all of the following conditions are met: ";
+      `The Publish dialog enables online publishing when all of the following conditions are met: `;
     };
 
     design.NumberedList {
-      "Nytril has internet access. ";
-      "The user is signed in and has permission to publish to the target realm. ";
-      "The project defines a Site and specifies the realm. ";
+      `Nytril has internet access. `;
+      `The user is signed in and has permission to publish to the target realm. `;
+      `The project defines a Site and specifies the realm. `;
     };
 
     Paragraph;
 
     design.SpacedParagraph {
       KeepTogether: true;
-      "When these conditions are satisfied, the Publish dialog displays the option to publish online, as shown in " onlineOptionsRef ".";
+      `When these conditions are satisfied, the Publish dialog displays the option to publish online, as shown in ` onlineOptionsRef `.`;
     };
 
     Table(null, null, [new Column(62%), new Column(20), Column.Expand] ) {
@@ -195,11 +195,11 @@ class  PublishingRemoteSection: Content {
         Cell {
           var mainSiteRef = design.FigureReference(MainSiteFig);
           design.NormalParagraph {
-            "The project must define the required code to publish online, as shown in " mainSiteRef ". ";
-            "The project establishes "; design.SpanHighlight {"Main.Site"}; " and instantiates it with a "; design.SpanHighlight {"RealmSite"}; " object. ";
-            "RealmSite is a built-in class designed for this purpose. ";
-            mainSiteRef " shows a simple class that inherits from RealmSite and sets the realm in the base constructor. ";
-            "This code typically resides in the Main project file. ";
+            `The project must define the required code to publish online, as shown in ` mainSiteRef `. `;
+            `The project establishes `; design.SpanHighlight {"Main.Site"}; ` and instantiates it with a `; design.SpanHighlight {"RealmSite"}; ` object. `;
+            `RealmSite is a built-in class designed for this purpose. `;
+            mainSiteRef ` shows a simple class that inherits from RealmSite and sets the realm in the base constructor. `;
+            `This code typically resides in the Main project file. `;
           };
         };
         Cell;
@@ -213,9 +213,9 @@ class  PublishingRemoteSection: Content {
     design.IndentedBlock {
       design.CalloutFrame {
         design.NormalParagraph {
-          "Publishing online preserves key actions and keeps them functional on the web platform. "
-          "Tip popups, action buttons, links, anchors, document open links, searches, and other dynamic elements continue to operate in hosted documents. ";
-          "This capability provides a richer experience for users viewing content such as user manuals, research papers, or technical specification sheets.";
+          `Publishing online preserves key actions and keeps them functional on the web platform. `
+          `Tip popups, action buttons, links, anchors, document open links, searches, and other dynamic elements continue to operate in hosted documents. `;
+          `This capability provides a richer experience for users viewing content such as user manuals, research papers, or technical specification sheets.`;
         };
       };
     };
@@ -223,8 +223,8 @@ class  PublishingRemoteSection: Content {
     Paragraph;
 
     design.SpacedParagraph {
-      onlineOptionsRef " also shows the Enable PDF download option. ";
-      "When selected, Nytril generates and uploads both the hosted documents and their PDF versions, allowing users to view the documents online or download the PDFs. ";
+      onlineOptionsRef ` also shows the Enable PDF download option. `;
+      `When selected, Nytril generates and uploads both the hosted documents and their PDF versions, allowing users to view the documents online or download the PDFs. `;
     };
   };
 }
@@ -233,7 +233,7 @@ class  PublishingRemoteSection: Content {
 readonly PublishStagesSection  PublishStaging = new;
 class  PublishStagesSection: Content {
   Constructor() {
-    super.Constructor("Staging");
+    super.Constructor(`Staging`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -242,20 +242,20 @@ class  PublishStagesSection: Content {
     };
 
     design.SpacedParagraph {
-      "Publishing uses named stages to control when content goes live. ";
-      "Stages allow users to review published content online before releasing it. ";
-      "Users signed in to Nytril.com with appropriate permission can view staged realm content privately. ";
+      `Publishing uses named stages to control when content goes live. `;
+      `Stages allow users to review published content online before releasing it. `;
+      `Users signed in to Nytril.com with appropriate permission can view staged realm content privately. `;
     };
 
     design.SpacedParagraph {
-      "Only the "; design.Emphasis{"Main"}; " stage of a public realm is publicly accessible. ";
-      "All other stages remain private. ";
-      "In a private realm, all stages remain private, including Main. ";
+      `Only the `; design.Emphasis{`Main`}; ` stage of a public realm is publicly accessible. `;
+      `All other stages remain private. `;
+      `In a private realm, all stages remain private, including Main. `;
     };
 
     design.SpacedParagraph {
-      "Users with appropriate permissions can view private staged content. ";
-      "Online tools allow users to move content to the Main stage; in a public realm, this makes the content publicly accessible. ";
+      `Users with appropriate permissions can view private staged content. `;
+      `Online tools allow users to move content to the Main stage; in a public realm, this makes the content publicly accessible. `;
     };
   };
 }
@@ -266,7 +266,7 @@ class  PublishStagesSection: Content {
 readonly PublishResourcesSection PublishResources = new;
 class PublishResourcesSection: Content {
   Constructor() {
-    super.Constructor("Resources");
+    super.Constructor(`Resources`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -286,7 +286,7 @@ class PublishResourcesSection: Content {
 readonly MainSiteFigure  MainSiteFig = new;
 class  MainSiteFigure: Content {
   Constructor() {
-    super.Constructor("Adding Site and Realm");
+    super.Constructor(`Adding Site and Realm`);
   }
 
   override GetCaption(TechDesign design) = Title;
@@ -302,7 +302,7 @@ class  MainSiteFigure: Content {
 readonly FullPublishFigure  FullPublishFig = new;
 class  FullPublishFigure: Content {
   Constructor() {
-    super.Constructor("Publish Options");
+    super.Constructor(`Publish Options`);
   }
 
   override GetCaption(TechDesign design) = Title;
@@ -315,7 +315,7 @@ readonly OnlinePublishFigure  OnlinePublishFig = new;
 class  OnlinePublishFigure: Content {
   readonly var double Width;
   Constructor() {
-    super.Constructor("Online Publish Options");
+    super.Constructor(`Online Publish Options`);
     Width = 621 * 0.75;
   }
 

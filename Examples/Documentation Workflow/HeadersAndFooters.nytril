@@ -1,4 +1,4 @@
-using Format, HelpConcepts;
+using Format;
 
 //======================================================================
 // Sample code that is placed in doc.  If moved, revised source lines.
@@ -10,7 +10,7 @@ class MyDocument: DocumentEntry {
   }
 
   override GetDocument = Document {
-    "Content";
+    `Content`;
   };
 }
 
@@ -20,7 +20,7 @@ class HFDocument: DocumentEntry {
   }
 
   override GetDocument = Document {
-    Header: MarginBlock(0.25") { TextCase: AllUpper; ParAlignment: Center; "Document Title"; };
+    Header: MarginBlock(0.25") { TextCase: AllUpper; ParAlignment: Center; `Document Title`; };
 
     Footer: MarginBlock(0.25") {
       ParAlignment: Center;
@@ -37,7 +37,7 @@ class HFDocument2: DocumentEntry {
   override GetDocument = Document {
 
     SectionNextPage {
-      Header: MarginBlock(0.25") { TextCase: AllUpper; ParAlignment: Center; "Document Title"; };
+      Header: MarginBlock(0.25") { TextCase: AllUpper; ParAlignment: Center; `Document Title`; };
       Footer: MarginBlock(0.25") { ParAlignment: Center; DocFields.PageNumber; }
     };
   };
@@ -48,9 +48,9 @@ class HFDocument2: DocumentEntry {
 
 class HeadersAndFootersConcept: AuthoredContent {
   Constructor {
-    super.Constructor("Headers and Footers");
+    super.Constructor(`Headers and Footers`);
 
-    Watermark = "DRAFT";
+    Watermark = `DRAFT`;
 
     AddAuthor(People.ColbertAuthor);
     AddAuthor(People.McCreightAuthor);
@@ -66,7 +66,7 @@ class HeadersAndFootersConcept: AuthoredContent {
 readonly HFPurposeSection HFPurpose = new;
 class HFPurposeSection: Content {
   Constructor() {
-    super.Constructor("Purpose");
+    super.Constructor(`Purpose`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -75,7 +75,7 @@ class HFPurposeSection: Content {
     };
 
     design.SpacedParagraph {
-      "This document describes the process of setting headers and footers for a document. ";
+      `This document describes the process of setting headers and footers for a document. `;
     };
   };
 }
@@ -86,7 +86,7 @@ class HFPurposeSection: Content {
 readonly HFApplicationSection HFAppl = new;
 class HFApplicationSection: Content {
   Constructor() {
-    super.Constructor("Application");
+    super.Constructor(`Application`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -103,7 +103,7 @@ class HFApplicationSection: Content {
 readonly HFUnderstandingSections HFSections = new;
 class HFUnderstandingSections: Content {
   Constructor() {
-    super.Constructor("Understanding Sections");
+    super.Constructor(`Understanding Sections`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -112,10 +112,10 @@ class HFUnderstandingSections: Content {
     };
 
     design.SpacedParagraph {
-      "Headers and footers are applied to document "; design.Emphasis{"sections"}; ". ";
-      "All Nytril documents contain at least one section. ";
-      "When a Document is created it will contain exactly one section, even though there is no code specifically showing a section. ";
-      "Formatters placed inside a document are being applied to that first section, as is \"Content\" shown in "; design.FigureReference(DocumentExampleFig); ".";
+      `Headers and footers are applied to document `; design.Emphasis{`sections`}; `. `;
+      `All Nytril documents contain at least one section. `;
+      `When a Document is created it will contain exactly one section, even though there is no code specifically showing a section. `;
+      `Formatters placed inside a document are being applied to that first section, as is "Content" shown in `; design.FigureReference(DocumentExampleFig); `.`;
     };
 
     design.AddFigure(DocumentExampleFig, Here);
@@ -126,7 +126,7 @@ class HFUnderstandingSections: Content {
 readonly HFImplementationSections HFImplement = new;
 class HFImplementationSections: Content {
   Constructor() {
-    super.Constructor("Applicable Properties");
+    super.Constructor(`Applicable Properties`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -135,16 +135,16 @@ class HFImplementationSections: Content {
     };
 
     design.SpacedParagraph {
-      "The Section formatter has the aptly named properties, "; design.SpanHighlight{"Header"}; " and "; design.SpanHighlight{"Footer"}; " for these placements. ";
-      "Note the usage of these properties in "; design.FigureReference(DocumentHFExampleFig); ". ";
-      "Both header and footer properties take a MarginBlock, which is special to this application.  ";
-      "The MarginBlock takes a distance value parameter, which is the distance from the edge of the page. ";
-      "In "; design.FigureReference(DocumentHFExampleFig); ", the distance from the edge is one quarter of an inch. ";
+      `The Section formatter has the aptly named properties, `; design.SpanHighlight{`Header`}; ` and `; design.SpanHighlight{`Footer`}; ` for these placements. `;
+      `Note the usage of these properties in `; design.FigureReference(DocumentHFExampleFig); `. `;
+      `Both header and footer properties take a MarginBlock, which is special to this application.  `;
+      `The MarginBlock takes a distance value parameter, which is the distance from the edge of the page. `;
+      `In `; design.FigureReference(DocumentHFExampleFig); `, the distance from the edge is one quarter of an inch. `;
     };
 
     design.SpacedParagraph {
-      "The implemented MarginBlocks can now be revised with content. ";
-       design.FigureReference(DocumentHFExampleFig); " adds a centered, uppercase title to the header and the current page number and total page count to the footer, displayed as ‘1 of 5’, for example. ";
+      `The implemented MarginBlocks can now be revised with content. `;
+       design.FigureReference(DocumentHFExampleFig); ` adds a centered, uppercase title to the header and the current page number and total page count to the footer, displayed as ‘1 of 5’, for example. `;
     };
 
     design.AddFigure(DocumentHFExampleFig, Here);
@@ -155,7 +155,7 @@ class HFImplementationSections: Content {
 readonly HFExtensibilitySection HFExtensibility = new;
 class HFExtensibilitySection: Content {
   Constructor() {
-    super.Constructor("Extensibility");
+    super.Constructor(`Extensibility`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -164,8 +164,8 @@ class HFExtensibilitySection: Content {
     };
 
     design.SpacedParagraph {
-      "For simple projects, headers and footers can be assigned directly to the Document formatter. ";
-      "For more involved projects with styling systems or multiple documents, placing header and footer creation in reusable methods can simplify document creation, modification, and code maintenance. ";
+      `For simple projects, headers and footers can be assigned directly to the Document formatter. `;
+      `For more involved projects with styling systems or multiple documents, placing header and footer creation in reusable methods can simplify document creation, modification, and code maintenance. `;
     };
   };
 }
@@ -174,7 +174,7 @@ class HFExtensibilitySection: Content {
 readonly HFAdvancedApplication HFAdvanced = new;
 class HFAdvancedApplication: Content {
   Constructor() {
-    super.Constructor("Advanced Applications");
+    super.Constructor(`Advanced Applications`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -183,9 +183,9 @@ class HFAdvancedApplication: Content {
     };
 
     design.SpacedParagraph {
-      "Nytril supports documents with multiple sections. ";
-      "SectionContinuous starts a new section at the current position without a page break and does not support its own headers and footers. ";
-      "The other section types shown in "; design.FigureReference(DocumentHFSectionsFig); " start a new page and can be revised with their own headers and footers, as shown in "; design.FigureReference(DocumentHFSectionRevFig); ".";
+      `Nytril supports documents with multiple sections. `;
+      `SectionContinuous starts a new section at the current position without a page break and does not support its own headers and footers. `;
+      `The other section types shown in `; design.FigureReference(DocumentHFSectionsFig); ` start a new page and can be revised with their own headers and footers, as shown in `; design.FigureReference(DocumentHFSectionRevFig); `.`;
     };
 
     design.AddFigure(DocumentHFSectionRevFig, Here);
@@ -199,7 +199,7 @@ class HFAdvancedApplication: Content {
 readonly DocumentExampleFigure  DocumentExampleFig = new;
 class  DocumentExampleFigure: Content {
   Constructor() {
-    super.Constructor("Basic Document Example");
+    super.Constructor(`Basic Document Example`);
   }
 
   override GetCaption(TechDesign design) = Title;
@@ -212,7 +212,7 @@ class  DocumentExampleFigure: Content {
 readonly DocumentHFExampleFigure  DocumentHFExampleFig = new;
 class  DocumentHFExampleFigure: Content {
   Constructor() {
-    super.Constructor("Basic Header and Footer Example");
+    super.Constructor(`Basic Header and Footer Example`);
   }
 
   override GetCaption(TechDesign design) = Title;
@@ -225,7 +225,7 @@ class  DocumentHFExampleFigure: Content {
 readonly DocumentHFSectionsFigure  DocumentHFSectionsFig = new;
 class  DocumentHFSectionsFigure: Content {
   Constructor() {
-    super.Constructor("Available Section Types");
+    super.Constructor(`Available Section Types`);
   }
 
   override GetCaption(TechDesign design) = Title;
@@ -236,7 +236,7 @@ class  DocumentHFSectionsFigure: Content {
 readonly DocumentHFSectionRevFigure  DocumentHFSectionRevFig = new;
 class  DocumentHFSectionRevFigure: Content {
   Constructor() {
-    super.Constructor("Section Break Header and Footer Revision");
+    super.Constructor(`Section Break Header and Footer Revision`);
   }
 
   override GetCaption(TechDesign design) = Title;

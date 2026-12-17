@@ -51,7 +51,7 @@ class TechDesign1: TechDesign {
 
   override NumberedHeadingBadge = HBox(null, null, new Border(new Edge(1, 10, Palette.Dark2), new(0, 1), new(0, 10), new(1, 1, Palette.Dark2))) {
     HAlign:       Center;
-    TextFamily:   TextFamilies.Calibri;
+    TextFamily:   TextFamilies.NotoSans;
     Background:   Palette.Dark2;
     TextColor:    Palette.Light1;
     TextHeight:   13pt;
@@ -105,7 +105,7 @@ class TechDesign2: TechDesign {
 
   override NumberedHeadingBadge = HBox(null, null, new Border(new Edge(1, 10, Palette.Dark2), new(0, 1), new(0, 10), new(1, 1, Palette.Dark2))) {
     HAlign:       Center;
-    TextFamily:   TextFamilies.Calibri;
+    TextFamily:   TextFamilies.NotoSans;
     Background:   Palette.Accent1;
     TextColor:    Palette.Light1;
     TextHeight:   13pt;
@@ -172,7 +172,7 @@ class TechDesign3: TechDesign {
 
   override NumberedHeadingBadge = HBox(null, null, new Border(new Edge(1, 10, Palette.Dark2), new(0, 1), new(0, 10), new(1, 1, Palette.Dark2))) {
     HAlign:       Center;
-    TextFamily:   TextFamilies.Calibri;
+    TextFamily:   TextFamilies.NotoSans;
     Background:   DesignPalette.Darken(Palette.Accent1, 50);
     TextColor:    Palette.Light1;
     TextHeight:   13pt;
@@ -231,7 +231,7 @@ class TechDesign4: TechDesign {
 
   override NumberedHeadingBadge = HBox(null, null, new Border(new Edge(1, 10, Palette.Dark2), new(0, 1), new(0, 10), new(1, 1, Palette.Dark2))) {
     HAlign:       Center;
-    TextFamily:   TextFamilies.Calibri;
+    TextFamily:   TextFamilies.NotoSans;
     Background:   DesignPalette.Darken(Palette.Accent1, 50);
     TextColor:    Palette.Light1;
     TextHeight:   13pt;

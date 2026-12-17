@@ -846,7 +846,7 @@ readonly namespace<ChemicalReaction> Reactions {
     [2 IronOxide]
   );
 
-  PotassiumCloride = new(#a8472869-8ffb-4d79-8923-47aba73e9c8b#, `Potassium Cloride Synthesis`,
+  PotassiumCloride = new(#a8472869-8ffb-4d79-8923-47aba73e9c8b#, `Potassium Chloride Synthesis`,
     [2 PotasiumClorate],
     [3 PotasiumCloride, 2 DiOxygen]
    );

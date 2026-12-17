@@ -70,7 +70,6 @@ abstract class LegalDocument: DocumentEntry {
     SpaceBefore: 12pt;
     TextHeight: 14pt;
     LeftIndent: -16pt;
-    TextFamily: TextFamilies.Calibri;
     Bold;
   };
 
@@ -140,6 +139,21 @@ class DisclaimersDocument: LegalDocument {
       "Copyright (C) Authors of original metafont fonts: Donald Ervin Knuth (cm, concrete fonts) 1995, 1996, 1997 J\"org Knappen, 1990, 1992 Norbert Schwarz (ec fonts) 1992-2006 A.Khodulev, O.Lapko, A.Berdnikov, V.Volovich (lh fonts) 1997-2005 Claudio Beccari (cb greek fonts) 2002 FUKUI Rei (tipa fonts) 2003-2005 Han The Thanh (Vietnamese fonts) 1996-2005 Walter Schmidt (cmbright fonts). "
       "Copyright (C) 2003-2009, Andrey V. Panov (panov@canopus.iacp.dvo.ru), with Reserved Font Family Name “Computer Modern Unicode fonts”. ";
     };
+
+    Heading1 {
+      `LanguageTool Integration`;
+    };
+
+    Paragraph {
+      `Nytril supports spelling and grammar checking using the open-source LanguageTool engine. `;
+      `The Nytril LanguageTool integration is developed and tested with LanguageTool version 6.8. `;
+      `Users may substitute other versions, including modified versions of LanguageTool. `;
+      `However, compatibility and proper operation with versions other than the one tested and distributed with Nytril are not guaranteed. `;
+      `LanguageTool is licensed under the GNU Lesser General Public License (LGPL), version 2.1 or later. `;
+      `The applicable license notices, copyright information, and third-party licenses are included with the installed LanguageTool components. `;
+      `The corresponding LanguageTool 6.8 source code is available for download from our public Git Repository. `;
+      `Copyright © 2005–2025 the LanguageTool community and Daniel Naber. `;
+    };
   };
 }
 
@@ -182,14 +196,14 @@ class StandardsDocument: LegalDocument {
      `The name of your Realm is reserved on a first-come basis, but they are subject to review by Nytril LLC and by other users. `;
      `You may not use a top-level Realm name that conflicts with a trademark of another entity without permission. `;
      `If your Realm name is found to be in conflict, you will be required to change it without delay. `;
-     `In order to avoid this potentialy confusing change, please conduct a trademark search before choosing a Realm name. `;
+     `In order to avoid this potentially confusing change, please conduct a trademark search before choosing a Realm name. `;
     };
 
     Heading1 {
      `Explicit Content`;
     };
     Paragraph {
-     `Content intended to be sexually gratifying or titliating is not allowed on Nytril. `;
+     `Content intended to be sexually gratifying or titillating is not allowed on Nytril. `;
      `Pornography, partial or full nudity, sexually explicit content, violent or graphic material and fetish content are not allowed. `;
      `This applies to text, photographs, real-world images, dramatized, illustrated and animated content. `;
      `If it could not appear in a mainstream newspaper or magazine, it should not be published here. `;
@@ -440,7 +454,7 @@ class PrivacyDocument: LegalDocument {
       `Personal data can be permanently removed from this site by following all or some of these steps (depending on what information you would like to remove):`;
     };
     Paragraph {
-      `Through the website Cancel any ongoing subsriptions or services. To remove any voluntarily placed personal information from your account profile, access your account profile and select the "Help people find you" section. `;
+      `Through the website Cancel any ongoing subscriptions or services. To remove any voluntarily placed personal information from your account profile, access your account profile and select the "Help people find you" section. `;
       `Remove any or all of the previously provided information. To prevent any local storage of cookies, deselect the checkbox for "Allow cookies for this browser" in the "Privacy" section of your account profile. `;
       `Certain features of the site are not available without cookies. To remove all personal information from our servers, access your user profile, select "Account," then click the "Remove Account" button. If you wish to exercise any of the rights set out above, please contact our `; DPO; DotSpace;
     };
@@ -551,7 +565,11 @@ class EULADocument: LegalDocument {
 
       SubSection(2, `Fonts`) {
         `While the software is running, you may use its fonts to display and print content. `;
-        `You may only (i) embed fonts in content as permitted by the embedding restrictions in the fonts; and (ii) temporarily download them to a printer or other output device to print content. `;
+        `You may only `;
+        ListSpan(@Enumerators.RomanParens) {
+          `embed fonts in content as permitted by the embedding restrictions in the fonts and `;
+          `temporarily download them to a printer or other output device to print content. `;
+        };
       };
     };
 
@@ -569,7 +587,11 @@ class EULADocument: LegalDocument {
       SubSection(3, `Distribution Restrictions`) {
         `You may not distribute software marked "Preview", "Pre-release" or "Beta" or use NYTRIL's trademarks in your applications' names or in a way that suggests your applications come from or are endorsed by NYTRIL; or `;
         `modify or distribute the source code of any Distributable Code so that any part of it becomes subject to an Excluded License. `;
-        `An "Excluded License" is one that requires, as a condition of use, modification, or distribution of code, that (i) it be disclosed or distributed in source code form; or (ii) others have the right to modify it. `;
+        `An "Excluded License" is one that requires, as a condition of use, modification, or distribution of code, that `;
+        ListSpan(@Enumerators.RomanParens) {
+          `it be disclosed or distributed in source code form; or `;
+          `others have the right to modify it. `;
+        };
       }
     };
 

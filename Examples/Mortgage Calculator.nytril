@@ -14,7 +14,7 @@ readonly NytrilIconSite Main.Site = new("Nytril.Examples.Mortgage", Icons.home);
 
 class HomePage: SitePage {
   Constructor {
-    super.Constructor(Main.Site, #ac4daea1-bb04-4b9d-9e48-62fe65f01f1f#, `Mortgage Calculator`, `Home finanace`);
+    super.Constructor(Main.Site, #ac4daea1-bb04-4b9d-9e48-62fe65f01f1f#, `Mortgage Calculator`, `Home finance`);
 
     Tiles = [
       new DocTile(Main.Documents.PaymentChart, Icons.multiline_chart),
@@ -199,11 +199,11 @@ class MortgageResults {
       };
 
       ChartSeries {
-        Label: `Principle Paid`;
+        Label: `Paid Principle`;
         (each Payments).Principle;
       };
       ChartSeries {
-        Label: `Interest Paid`;
+        Label: `Paid Interest`;
         (each Payments).Interest;
       };
       ChartSeries {
@@ -222,10 +222,10 @@ class MortgageResults {
       HAlign: Right;
       Background: Colors.Blue;
       TextColor: Colors.White;
-
+      ``;
       `Date`;
-      `Principle Paid`;
-      `Interest Paid`;
+      `Paid Principle`;
+      `Paid Interest`;
       `Balance`;
     };
 

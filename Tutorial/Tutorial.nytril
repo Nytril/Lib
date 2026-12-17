@@ -61,6 +61,8 @@ readonly namespace Main.Documents {
   TutorialShowDocument TutorialShow = new;
 }
 
+readonly Main.IgnoreWords.Extra = "boolean Alu";
+
 Attribute GetSections(Attribute chapter) = chapter.FindChild("Sections");
 
 //======================================================================
@@ -122,7 +124,7 @@ class TutorialDocument: DocumentEntry {
       TextHeight: 60pt;
       TextColor: NytrilPalette.Logo1;
       SpaceBefore: 2";
-      Lang.ProgrammingLang(NytrilStyle.StandardLogo);
+      Lang.ProgrammingLang(NytrilStyle.StandardLogo {TextHeight: 110%});
     };
     Paragraph {
       ParAlignment: Center;
@@ -228,4 +230,5 @@ class TutorialDocument: DocumentEntry {
 }
 
 //======================================================================
+
 

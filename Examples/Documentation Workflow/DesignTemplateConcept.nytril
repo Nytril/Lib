@@ -8,12 +8,12 @@ readonly SampleFigure  SampleFig = new;
 
 class  SampleFigure: Content {
   Constructor() {
-    super.Constructor("Sample figure.");
+    super.Constructor(`Sample figure.`);
   }
 
   override GetCaption(TechDesign design) = Title;
 
-  override GetLayout(TechDesign design) = HBox { "Sample figure contents" };
+  override GetLayout(TechDesign design) = HBox { `Sample figure contents` };
 }
 
 NotImplemented(TechDesign design) = {
@@ -21,19 +21,19 @@ NotImplemented(TechDesign design) = {
   design.AddFigure(SampleFig, Here);          //Adds to other figure numbering
   design.AddFigure(SampleFig, Here | Table);  //Adds to table figure numbering
 
-  "Refer to "; design.FigureReference(SampleFig); " for more information.";
+  `Refer to `; design.FigureReference(SampleFig); ` for more information.`;
 };
 
 SampleQuickRef(TechDesign design) = {
   design.Heading3 {
-    "Quick Reference";
+    `Quick Reference`;
   };
 
   design.QuickRefTable {
     design.QuickRefHeaderRow {
-      "PHASE I";
-      "PHASE II";
-      "PHASE III";
+      `PHASE I`;
+      `PHASE II`;
+      `PHASE III`;
     };
     Row {
       design.QuickRefCell {
@@ -53,9 +53,9 @@ SampleQuickRef(TechDesign design) = {
 //==================================================================================
 class DesignTemplateConcept: AuthoredContent {
   Constructor {
-    super.Constructor("Style Design Concepts");
+    super.Constructor(`Style Design Concepts`);
 
-    Watermark = "DRAFT";
+    Watermark = `DRAFT`;
 
     AddAuthor(People.ColbertAuthor);
     AddAuthor(People.McCreightAuthor);
@@ -71,7 +71,7 @@ class DesignTemplateConcept: AuthoredContent {
 readonly DesignTemplatePurposeSection DesignTemplatePurpose = new;
 class DesignTemplatePurposeSection: Content {
   Constructor {
-    super.Constructor("Purpose");
+    super.Constructor(`Purpose`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -80,8 +80,8 @@ class DesignTemplatePurposeSection: Content {
     };
 
     design.SpacedParagraph {
-      "Implementing styling templates is a fundamental part of maintaining an effective recurring documentation system. ";
-      "This document describes how styling templates work, how to use a sample Styling template, and how to create your own.";
+      `Implementing styling templates is a fundamental part of maintaining an effective recurring documentation system. `;
+      `This document describes how styling templates work, how to use a sample Styling template, and how to create your own.`;
     };
   };
 }
@@ -90,7 +90,7 @@ class DesignTemplatePurposeSection: Content {
 readonly DesignTemplateAboutSection DesignTemplateAbout = new;
 class DesignTemplateAboutSection: Content {
   Constructor {
-    super.Constructor("How Styling Templates Work");
+    super.Constructor(`How Styling Templates Work`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -99,24 +99,24 @@ class DesignTemplateAboutSection: Content {
     };
 
     design.SpacedParagraph {
-      "Simply stated, a style method is reusable code that formats document content. ";
-      "Such code can be as simple as a paragraph that sets text color, or as complicated as a table or chart that lays out content in a complex view. ";
+      `Simply stated, a style method is reusable code that formats document content. `;
+      `Such code can be as simple as a paragraph that sets text color, or as complicated as a table or chart that lays out content in a complex view. `;
     };
 
     design.SpacedParagraph {
-      "A style template is a grouping of one or more style methods designed to work together in formatting document content. ";
-      "In Nytril, such an arrangement could be designed in either a "; design.SpanHighlight { "namespace" }; " or a "; design.SpanHighlight { "class" }; ". ";
-      "A robust system is best designed using a class architecture to take advantage of object oriented programming. ";
+      `A style template is a grouping of one or more style methods designed to work together in formatting document content. `;
+      `In Nytril, such an arrangement could be designed in either a `; design.SpanHighlight { `namespace` }; ` or a `; design.SpanHighlight { `class` }; `. `;
+      `A robust system is best designed using a class architecture to take advantage of object oriented programming. `;
     };
 
     design.SpacedParagraph {
-      "With a set of styling methods established, document content is then generated using those styling methods, rather than raw Nytril formatters. ";
-      "You can imagine, then, that having two or more styling templates using methods with the same names would allow the entire document to be restyled by simply changing the style reference. ";
+      `With a set of styling methods established, document content is then generated using those styling methods, rather than raw Nytril formatters. `;
+      `You can imagine, then, that having two or more styling templates using methods with the same names would allow the entire document to be restyled by simply changing the style reference. `;
     };
 
     design.SpacedParagraph {
-      "Styles in Nytril are very much like styles in Word. ";
-      "If you take the time to assign styles to all the content, then formatting the content into another style is a simple task -- just change the style reference. ";
+      `Styles in Nytril are very much like styles in Word. `;
+      `If you take the time to assign styles to all the content, then formatting the content into another style is a simple task -- just change the style reference. `;
     };
   };
 }
@@ -127,7 +127,7 @@ class DesignTemplateAboutSection: Content {
 readonly DesignTemplateImplementationSection DesignTemplateImplementation = new;
 class DesignTemplateImplementationSection: Content {
   Constructor {
-    super.Constructor("Implement Tech Design Template");
+    super.Constructor(`Implement Tech Design Template`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -144,7 +144,7 @@ class DesignTemplateImplementationSection: Content {
 readonly ImplementationPurpose ImplementationPurp = new;
 class ImplementationPurpose: Content {
   Constructor {
-    super.Constructor("Purpose");
+    super.Constructor(`Purpose`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -153,13 +153,13 @@ class ImplementationPurpose: Content {
     };
 
     design.SpacedParagraph {
-      "The Tech Design styling template provides a free, simple set of styles for formatting documents and a starting point for developing an organization’s own styling system. ";
-      "This style template includes four variations of the base template type and comes with a toolbar design that allows the templates to be changed via a slider. ";
+      `The Tech Design styling template provides a free, simple set of styles for formatting documents and a starting point for developing an organization’s own styling system. `;
+      `This style template includes four variations of the base template type and comes with a toolbar design that allows the templates to be changed via a slider. `;
 
     };
     design.SpacedParagraph {
-      "Nytril aims to keep these types of development concepts in the hands of developers, allowing full control and creative flexibility, rather than deploying built-in rigid systems. ";
-      "This template provides a good starting point for an organizational styling template. ";
+      `Nytril aims to keep these types of development concepts in the hands of developers, allowing full control and creative flexibility, rather than deploying built-in rigid systems. `;
+      `This template provides a good starting point for an organizational styling template. `;
     };
   };
 }
@@ -168,7 +168,7 @@ class ImplementationPurpose: Content {
 readonly ImplementationSetup ImplementSetup = new;
 class ImplementationSetup: Content {
   Constructor {
-    super.Constructor("Setup");
+    super.Constructor(`Setup`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -177,19 +177,19 @@ class ImplementationSetup: Content {
     };
 
     design.SpacedParagraph {
-      "Setting up an existing Nytril provided style template system is easy. ";
-      "The best way is to create a new project using the provided \"Tech Design Template\". ";
-      "Launching this template will copy all the necessary files into the folder where you create the project and will scaffold the project with a few sample styles. ";
+      `Setting up an existing Nytril provided style template system is easy. `;
+      `The best way is to create a new project using the provided "Tech Design Template". `;
+      `Launching this template will copy all the necessary files into the folder where you create the project and will scaffold the project with a few sample styles. `;
     };
 
     design.SpacedParagraph {
-      "Once created, use the slider at the top to witness how the styles change dynamically. ";
-      "This toolbar (see "; design.FigureReference(TechDesignToolbarPicFig); ") is optional and can be turned off by setting \"ShowDesignControls\" to false in the \"TechDesign\" class. ";
+      `Once created, use the slider at the top to witness how the styles change dynamically. `;
+      `This toolbar (see `; design.FigureReference(TechDesignToolbarPicFig); `) is optional and can be turned off by setting "ShowDesignControls" to false in the "TechDesign" class. `;
     };
 
     design.SpacedParagraph {
-      "The scaffolded project will have two documents available to view via the "; design.SpanHighlight{"Documents"}; " menu. ";
-      "Note the document entitled, \""; design.Emphasis{"Design Palette Samples"} ",\" which contains a full list of all the available and customizable named color themes (see the Color Palette feature for more). ";
+      `The scaffolded project will have two documents available to view via the `; design.SpanHighlight{`Documents`}; ` menu. `;
+      `Note the document entitled, "`; design.Emphasis{`Design Palette Samples`} `," which contains a full list of all the available and customizable named color themes (see the Color Palette feature for more). `;
     };
 
     design.AddFigure(TechDesignToolbarPicFig, Here);
@@ -202,7 +202,7 @@ class ImplementationSetup: Content {
 readonly DesignTemplateFeaturesSection DesignTemplateFeatures = new;
 class DesignTemplateFeaturesSection: Content {
   Constructor {
-    super.Constructor("Tech Design Template Features");
+    super.Constructor(`Tech Design Template Features`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -221,7 +221,7 @@ class DesignTemplateFeaturesSection: Content {
 readonly TechDesignPaletteFeature TechDesignPalette = new;
 class TechDesignPaletteFeature: Content {
   Constructor {
-    super.Constructor("Color Palette");
+    super.Constructor(`Color Palette`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -230,14 +230,14 @@ class TechDesignPaletteFeature: Content {
     };
 
     design.SpacedParagraph {
-      "After building the project (Ctrl-Shift-B), open the "; design.SpanHighlight { "Documents" }; " menu and select \"Design Palette Samples.\" ";
-      "These are the built-in, named color palettes available to this template. ";
+      `After building the project (Ctrl-Shift-B), open the `; design.SpanHighlight { `Documents` }; ` menu and select "Design Palette Samples." `;
+      `These are the built-in, named color palettes available to this template. `;
     };
 
     design.SpacedParagraph {
-      "All of the color themes displayed in the sample palettes are customizable, and additional palettes can be added. ";
-      "Open the \"DesignPalette.nytril\" file and scroll down. ";
-      "You will find all the color themes, including where you can change the color values or add additional custom themes. ";
+      `All of the color themes displayed in the sample palettes are customizable, and additional palettes can be added. `;
+      `Open the "DesignPalette.nytril" file and scroll down. `;
+      `You will find all the color themes, including where you can change the color values or add additional custom themes. `;
     };
   };
 }
@@ -246,7 +246,7 @@ class TechDesignPaletteFeature: Content {
 readonly TechDesignVariationsFeature TechDesignVariations = new;
 class TechDesignVariationsFeature: Content {
   Constructor {
-    super.Constructor("Base Style and Variations");
+    super.Constructor(`Base Style and Variations`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -255,29 +255,29 @@ class TechDesignVariationsFeature: Content {
     };
 
     design.SpacedParagraph {
-      "Before beginning to work with the styles, it is necessary to understand the styles you have to work with. ";
-      "Open the \"TechDesign.nytril\" file. ";
-      "Scroll down until you find the commented section entitled "; design.SpanHighlight { "\"Default Styles - Alphabetical\"" }; ". ";
+      `Before beginning to work with the styles, it is necessary to understand the styles you have to work with. `;
+      `Open the "TechDesign.nytril" file. `;
+      `Scroll down until you find the commented section entitled `; design.SpanHighlight { `"Default Styles - Alphabetical"` }; `. `;
     };
 
     design.SpacedParagraph {
-      "All the styles located here are preceded by the "; design.SpanHighlight { "virtual" }; " keyword. ";
-      "Of course, you can add more or customize what is already there. ";
-      "These are the "; Underline "default"; " base styles. ";
-      "Style variations can override them, and the supplied variations demonstrate this. ";
+      `All the styles located here are preceded by the `; design.SpanHighlight { `virtual` }; ` keyword. `;
+      `Of course, you can add more or customize what is already there. `;
+      `These are the `; Underline `default`; ` base styles. `;
+      `Style variations can override them, and the supplied variations demonstrate this. `;
     };
 
     design.SpacedParagraph {
-      "Open the \"TechDesigns.nytril\" file. ";
-      "In this file you will find four classes that inherit the base TechDesign class. ";
-      "Each of these four classes overrides the default styles creating variations of the base style. ";
-      "You can modify these variations or create additional variations. ";
-      "If you add another variation, be sure to include it in the array at the top of the file so it will be added to the toolbar control. ";
+      `Open the "TechDesigns.nytril" file. `;
+      `In this file you will find four classes that inherit the base TechDesign class. `;
+      `Each of these four classes overrides the default styles creating variations of the base style. `;
+      `You can modify these variations or create additional variations. `;
+      `If you add another variation, be sure to include it in the array at the top of the file so it will be added to the toolbar control. `;
     };
 
     design.SpacedParagraph {
-      "In summary, the base style methods are listed in the "; design.Emphasis { "TechDesign" }; " class. ";
-      "The style variations are listed in the "; design.Emphasis {"TechDesigns" }; " file where certain base styles are overridden. ";
+      `In summary, the base style methods are listed in the `; design.Emphasis { `TechDesign` }; ` class. `;
+      `The style variations are listed in the `; design.Emphasis {"TechDesigns" }; " file where certain base styles are overridden. ";
     };
   };
 }
@@ -288,7 +288,7 @@ class TechDesignVariationsFeature: Content {
 readonly TechDesignFiguresFeature TechDesignFigures = new;
 class TechDesignFiguresFeature: Content {
   Constructor {
-    super.Constructor("Figures");
+    super.Constructor(`Figures`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -297,13 +297,13 @@ class TechDesignFiguresFeature: Content {
     };
 
     design.SpacedParagraph {
-      "This template utilizes Nytril's built-in capability to auto number figures within a document. ";
-      "Nytril maintains separate numbering sequences for tables and other figures. ";
+      `This template utilizes Nytril's built-in capability to auto number figures within a document. `;
+      `Nytril maintains separate numbering sequences for tables and other figures. `;
     };
 
     design.SpacedParagraph {
-      "The template method that adds a figure to the document is "; design.SpanHighlight { "AddFigure" } ", which builds and returns the built-in Figure formatter. ";
-      "The two required parameters of the AddFigure method include a content object and figure options. ";
+      `The template method that adds a figure to the document is `; design.SpanHighlight { `AddFigure` } `, which builds and returns the built-in Figure formatter. `;
+      `The two required parameters of the AddFigure method include a content object and figure options. `;
     };
 
     TechDesignFigContent.GetLayout(design);
@@ -316,7 +316,7 @@ class TechDesignFiguresFeature: Content {
 readonly TechDesignFigureContent TechDesignFigContent = new;
 class TechDesignFigureContent: Content {
   Constructor {
-    super.Constructor("Figure Content (First Required Parameter)");
+    super.Constructor(`Figure Content (First Required Parameter)`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -325,9 +325,9 @@ class TechDesignFigureContent: Content {
     };
 
     design.SpacedParagraph {
-      "The simplest way to add a figure is to create a class that inherits from Content and overrides GetCaption and GetLayout. ";
-      "In "; design.FigureReference(TechDesignFigureContentFig); ", the constructor sets Title, GetCaption returns Title as the caption, and GetLayout returns an HBox containing sample text. ";
-      "Instantiate the class as shown in "; design.FigureReference(TechDesignFigureContentInstFig); ", then pass that instance to AddFigure. ";
+      `The simplest way to add a figure is to create a class that inherits from Content and overrides GetCaption and GetLayout. `;
+      `In `; design.FigureReference(TechDesignFigureContentFig); `, the constructor sets Title, GetCaption returns Title as the caption, and GetLayout returns an HBox containing sample text. `;
+      `Instantiate the class as shown in `; design.FigureReference(TechDesignFigureContentInstFig); `, then pass that instance to AddFigure. `;
     };
 
     design.AddFigure(TechDesignFigureContentFig, Here);
@@ -340,7 +340,7 @@ class TechDesignFigureContent: Content {
 readonly TechDesignFigureOptions TechDesignFigOptions = new;
 class TechDesignFigureOptions: Content {
   Constructor {
-    super.Constructor("Figure Options (Second Required Parameter)");
+    super.Constructor(`Figure Options (Second Required Parameter)`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -349,21 +349,21 @@ class TechDesignFigureOptions: Content {
     };
 
     design.SpacedParagraph {
-      "The second required parameter is the figure options. ";
-      "Refer to " design.FigureReference(TechDesignFigureOptionsFig); " for the available options. ";
-      "In most cases, you want the figure to be placed in the document where you are defining it. ";
-      "In that case simply use the \""; design.SpanHighlight{"Here"}; "\" option. ";
+      `The second required parameter is the figure options. `;
+      `Refer to ` design.FigureReference(TechDesignFigureOptionsFig); ` for the available options. `;
+      `In most cases, you want the figure to be placed in the document where you are defining it. `;
+      `In that case simply use the "`; design.SpanHighlight{`Here`}; `" option. `;
     };
 
     design.SpacedParagraph {
-      "If "; design.SpanHighlight{"Top"}; " or "; design.SpanHighlight{"Bottom"}; " is selected, then Nytril will place the figure on a page where it fits well in that position. ";
-      "This auto placement feature is commonly used for journal articles or scientific papers. ";
+      `If `; design.SpanHighlight{`Top`}; ` or `; design.SpanHighlight{`Bottom`}; ` is selected, then Nytril will place the figure on a page where it fits well in that position. `;
+      `This auto placement feature is commonly used for journal articles or scientific papers. `;
     };
 
     design.SpacedParagraph {
-      "For tables, add the table flag to the options, for example \""; design.SpanHighlight {"Here | Table"};  "\". ";
-      "This will align numbering with table figures and will change the caption reference. ";
-      "Declare and place a figure into your content by using one of the samples shown in "; design.FigureReference(TechDesignAddfigureImpFig); ".";
+      `For tables, add the table flag to the options, for example "`; design.SpanHighlight {`Here | Table`};  `". `;
+      `This will align numbering with table figures and will change the caption reference. `;
+      `Declare and place a figure into your content by using one of the samples shown in `; design.FigureReference(TechDesignAddfigureImpFig); `.`;
     };
 
     design.AddFigure(TechDesignAddfigureImpFig, Here);
@@ -375,7 +375,7 @@ class TechDesignFigureOptions: Content {
 readonly TechDesignFigureReference TechDesignFigureRef = new;
 class TechDesignFigureReference: Content {
   Constructor {
-    super.Constructor("Figure Reference");
+    super.Constructor(`Figure Reference`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -384,14 +384,14 @@ class TechDesignFigureReference: Content {
     };
 
     design.SpacedParagraph {
-      "To refer to a figure somewhere in your document, use the template feature to ensure that the figure numbering remains accurate. ";
-      "Figure references automatically anchor to the figure making it easier for users to navigate to the referenced figure. ";
+      `To refer to a figure somewhere in your document, use the template feature to ensure that the figure numbering remains accurate. `;
+      `Figure references automatically anchor to the figure making it easier for users to navigate to the referenced figure. `;
     };
 
     design.SpacedParagraph {
-      "To place a figure reference use the "; design.SpanHighlight{"FigureReference"}; " template method. ";
-      "See "; design.FigureReference(TechDesignFigureRefFig); " for an example on inserting a figure reference into your text. ";
-      "This process will keep your figures and references properly coordinated as you build and modify your document. ";
+      `To place a figure reference use the `; design.SpanHighlight{"FigureReference"}; ` template method. `;
+      `See `; design.FigureReference(TechDesignFigureRefFig); ` for an example on inserting a figure reference into your text. `;
+      `This process will keep your figures and references properly coordinated as you build and modify your document. `;
     };
     design.AddFigure(TechDesignFigureRefFig, Here);
   };
@@ -401,7 +401,7 @@ class TechDesignFigureReference: Content {
 readonly TechDesignQuickRefFeature TechDesignQuickRef = new;
 class TechDesignQuickRefFeature: Content {
   Constructor {
-    super.Constructor("Quick Reference");
+    super.Constructor(`Quick Reference`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -410,25 +410,25 @@ class TechDesignQuickRefFeature: Content {
     };
 
     design.SpacedParagraph {
-      "This template includes a quick reference table designed for online or PDF documents allowing users to click on the listed sections. ";
-      "Simply include a document anchor field ("; design.SpanHighlight{"DocFields.Anchor(anchorName);"}; ") with the text to anchor to. ";
-      "The anchor name must be unique within the document. ";
+      `This template includes a quick reference table designed for online or PDF documents allowing users to click on the listed sections. `;
+      `Simply include a document anchor field (`; design.SpanHighlight{"DocFields.Anchor(anchorName);"}; `) with the text to anchor to. `;
+      `The anchor name must be unique within the document. `;
     };
 
     design.SpacedParagraph {
-      "The "; design.SpanHighlight{"design.QuickRefItem"}; " method takes the link’s display text and the destination’s unique anchor name as parameters. ";
-      "It inserts a link to that destination. ";
+      `The `; design.SpanHighlight{"design.QuickRefItem"}; ` method takes the link’s display text and the destination’s unique anchor name as parameters. `;
+      `It inserts a link to that destination. `;
     };
 
     design.SpacedParagraph {
-      "The style template's quick reference table, the code for which is shown in "; design.FigureReference(TechDesignQuickRefFig); ", organizes the quick reference items into three columns under named headings. ";
+      `The style template's quick reference table, the code for which is shown in `; design.FigureReference(TechDesignQuickRefFig); `, organizes the quick reference items into three columns under named headings. `;
     };
 
     SampleQuickRef(design);
 
     design.TightParagraph {
       SpaceBefore: 20px;
-      "Text titles with anchor fields could be anywhere in the document.";
+      `Text titles with anchor fields could be anywhere in the document.`;
     };
 
     design.TightParagraph {
@@ -457,7 +457,7 @@ class TechDesignQuickRefFeature: Content {
 readonly TechDesignImplementationFigure  TechDesignImplementationFig = new;
 class  TechDesignImplementationFigure: Content {
   Constructor() {
-    super.Constructor("Implement Tech Design Styles");
+    super.Constructor(`Implement Tech Design Styles`);
   }
 
   override GetCaption(TechDesign design) = Title;
@@ -470,7 +470,7 @@ class  TechDesignImplementationFigure: Content {
 readonly TechDesignToolbarPicFigure  TechDesignToolbarPicFig = new;
 class  TechDesignToolbarPicFigure: Content {
   Constructor() {
-    super.Constructor("Tech Styles Toolbar.");
+    super.Constructor(`Tech Styles Toolbar.`);
   }
 
   override GetCaption(TechDesign design) = Title;
@@ -481,7 +481,7 @@ class  TechDesignToolbarPicFigure: Content {
 readonly TechDesignFigureContentFigure  TechDesignFigureContentFig = new;
 class  TechDesignFigureContentFigure: Content {
   Constructor() {
-    super.Constructor("Figure Content Object");
+    super.Constructor(`Figure Content Object`);
   }
 
   override GetCaption(TechDesign design) = Title;
@@ -494,7 +494,7 @@ class  TechDesignFigureContentFigure: Content {
 readonly TechDesignFigureContentInstFigure  TechDesignFigureContentInstFig = new;
 class  TechDesignFigureContentInstFigure: Content {
   Constructor() {
-    super.Constructor("Figure Content Instantiated");
+    super.Constructor(`Figure Content Instantiated`);
   }
 
   override GetCaption(TechDesign design) = Title;
@@ -507,7 +507,7 @@ class  TechDesignFigureContentInstFigure: Content {
 readonly TechDesignFigureOptionsFigure  TechDesignFigureOptionsFig = new;
 class  TechDesignFigureOptionsFigure: Content {
   Constructor() {
-    super.Constructor("Figure Options.");
+    super.Constructor(`Figure Options.`);
   }
 
   override GetCaption(TechDesign design) = Title;
@@ -518,7 +518,7 @@ class  TechDesignFigureOptionsFigure: Content {
 readonly TechDesignAddfigureImpFigure  TechDesignAddfigureImpFig = new;
 class  TechDesignAddfigureImpFigure: Content {
   Constructor() {
-    super.Constructor("Add Figure Implementation");
+    super.Constructor(`Add Figure Implementation`);
   }
 
   override GetCaption(TechDesign design) = Title;
@@ -531,7 +531,7 @@ class  TechDesignAddfigureImpFigure: Content {
 readonly TechDesignFigureRefFigure  TechDesignFigureRefFig = new;
 class  TechDesignFigureRefFigure: Content {
   Constructor() {
-    super.Constructor("Figure Reference");
+    super.Constructor(`Figure Reference`);
   }
 
   override GetCaption(TechDesign design) = Title;
@@ -544,7 +544,7 @@ class  TechDesignFigureRefFigure: Content {
 readonly TechDesignQuickRefFigure  TechDesignQuickRefFig = new;
 class  TechDesignQuickRefFigure: Content {
   Constructor() {
-    super.Constructor("Quick Reference Figure");
+    super.Constructor(`Quick Reference Figure`);
   }
 
   override GetCaption(TechDesign design) = Title;

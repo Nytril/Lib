@@ -65,8 +65,10 @@ readonly namespace NytrilPalette {
 //======================================================================
 
 readonly namespace NytrilStyle {
+  LiteralSpan = Span {TextLiteral: true};
+
   PropText(Attribute prop, text) = Span {
-    Span {
+    LiteralSpan {
       TipAction: new Action(Actions.ToDocument, prop);
       text;
     };
@@ -74,19 +76,24 @@ readonly namespace NytrilStyle {
     prop.Prototype(true);
    };
 
-  Formatter(Attribute prop) = Span {
+  Formatter(Attribute prop) = LiteralSpan {
     TextColor: #74531F#;
     TipAction: new Action(Actions.ToDocument, prop);
     prop.Name;
   };
 
-  PropName(Attribute prop) = Span {
+  PropName(Attribute prop) = LiteralSpan {
     TextColor: #5384BD#;
     TipAction: new Action(Actions.ToDocument, prop);
     prop.OperatorText ?? prop.Name;
   };
 
-  Menu(name) = Span {
+  Parameter(name) = LiteralSpan {
+    TextColor: Colors.DarkGray;
+    name;
+  };
+
+  Menu(name) = LiteralSpan {
     name;
     TextColor: Colors.Green;
   };
@@ -96,7 +103,7 @@ readonly namespace NytrilStyle {
     Space;
     "with the ";
 
-    Span {
+    LiteralSpan {
       TipAction: new Action(Actions.ToDocument, prop);
       TextColor: #74531F#;
       prop.Name;
@@ -106,23 +113,19 @@ readonly namespace NytrilStyle {
   };
 
 
-  Operator(text, x)      = Span {text; Space; Span {TextColor: Colors.Blue; x}};
-  Class(Attribute x)     = Span {x.Name; TipAction: x; TextColor: #2b91af#};
-  NameSpace(Attribute s) = "{0} namespace "(s.Prototype);
+  Operator(text, x)      = LiteralSpan {text; Space; Span {TextColor: Colors.Blue; x}};
+  Class(Attribute x)     = LiteralSpan {x.Name; TipAction: x; TextColor: #2b91af#};
+  NameSpace(Attribute s) = LiteralSpan {s.Prototype};
 
-  OpAttribute(Attribute prop) = Span {
-    `using the {0} operator.`(PropName(prop));
-  };
-
-  KW(Attribute prop) = Span {
+  Keyword(Attribute prop) = LiteralSpan {
     TipAction: prop;
     TextColor: Colors.Blue;
     prop.Name;
   };
 
-  Keyword(Attribute prop) = Span {
-    ` using the keyword `;
-    KW(prop);
+  GlobalName(name) = LiteralSpan {
+    TextColor: #74531F#;
+    name;
   };
 
   OpText(x)  = Operator(`using the operator`, x);

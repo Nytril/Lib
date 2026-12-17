@@ -84,7 +84,7 @@ class PhyloDoc: DocumentEntry {
 class GeoDoc: DocumentEntry {
   Constructor {
     super.Constructor(#a917b6b2-57db-4c71-bba1-f5e15e23722c#, `Geologic Periods`);
-    Description = `Nomeclature tables for geologic periods`;
+    Description = `Nomenclature tables for geologic periods`;
   }
 
   override GetDocument = Document {

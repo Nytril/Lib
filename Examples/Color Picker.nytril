@@ -23,7 +23,7 @@ class ColorDocumentClass: DocumentEntry {
   var UserOptions Options;
 
   Constructor {
-    super.Constructor(#3786995f-0786-4486-ad5f-bdbfca1e9c21#, "Color Picker");
+    super.Constructor(#3786995f-0786-4486-ad5f-bdbfca1e9c21#, `Color Picker`);
     Options = new;
   }
 
@@ -57,9 +57,9 @@ class ColorDocumentClass: DocumentEntry {
         VBox(null, 100%) {
           HAlign: Right;
           Justify: Justifiers.SpaceBetween;
-          Edit("Red", ref Options.Red);
-          Edit("Green", ref Options.Green);
-          Edit("Blue", ref Options.Blue);
+          Edit(`Red`, ref Options.Red);
+          Edit(`Green`, ref Options.Green);
+          Edit(`Blue`, ref Options.Blue);
         };
         Canvas(130, 130) {
           Background: color;

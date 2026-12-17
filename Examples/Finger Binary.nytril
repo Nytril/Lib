@@ -18,7 +18,7 @@ class HandDocument: DocumentEntry {
   Constructor {
     super.Constructor(#9cb86582-ab51-455a-8350-c69f1d90008a#, "Finger Binary");
     Title       = Name;
-    Description = `Powerful finger couting method`;
+    Description = `Powerful finger counting method`;
   }
 
   override GetDocument = Document(0.5") {

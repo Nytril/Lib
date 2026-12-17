@@ -2,9 +2,9 @@ using Format, HelpConcepts;
 
 class ConfigurationsConcept: AuthoredContent {
   Constructor {
-    super.Constructor("Understanding Project Configuration Settings");
+    super.Constructor(`Understanding Project Configuration Settings`);
 
-    Watermark = "DRAFT";
+    Watermark = `DRAFT`;
 
     AddAuthor(People.ColbertAuthor);
     AddAuthor(People.McCreightAuthor);
@@ -23,7 +23,7 @@ class ConfigurationsConcept: AuthoredContent {
 readonly ConfigurationPurposeSection ConfigurationPurpose = new;
 class ConfigurationPurposeSection: Content {
   Constructor() {
-    super.Constructor("Purpose");
+    super.Constructor(`Purpose`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -32,7 +32,7 @@ class ConfigurationPurposeSection: Content {
     };
 
     design.NormalParagraph {
-      "This document discusses Nytril configurations including the purpose, initial setup, application, and use.";
+      `This document discusses Nytril configurations including the purpose, initial setup, application, and use.`;
     };
   };
 }
@@ -41,7 +41,7 @@ class ConfigurationPurposeSection: Content {
 readonly ConfigurationUnderstandingSection ConfigurationUnderstanding = new;
 class ConfigurationUnderstandingSection: Content {
   Constructor() {
-    super.Constructor("Understanding Configurations");
+    super.Constructor(`Understanding Configurations`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -60,7 +60,7 @@ class ConfigurationUnderstandingSection: Content {
 readonly ConfigurationAboutSection ConfigurationAbout = new;
 class ConfigurationAboutSection: Content {
   Constructor() {
-    super.Constructor("Nytril Configurations");
+    super.Constructor(`Nytril Configurations`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -69,11 +69,11 @@ class ConfigurationAboutSection: Content {
     };
 
     design.SpacedParagraph {
-      "Configurations create various versions of the same document using different properties such as style, language, paper size, and measurement units. ";
-      "The configuration metrics apply to all documents in the project. ";
-      "Configurations apply to document viewing in the Nytril IDE and to publishing. ";
-      "In either case, source code will produce one or more documents given the metrics in the configurations. ";
-      "Projects published to the Nytril hosting site produce each document in all configured variations, allowing the web server to return the appropriate variation based on each user’s preferences. ";
+      `Configurations create various versions of the same document using different properties such as style, language, paper size, and measurement units. `;
+      `The configuration metrics apply to all documents in the project. `;
+      `Configurations apply to document viewing in the Nytril IDE and to publishing. `;
+      `In either case, source code will produce one or more documents given the metrics in the configurations. `;
+      `Projects published to the Nytril hosting site produce each document in all configured variations, allowing the web server to return the appropriate variation based on each user’s preferences. `;
     };
   };
 }
@@ -82,7 +82,7 @@ class ConfigurationAboutSection: Content {
 readonly  ConfigurationTranslationsSection  ConfigurationTranslations = new;
 class  ConfigurationTranslationsSection: Content {
   Constructor() {
-    super.Constructor("Translations");
+    super.Constructor(`Translations`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -91,10 +91,10 @@ class  ConfigurationTranslationsSection: Content {
     };
 
     design.SpacedParagraph {
-      "Configurations drive language translation and access to built-in language features. ";
-      "Defining at least one configuration activates Nytril’s built-in language tools. ";
-      "During translation, Nytril writes translated text to the target language file specified in the configuration. ";
-      "Each language configuration requires a corresponding language file.";
+      `Configurations drive language translation and access to built-in language features. `;
+      `Defining at least one configuration activates Nytril’s built-in language tools. `;
+      `During translation, Nytril writes translated text to the target language file specified in the configuration. `;
+      `Each language configuration requires a corresponding language file.`;
     };
   };
 }
@@ -103,7 +103,7 @@ class  ConfigurationTranslationsSection: Content {
 readonly  ConfigurationOptionsSection  ConfigurationOptions = new;
 class  ConfigurationOptionsSection: Content {
   Constructor() {
-    super.Constructor("Options");
+    super.Constructor(`Options`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -115,26 +115,26 @@ class  ConfigurationOptionsSection: Content {
     var oneConfigRef = design.FigureReference(OneConfigFig);
 
     design.SpacedParagraph {
-      oneConfigRef " depicts a project with one configuration. ";
-      "The settings in " oneConfigRef " will cause Nytril to produce each document once using the configuration options: English language, US paper size, and Imperial units. ";
-      "The configuration must specify the language, such as Languages.English, and the Lang file must include the corresponding language file, such as \"include \"English\".\" ";
-      "The language file holds variables for translation or use throughout the project. ";
-      "Additional configurations produce additional document variations; one config = one version, two configs = two versions, and so forth. ";
+      oneConfigRef ` depicts a project with one configuration. `;
+      `The settings in ` oneConfigRef ` will cause Nytril to produce each document once using the configuration options: English language, US paper size, and Imperial units. `;
+      `The configuration must specify the language, such as Languages.English, and the Lang file must include the corresponding language file, such as "include "English"." `;
+      `The language file holds variables for translation or use throughout the project. `;
+      `Additional configurations produce additional document variations; one config = one version, two configs = two versions, and so forth. `;
     };
 
     design.AddFigure(TwoConfigsFig, Here);
     var twoConfigsRef = design.FigureReference(TwoConfigsFig);
 
     design.SpacedParagraph {
-      "The implementation in " twoConfigsRef " produces two versions of each document. ";
-      "Both use English and US paper sizes; one uses imperial units, and the other uses metric units. ";
+      `The implementation in ` twoConfigsRef ` produces two versions of each document. `;
+      `Both use English and US paper sizes; one uses imperial units, and the other uses metric units. `;
     };
 
     design.SpacedParagraph {
-      "The "; design.Emphasis{"Lang"}; " file contains the configuration data. ";
-      "The project Main file normally includes the Lang file, such as "; design.SpanHighlight { "\"include \"Lang\"\". " };
-      "If the project does not include a Lang file, then Nytril produces documents using its default configuration. ";
-      "Please review the remaining sections of this document for information on setting up the configuration environment. ";
+      `The `; design.Emphasis{`Lang`}; ` file contains the configuration data. `;
+      `The project Main file normally includes the Lang file, such as `; design.SpanHighlight { `include "Lang". ` };
+      `If the project does not include a Lang file, then Nytril produces documents using its default configuration. `;
+      `Please review the remaining sections of this document for information on setting up the configuration environment. `;
     };
   };
 }
@@ -145,7 +145,7 @@ class  ConfigurationOptionsSection: Content {
 readonly ConfigurationFromRepoSection ConfigurationFromRepo = new;
 class  ConfigurationFromRepoSection: Content {
   Constructor() {
-    super.Constructor("Using Configuration from an Existing Repository");
+    super.Constructor(`Using Configuration from an Existing Repository`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -157,11 +157,11 @@ class  ConfigurationFromRepoSection: Content {
       Row {
         Cell {
           design.SpacedParagraph {
-            "Creating a project within an existing repository will not automatically apply the configurations to the new project. ";
-            "To add the configuration settings, add ";
-            design.SpanHighlight { "\"include \"Lang\";\" " };
-            "to the main file of the new project. ";
-            "This will cause the IDE to build documents using the configuration options and will activate the advanced language features. ";
+            `Creating a project within an existing repository will not automatically apply the configurations to the new project. `;
+            `To add the configuration settings, add `;
+            design.SpanHighlight { `include "Lang"; ` };
+            `to the main file of the new project. `;
+            `This will cause the IDE to build documents using the configuration options and will activate the advanced language features. `;
           };
         };
         Cell;
@@ -172,8 +172,8 @@ class  ConfigurationFromRepoSection: Content {
     };
 
     design.SpacedParagraph {
-      "This described process assumes the Lang file is at the root of the repository. ";
-      "If it is in another location, add the relative path to the include statement. ";
+      `This described process assumes the Lang file is at the root of the repository. `;
+      `If it is in another location, add the relative path to the include statement. `;
     };
   };
 }
@@ -183,7 +183,7 @@ class  ConfigurationFromRepoSection: Content {
 readonly ConfigurationCreateSection ConfigurationCreate = new;
 class  ConfigurationCreateSection: Content {
   Constructor() {
-    super.Constructor("Create Configurations");
+    super.Constructor(`Create Configurations`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -199,7 +199,7 @@ class  ConfigurationCreateSection: Content {
 readonly ConfigurationCreateWithRepoSection ConfigurationCreateWithRepo = new;
 class  ConfigurationCreateWithRepoSection: Content {
   Constructor() {
-    super.Constructor("Adding Configurations when Creating a Repository");
+    super.Constructor(`Adding Configurations when Creating a Repository`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -208,7 +208,7 @@ class  ConfigurationCreateWithRepoSection: Content {
     };
 
     design.SpacedParagraph {
-      "For details in setting up a repository, see the ";
+      `For details in setting up a repository, see the `;
       design.InLineLink {
         Repositories
       };
@@ -216,16 +216,16 @@ class  ConfigurationCreateWithRepoSection: Content {
     };
 
     design.SpacedParagraph {
-      "Nytril can automatically scaffold the configuration system during repository creation. ";
-      "Even if only using one language, it is still advantageous to establish the repository with a single language as that will activate Nytril's advanced language features. ";
+      `Nytril can automatically scaffold the configuration system during repository creation. `;
+      `Even if only using one language, it is still advantageous to establish the repository with a single language as that will activate Nytril's advanced language features. `;
     };
 
     var mainIncludesRef = design.FigureReference(MainIncludesFig);
     var twoConfigsRef   = design.FigureReference(TwoConfigsFig);
     design.SpacedParagraph {
-      "After creating the repository, Nytril will add an include statement for the Lang file to the initial project’s main file, as shown in " mainIncludesRef ". ";
-      "The Lang file will, as shown in " twoConfigsRef ", contain the \"include\" statements for each selected language. ";
-      "Additional configuration options, such as paper size or units, can now be set by altering the existing configurations or adding new ones. ";
+      `After creating the repository, Nytril will add an include statement for the Lang file to the initial project’s main file, as shown in ` mainIncludesRef `. `;
+      `The Lang file will, as shown in ` twoConfigsRef `, contain the "include" statements for each selected language. `;
+      `Additional configuration options, such as paper size or units, can now be set by altering the existing configurations or adding new ones. `;
     };
   };
 }
@@ -234,7 +234,7 @@ class  ConfigurationCreateWithRepoSection: Content {
 readonly ConfigurationManualSection ConfigurationManual = new;
 class ConfigurationManualSection: Content {
   Constructor() {
-    super.Constructor("Manual Configuration Setup");
+    super.Constructor(`Manual Configuration Setup`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -243,32 +243,32 @@ class ConfigurationManualSection: Content {
     };
 
     design.SpacedParagraph {
-      "Nytril supports creating or modifying configuration systems as needed. ";
+      `Nytril supports creating or modifying configuration systems as needed. `;
     };
 
     design.SpacedParagraph {
-      "Create an empty text file named Lang.nytril in the repository root. ";
-      "Do this using OS tools or within Nytril by selecting "; design.SpanHighlight { "File..New..File" }; ", then saving the file with the noted name. ";
+      `Create an empty text file named Lang.nytril in the repository root. `;
+      `Do this using OS tools or within Nytril by selecting `; design.SpanHighlight { "File..New..File" }; `, then saving the file with the noted name. `;
     };
 
     design.SpacedParagraph {
-      "Create an empty text file in the same location for each intended language. ";
-      "Each filename must match a language listed in the Languages enumeration and end with the \".nytril\" file extension. ";
-      "The Languages Enum is located at "; design.SpanHighlight { "Help => Runtime Library => Enum => Languages" }; ".";
+      `Create an empty text file in the same location for each intended language. `;
+      `Each filename must match a language listed in the Languages enumeration and end with the ".nytril" file extension. `;
+      `The Languages Enum is located at `; design.SpanHighlight { `Help => Runtime Library => Enum => Languages` }; `.`;
     };
 
     var mainIncludesRef = design.FigureReference(MainIncludesFig);
     var twoConfigsRef   = design.FigureReference(TwoConfigsFig);
     design.SpacedParagraph {
-      "Include the Lang file in the project Main as shown in " mainIncludesRef ". ";
+      `Include the Lang file in the project Main as shown in ` mainIncludesRef `. `;
     };
 
     design.SpacedParagraph {
-      "Add the configurations and language-file \"includes\" to the Lang file as shown in " twoConfigsRef ". ";
+      `Add the configurations and language-file "includes" to the Lang file as shown in ` twoConfigsRef `. `;
     };
 
     design.SpacedParagraph {
-      "Finally, building the solution activates the language features. ";
+      `Finally, building the solution activates the language features. `;
     };
   };
 }
@@ -279,7 +279,7 @@ class ConfigurationManualSection: Content {
 readonly ConfigurationSwitchingContent ConfigurationSwitching = new;
 class ConfigurationSwitchingContent: Content {
   Constructor() {
-    super.Constructor("Switching & Viewing Configurations");
+    super.Constructor(`Switching & Viewing Configurations`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -288,21 +288,21 @@ class ConfigurationSwitchingContent: Content {
     };
 
     design.SpacedParagraph {
-      "The "; design.SpanHighlight{"Documents"}; " menu provides the facility to select different configurations. ";
-      "The menu will show the configuration choices when more than one configuration exists. ";
+      `The `; design.SpanHighlight{`Documents`}; ` menu provides the facility to select different configurations. `;
+      `The menu will show the configuration choices when more than one configuration exists. `;
     };
 
     design.SpacedParagraph {
-      "With more than one configuration in the Lang file, open the Documents menu and note the configuration names at the top of the menu. ";
-      "Select a configuration. ";
+      `With more than one configuration in the Lang file, open the Documents menu and note the configuration names at the top of the menu. `;
+      `Select a configuration. `;
     };
 
     design.SpacedParagraph {
-      "Open document tabs retain their current configuration. ";
+      `Open document tabs retain their current configuration. `;
     };
 
     design.SpacedParagraph {
-      "Newly opened documents use the selected configuration, allowing versions in different languages to remain open in separate tabs. ";
+      `Newly opened documents use the selected configuration, allowing versions in different languages to remain open in separate tabs. `;
     };
   };
 }
@@ -313,7 +313,7 @@ class ConfigurationSwitchingContent: Content {
 readonly ConfigurationApiRefSection ConfigurationApiRef = new;
 class ConfigurationApiRefSection: Content {
   Constructor() {
-    super.Constructor("API Reference");
+    super.Constructor(`API Reference`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -322,7 +322,7 @@ class ConfigurationApiRefSection: Content {
     };
 
     design.SpacedParagraph {
-      "Api Reference: "; design.SpanHighlight { "Help => Runtime Library => Class => Configuration" }; ".";
+      `Api Reference: `; design.SpanHighlight { `Help => Runtime Library => Class => Configuration` }; `.`;
     };
   };
 }
@@ -333,7 +333,7 @@ class ConfigurationApiRefSection: Content {
 readonly ConfiResourcesSection ConfigResources = new;
 class ConfiResourcesSection: Content {
   Constructor() {
-    super.Constructor("Resources");
+    super.Constructor(`Resources`);
   }
 
   override GetLayout(TechDesign design) = Block {
@@ -342,7 +342,7 @@ class ConfiResourcesSection: Content {
     };
 
     design.HyperlinkParagraph {
-      var action = new ActionObj(Actions.ToLink, "Repository Introduction Video", "https://youtu.be/eydMErOaSMo");
+      var action = new ActionObj(Actions.ToLink, `Repository Introduction Video`, "https://youtu.be/eydMErOaSMo");
       design.ActionSpan(action);
     };
 
@@ -358,12 +358,12 @@ class ConfiResourcesSection: Content {
 readonly OneConfigFigure OneConfigFig = new;
 class OneConfigFigure: Content {
   Constructor() {
-    super.Constructor("Basic Single Configuration");
+    super.Constructor(`Basic Single Configuration`);
   }
 
   override GetLayout(TechDesign design)  = FitBox(new Image(res "OneConfig.png"), 90%);
 
-  override GetCaption(TechDesign design) = Span { "Basic Single Configuration" };
+  override GetCaption(TechDesign design) = Span { `Basic Single Configuration` };
 }
 
 // ============================================================================
@@ -371,7 +371,7 @@ class OneConfigFigure: Content {
 readonly  TwoConfigsFigure  TwoConfigsFig = new;
 class  TwoConfigsFigure: Content {
   Constructor() {
-    super.Constructor("Dual Units Configuration");
+    super.Constructor(`Dual Units Configuration`);
   }
 
   override GetLayout(TechDesign design)  = FitBox(new Image(res "TwoConfigs.png"), 90%);
@@ -382,7 +382,7 @@ class  TwoConfigsFigure: Content {
 readonly MainIncludesFigure MainIncludesFig = new;
 class  MainIncludesFigure: Content {
   Constructor() {
-    super.Constructor("Including \"Lang\" in Main");
+    super.Constructor(`Including "Lang" in Main`);
   }
 
   override GetCaption(TechDesign design) = Title;
